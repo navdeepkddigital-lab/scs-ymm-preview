@@ -801,6 +801,79 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 .ymm3 .dk .cmp-side p{color:#cfcfcf}
 .review-panel{font-family:Roboto,sans-serif}
 
+
+/* ===== SCS V6: section nav, progress, add-on, videos, real reviews, fly-to-cart (theme tokens only) ===== */
+.ymm3 .snav{position:sticky;top:var(--hdr,65px);z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e6e6e6}
+.ymm3 .snav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;height:52px}
+.ymm3 .snav .wrap::-webkit-scrollbar{display:none}
+.ymm3 .snav a{position:relative;flex:none;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;color:#555;text-decoration:none;padding:15px 12px}
+.ymm3 .snav a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:#ED1B34;border-radius:3px 3px 0 0;transform:scaleX(0);transition:transform .3s}
+.ymm3 .snav a.on{color:#000}.ymm3 .snav a.on::after{transform:scaleX(1)}
+.ymm3 .snav .sn-buy{margin-left:auto;flex:none;font-family:Roboto,sans-serif;font-weight:800;font-size:14px;background:#ED1B34;color:#fff;border:0;border-radius:5px;padding:9px 18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.ymm3 .snav.past .sn-buy{opacity:1;pointer-events:auto}
+.ymm3 .prog{margin:20px 0 0}
+.ymm3 .prog-top{display:flex;justify-content:space-between;font-size:12.5px;color:#666;margin-bottom:7px}
+.ymm3 .prog-top b{color:#000;font-weight:700}
+.ymm3 .prog-bar{display:grid;grid-auto-flow:column;gap:5px}
+.ymm3 .prog-bar i{height:5px;border-radius:5px;background:#e6e6e6;position:relative;overflow:hidden}
+.ymm3 .prog-bar i::after{content:"";position:absolute;inset:0;background:#ED1B34;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ymm3 .prog-bar i.on::after{transform:scaleX(1)}
+.ymm3 .addon{display:grid;grid-template-columns:auto 64px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--ln);cursor:pointer;font-size:13px}
+.ymm3 .addon input{width:18px;height:18px;margin:0;accent-color:#ED1B34}
+.ymm3 .addon img{width:64px;height:48px;object-fit:cover;border-radius:5px;background:#f2f2f2}
+.ymm3 .addon small{display:block;color:var(--mut)}
+.ymm3 .addon .ap{text-align:right;font-weight:700;white-space:nowrap}.ymm3 .addon .ap s{display:block;color:#999;font-weight:400;font-size:12px}
+.ymm3 .addon .tag{display:inline-block;background:#ED1B34;color:#fff;font-size:10.5px;font-weight:700;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.ymm3 .sum-sw{display:inline-block;width:22px;height:22px;border-radius:4px;vertical-align:-6px;margin-right:8px;background-size:cover;background-position:center;border:1px solid #ddd}
+.ymm3 .sticky .s-sw{background-size:cover!important;background-position:center!important;border-radius:6px!important;width:40px;height:40px;border-color:#ddd!important}
+/* videos */
+.ymm3 .vids{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(180px,19vw,230px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.ymm3 .vid{scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#111;color:#fff;text-align:left}
+.ymm3 .vid img,.ymm3 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ymm3 .vid video{opacity:0;transition:opacity .4s}
+.ymm3 .vid.playing video{opacity:1}
+.ymm3 .vid:hover img{transform:scale(1.05)}
+.ymm3 .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75))}
+.ymm3 .vid .pl{position:absolute;z-index:2;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#ED1B34;display:grid;place-items:center;box-shadow:0 8px 24px rgba(237,27,52,.45);transition:transform .3s}
+.ymm3 .vid:hover .pl{transform:scale(1.1)}
+.ymm3 .vid .pl svg{width:22px;height:22px;margin-left:3px}
+.ymm3 .vid .vc{position:absolute;z-index:2;left:14px;right:14px;bottom:13px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:15px;line-height:1.2}
+.ymm3 .vid .vc small{display:block;font-family:Roboto,sans-serif;text-transform:none;font-size:12px;opacity:.8;margin-top:3px}
+.ymm3 .vmodal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px}
+.ymm3 .vmodal.on{display:grid}
+.ymm3 .vmodal video{max-height:86vh;max-width:min(480px,100%);border-radius:10px;background:#000}
+.ymm3 .vmodal .vx{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+.ymm3 .vmodal .vnav{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;cursor:pointer}
+.ymm3 .vmodal .vp{left:max(16px,calc(50% - 320px))}.ymm3 .vmodal .vn{right:max(16px,calc(50% - 320px))}
+/* reviews */
+.ymm3 .rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-content:start}
+.ymm3 .rv{background:#fff;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.ymm3 .rv:hover{box-shadow:0 14px 34px -18px rgba(0,0,0,.35);transform:translateY(-2px)}
+.ymm3 .rv-ph{border:0;padding:0;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;background:#f2f2f2;display:block;width:100%}
+.ymm3 .rv-ph img{width:100%;height:100%;object-fit:cover}
+.ymm3 .rv-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.ymm3 .rv-b .st{color:#ED1B34;letter-spacing:2px;font-size:14px}
+.ymm3 .rv-b h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;line-height:1.25;margin:0;font-weight:600}
+.ymm3 .rv-b p{margin:0;font-size:14px;line-height:1.55;color:#333}
+.ymm3 .rv-b .who{margin-top:auto;padding-top:10px;border-top:1px solid #eee;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#666}
+.ymm3 .rv-b .who b{color:#000}
+.ymm3 .rv-b .ver{display:inline-flex;align-items:center;gap:4px;color:#1a7f37;font-weight:600}
+.ymm3 .rv-b .car{font-size:12.5px;color:#555;background:#f5f5f5;border-radius:4px;padding:4px 8px;align-self:flex-start}
+.ymm3 .rv-score .rv-bars{margin-top:16px;display:grid;gap:6px;font-size:12px;color:#666}
+.ymm3 .rv-score .rv-bars div{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center}
+.ymm3 .rv-score .rv-bars i{height:6px;border-radius:6px;background:#eee;overflow:hidden;position:relative}
+.ymm3 .rv-score .rv-bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:#ED1B34}
+.ymm3 .rv-more{margin-top:14px;display:inline-block;font-weight:700;color:#ED1B34;font-size:14px}
+/* blur-up */
+.ymm3 .slide{background-size:cover;background-position:center}
+.ymm3 .slide img{transition:opacity .5s,filter .5s}
+.ymm3 .slide img.ld{opacity:0}
+/* fly to cart */
+.flyimg{position:fixed;z-index:200;border-radius:8px;pointer-events:none;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .8s cubic-bezier(.5,-.1,.3,1),opacity .8s}
+#cartCount.bump{animation:scsbump .5s}
+@keyframes scsbump{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+@media (max-width:760px){.ymm3 .addon{grid-template-columns:auto 52px 1fr}.ymm3 .addon .ap{grid-column:3}.ymm3 .snav a{font-size:13px;padding:15px 9px}.ymm3 .snav .sn-buy{display:none}}
+@media (prefers-reduced-motion:reduce){.flyimg{display:none}}
 </style>
 </head>
 <body>
@@ -834,7 +907,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 <!-- ============================ PAGE (ported) ============================ -->
 <main class="ymm3" id="ymm3">
 
-<section class="hero" data-section="ymm3-hero" aria-labelledby="ymmTitle">
+<section class="hero" data-section="ymm3-hero" id="buySec" aria-labelledby="ymmTitle">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
@@ -915,6 +988,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>30-day</b>trial</div>
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg><b>3-year</b>warranty</div>
           </div>
+          <div class="prog" id="stepProg" aria-live="polite"></div>
           <ol class="steps" id="steps"></ol>
           <div class="summary" id="summary"></div>
           <button type="button" class="cta" id="cta"></button>
@@ -928,6 +1002,12 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+<!-- THEME: sections/ymm3-section-nav.liquid -->
+<nav class="snav" id="snav" aria-label="On this page"><div class="wrap">
+  <a href="#buySec" class="on">Configure</a><a href="#fitSec">Fit check</a><a href="#studioSec">Colors</a><a href="#detailsSec">Details</a><a href="#deliverySec">Delivery</a><a href="#videoSec">Videos</a><a href="#reviews">Reviews</a><a href="#faqSec">FAQ</a>
+  <button type="button" class="sn-buy" id="snBuy">Add to cart</button>
+</div></nav>
 
 <section class="sec" data-section="ymm3-fit" id="fitSec" aria-labelledby="fitH">
   <div class="wrap">
@@ -968,7 +1048,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   </div>
 </section>
 
-<section class="sec dk" data-section="ymm3-studio" aria-labelledby="stH">
+<section class="sec dk" data-section="ymm3-studio" id="studioSec" aria-labelledby="stH">
   <div class="wrap">
     <div class="sec-h reveal">
       <div><div class="kicker">Colour studio</div><h2 id="stH">Seven colours, <span class="serif">one pattern</span></h2></div>
@@ -997,7 +1077,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   </div>
 </section>
 
-<section class="sec light" data-section="ymm3-details" aria-labelledby="dtH">
+<section class="sec light" data-section="ymm3-details" id="detailsSec" aria-labelledby="dtH">
   <div class="wrap">
     <div class="sec-h reveal">
       <div><div class="kicker">Engineered details</div><h2 id="dtH">What you <span class="serif">actually</span> get</h2></div>
@@ -1031,25 +1111,34 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   </div>
 </section>
 
-<section class="sec" data-section="ymm3-delivery" aria-labelledby="delH" style="padding-top:0">
+<section class="sec" data-section="ymm3-delivery" id="deliverySec" aria-labelledby="delH" style="padding-top:0">
   <div class="wrap">
     <div class="sec-h reveal"><div><div class="kicker">From our warehouse to your seats</div><h2 id="delH">What happens <span class="serif">next</span></h2></div></div>
     <div class="timeline reveal" id="timeline"></div>
   </div>
 </section>
 
+<!-- THEME: sections/ymm3-videos.liquid (video files from Shopify Files) -->
+<section class="sec" data-section="ymm3-videos" id="videoSec" aria-labelledby="vidH">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><div class="kicker">See it in action</div><h2 id="vidH">Real installs, <span class="serif">real cabins</span></h2></div><p>Short clips from our install library. Tap any clip to watch it with sound.</p></div>
+    <div class="vids reveal" id="vids"></div>
+  </div>
+</section>
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Install video"><button type="button" class="vnav vp" data-vnav="-1" aria-label="Previous video">‹</button><video id="vplayer" controls playsinline preload="none"></video><button type="button" class="vnav vn" data-vnav="1" aria-label="Next video">›</button><button type="button" class="vx" id="vx" aria-label="Close video">×</button></div>
+
 <section class="sec light" data-section="ymm3-reviews" id="reviews" aria-labelledby="revH">
   <div class="wrap">
     <div class="sec-h reveal"><div><div class="kicker">Verified reviews</div><h2 id="revH">Owners <span class="serif">say it best</span></h2></div></div>
     <div class="reviews reveal">
       <div class="rv-score"><div class="n" id="rvScore"></div><div class="stars" aria-hidden="true">★★★★★</div><p id="rvMeta"></p></div>
-      <!-- THEME: Stamped widget mounts here with the existing scs-reviews-widget.js -->
-      <div class="rv-mount" data-stamped-mount>Live reviews and install photos load here from Stamped on the store.</div>
+      <!-- THEME: these cards are the latest Stamped reviews; on the store render them from the Stamped API/widget -->
+      <div><div class="rv-list" id="rvList"></div><a class="rv-more" href="/pages/reviews">Read all reviews →</a></div>
     </div>
   </div>
 </section>
 
-<section class="sec light" data-section="ymm3-faq" aria-labelledby="faqH" style="padding-top:0">
+<section class="sec light" data-section="ymm3-faq" id="faqSec" aria-labelledby="faqH" style="padding-top:0">
   <div class="wrap">
     <div class="faq">
       <div class="faq-side reveal">
@@ -1129,6 +1218,23 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
       { "title": "3-year warranty", "value": 100, "sku": "WAR-3Y" }
     ],
     "protection": { "title": "Package protection", "price": 8.98, "default": false },
+    "addon": { "title": "PetSuite back seat protector", "handle": "petsuite-back-seat-protector", "image": "img/petsuite.webp", "car": { "price": 109, "compareAt": 179 }, "truck": { "price": 119, "compareAt": 189 }, "note": "Waterproof, scratch-proof back seat hammock" },
+    "videos": [
+      { "id": "bf937db7dfb942fc800b9b760a896211", "t": "Install clip 1", "s": "From the SCS video library" },
+      { "id": "533c4a1deebc4f0c83822ea349306471", "t": "Install clip 2", "s": "From the SCS video library" },
+      { "id": "169e37caf2724a01ba1b5889afb074b5", "t": "Install clip 3", "s": "From the SCS video library" },
+      { "id": "c058cabf229f444ba1b07f2490a2c8a9", "t": "Install clip 4", "s": "From the SCS video library" },
+      { "id": "94331f8b7e0440dd895f4970de8e9329", "t": "Install clip 5", "s": "From the SCS video library" },
+      { "id": "56d228b6116949758008cd07cb793c9f", "t": "Install clip 6", "s": "From the SCS video library" },
+      { "id": "d921086ba8b54e7289374f41878cbe74", "t": "Install clip 7", "s": "From the SCS video library" }
+    ],
+    "reviews": [
+      { "name": "leo l.", "date": "2026-11-27", "title": "2026 Equinox EV", "body": "Installation was pretty easy. I watched the video twice and the second seat took half the time. Patience is key. I will be buying another set.", "vehicle": "2026 Chevrolet Equinox EV", "photo": "img/rv/rv1.webp" },
+      { "name": "Luke J.", "date": "2026-11-27", "title": "Seat covers, front and rear for 2019 Chevrolet Silverado.", "body": "Awesome, totally love the seat cover fitment and quality.", "vehicle": "2019 Chevrolet Silverado 1500 4x4", "photo": "img/rv/rv2.webp" },
+      { "name": "Joe S.", "date": "2026-11-26", "title": "Looks great, very comfortable", "body": "Updated with holes for the back seat armrest and cupholder. Easy install and fits nicely in my Trail Boss. Adds cushion and is an upgrade from cloth.", "vehicle": "2025 Chevrolet Silverado 2500 LT", "photo": "img/rv/rv3.webp" },
+      { "name": "Thomas B.", "date": "2026-11-24", "title": "2018 F150 XLT", "body": "Returned the cheaper eBay ones, found these on Google and I am very happy. They fit nicely and the material is thick and comfortable.", "vehicle": "2018 Ford F150", "photo": "img/rv/rv4.webp" },
+      { "name": "Chris P.", "date": "2026-11-14", "title": "Love my new seat covers", "body": "8.5 out of 10. Stylish. Installation is a bit involved, these are not regular slip-on covers.", "vehicle": "2023 Jeep Grand Cherokee Altitude", "photo": "img/rv/rv5.webp" }
+    ],
     "colors": [
       { "id": "black", "slug": "black", "name": "Black", "main": "#2a2a2e", "bolster": "#141416", "stitch": "#55555c" },
       { "id": "black-grey", "slug": "black-and-grey", "name": "Black & Grey", "main": "#74777d", "bolster": "#18181b", "stitch": "#d2d4d8" },
@@ -1235,7 +1341,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   function reset(key) {
     var sc = DATA.scenarios[key];
     S = { key: key, sc: sc, v: sc.vehicle, trim: sc.trims.length ? null : "", setup: null, answers: {}, color: "black",
-          protection: !!STORE.protection.default, view: "front", tried: false, cart: S.cart || [], shownPrice: null, slide: 0, mode: S.mode || "photos", lb: null, hsOpen: -1, cmpL: S.cmpL || "black", cmpR: S.cmpR || "wine-red" };
+          protection: !!STORE.protection.default, addon: false, view: "front", tried: false, cart: S.cart || [], shownPrice: null, slide: 0, mode: S.mode || "photos", lb: null, hsOpen: -1, cmpL: S.cmpL || "black", cmpR: S.cmpR || "wine-red" };
     Object.keys(sc.questions).forEach(function (q) { if (sc.questions[q].options.length === 1) S.answers[q] = sc.questions[q].options[0]; });
   }
 
@@ -1252,7 +1358,11 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     var st = setupObj() || cheapest();
     var instant = st.compareAt ? st.compareAt - st.price : 0;
     var prot = S.protection ? STORE.protection.price : 0;
-    return { setup: st, chosen: !!setupObj(), price: st.price, compareAt: st.compareAt, instant: instant, gifts: giftValue(), protection: prot, total: Math.round((st.price + prot) * 100) / 100 };
+    var ad = addonPrice(), add = S.addon ? ad.price : 0, addSave = S.addon ? ad.compareAt - ad.price : 0;
+    return { setup: st, chosen: !!setupObj(), price: st.price, compareAt: st.compareAt, instant: instant + addSave, gifts: giftValue(), protection: prot, addon: add, total: Math.round((st.price + prot + add) * 100) / 100 };
+  }
+  function addonPrice() { return /truck/i.test(S.v.type || "") ? STORE.addon.truck : STORE.addon.car; }
+  function colorImg(c, t) { return "img/" + (t ? "t/" : "") + (c || colorObj()).slug + "-001.webp";
   }
   function addBiz(d, n) { var x = new Date(d), k = 0; while (k < n) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) k++; } return x; }
   var fmtDate = function (d) { return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); };
@@ -1406,12 +1516,23 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   function renderSummary() {
     if (!sellable()) return;
     var q = quote(), st = setupObj(), r = "";
-    r += '<div class="row"><span class="l">' + esc(st ? st.label : "Seat covers") + " · " + esc(colorObj().name) + "</span><span>" + (st ? money(q.price) : "from " + money(q.price)) + "</span></div>";
+    r += '<div class="row"><span class="l"><span class="sum-sw" style="background-image:url(' + colorImg(0, 1) + ')"></span>' + esc(st ? st.label : "Seat covers") + " · " + esc(colorObj().name) + "</span><span>" + (st ? money(q.price) : "from " + money(q.price)) + "</span></div>";
     STORE.gifts.forEach(function (g) { r += '<div class="row"><span class="l">' + esc(g.title) + '</span><span class="free"><s>' + money(g.value) + "</s>Free</span></div>"; });
+    var ad = addonPrice();
+    if (S.addon) r += '<div class="row"><span class="l">' + esc(STORE.addon.title) + "</span><span>" + money(ad.price) + "</span></div>";
     if (S.protection) r += '<div class="row"><span class="l">' + esc(STORE.protection.title) + "</span><span>" + money2(STORE.protection.price) + "</span></div>";
     $("summary").innerHTML = '<div class="rows">' + r + "</div>" +
+      '<label class="addon"><input type="checkbox" data-act="addon"' + (S.addon ? " checked" : "") + '><img src="' + STORE.addon.image + '" alt="" width="64" height="48" loading="lazy"><span><b>Complete the set</b><span class="tag">Save ' + money(ad.compareAt - ad.price) + "</span><small>" + esc(STORE.addon.title) + ". " + esc(STORE.addon.note) + '.</small></span><span class="ap"><s>' + money(ad.compareAt) + "</s>" + money(ad.price) + "</span></label>" +
       '<label class="protect"><input type="checkbox" data-act="protect"' + (S.protection ? " checked" : "") + "><span><b>Add package protection · " + money2(STORE.protection.price) + "</b><small>Optional. Covers loss, theft or damage in transit.</small></span></label>" +
       '<div class="total"><span>Total today<small>' + (st ? "You save " + money(q.instant + q.gifts) + (q.instant ? " · " + money(q.instant) + " off + " + money(q.gifts) + " gifts" : " in gifts") : "Choose your seats to see your total") + "</small></span><b>" + (st ? money(q.total) : "—") + "</b></div>";
+  }
+  function renderProg() {
+    var el = $("stepProg"); if (!el) return;
+    var tot = (S.sc.trims.length ? 1 : 0) + 1 + 1, st = setupObj(); if (st) tot += st.questions.length;
+    var done = 1 + (S.sc.trims.length && S.trim ? 1 : 0) + (S.setup ? 1 : 0); if (st) st.questions.forEach(function (q) { if (S.answers[q]) done++; });
+    if (done >= tot) done = tot;
+    var m = missing(), bars = ""; for (var i = 0; i < tot; i++) bars += "<i" + (i < done ? ' class="on"' : "") + "></i>";
+    el.innerHTML = '<div class="prog-top"><span>' + (m.length ? "Next: <b>" + esc(m[0].label) + "</b>" : "<b>Ready to add to cart</b>") + "</span><span>Step " + Math.min(done + (m.length ? 1 : 0), tot) + " of " + tot + '</span></div><div class="prog-bar">' + bars + "</div>";
   }
   function renderCta() {
     if (!sellable()) return;
@@ -1421,7 +1542,9 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     $("shipLine").innerHTML = S.sc.leadTime ? esc(S.sc.leadTime) : "Order today, ships by <b>" + shipBy() + "</b> from Minnesota";
     $("stickyName").textContent = vName() + " · " + colorObj().name;
     $("stickyPrice").textContent = setupObj() ? setupObj().label + " · " + money(q.total) : "From " + money(cheapest().price);
-    $("stickySw").style.background = "linear-gradient(135deg," + colorObj().bolster + " 0 45%," + colorObj().main + " 45%)";
+    $("stickySw").style.background = "url(" + colorImg(0, 1) + ") center/cover";
+    var sb2 = $("snBuy"); if (sb2) sb2.textContent = m.length ? m[0].label : "Add to cart · " + money(q.total);
+    renderProg();
   }
   function renderNA() {
     var sell = sellable();
@@ -1465,7 +1588,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   function renderGallery(keep) {
     var gal = $("gal"), th = $("thumbs");
     if (!keep || !gal.children.length) {
-      gal.innerHTML = GAL.map(function (g, i) { return '<figure class="slide" data-i="' + i + '"><img src="' + img(g) + '" alt="' + esc(alt(g)) + '"' + (i > 1 ? ' loading="lazy"' : "") + ' decoding="async" width="1100" height="1100"></figure>'; }).join("");
+      gal.innerHTML = GAL.map(function (g, i) { return '<figure class="slide" data-i="' + i + '" style="background-image:url(' + img(g, 1) + ')"><img class="ld" onload="this.classList.remove(\'ld\')" src="' + img(g) + '" alt="' + esc(alt(g)) + '"' + (i > 1 ? ' loading="lazy"' : "") + ' decoding="async" width="1100" height="1100"></figure>'; }).join("");
       th.innerHTML = GAL.map(function (g, i) { return '<button type="button" role="tab" aria-selected="' + (i === S.slide) + '" data-t="' + i + '" aria-label="' + esc(g[1]) + '"><img src="' + img(g, 1) + '" alt="" loading="lazy" width="74" height="74"></button>'; }).join("");
     } else {
       [].forEach.call(gal.querySelectorAll("img"), function (im, i) { var g = GAL[i]; if (g[2]) return; im.classList.add("fade"); var n = new Image(); n.onload = function () { im.src = n.src; im.alt = alt(g); im.classList.remove("fade"); }; n.src = img(g); });
@@ -1642,8 +1765,36 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     $("relModelsH").textContent = "More " + S.v.make + " models";
     $("relModels").innerHTML = S.sc.related.models.map(function (m) { return '<a href="/pages/' + esc(m.handle) + '"><b>' + esc(m.name) + "</b><small><span>" + esc(m.note) + '</span><span aria-hidden="true">→</span></small></a>'; }).join("");
     $("rvScore").textContent = STORE.rating.value;
+    renderReviews(); renderVideos();
     $("rvMeta").textContent = STORE.rating.count.toLocaleString("en-US") + " reviews across all vehicles, collected by " + STORE.rating.source + ".";
   }
+
+  function renderReviews() {
+    var el = $("rvList"); if (!el || el.childNodes.length) return;
+    el.innerHTML = STORE.reviews.map(function (r, i) {
+      var dt = new Date(r.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      return '<article class="rv"><button type="button" class="rv-ph" data-rv="' + i + '" aria-label="Open photo from ' + esc(r.name) + '"><img src="' + r.photo + '" alt="Customer photo: ' + esc(r.vehicle) + ' seat covers" loading="lazy" width="700" height="525"></button><div class="rv-b"><span class="st" aria-label="5 out of 5 stars">★★★★★</span><h3>' + esc(r.title) + "</h3><p>" + esc(r.body) + '</p><span class="car">' + esc(r.vehicle) + '</span><div class="who"><span><b>' + esc(r.name) + '</b> · <span class="ver">✓ Verified buyer</span></span><span>' + dt + "</span></div></div></article>";
+    }).join("");
+  }
+  var VI = 0;
+  function vidSrc(v) { return "https://cdn.shopify.com/videos/c/o/v/" + v.id + ".mp4"; }
+  function renderVideos() {
+    var el = $("vids"); if (!el || el.childNodes.length) return;
+    el.innerHTML = STORE.videos.map(function (v, i) {
+      return '<button type="button" class="vid" data-vid="' + i + '" aria-label="Play video: ' + esc(v.t) + '"><img src="img/vid/vp' + (i + 1) + '.webp" alt="" loading="lazy" width="394" height="700"><video muted loop playsinline preload="none"></video><span class="pl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span><span class="vc">' + esc(v.t) + "<small>" + esc(v.s) + "</small></span></button>";
+    }).join("");
+    if (matchMedia("(hover:hover)").matches) [].forEach.call(el.querySelectorAll(".vid"), function (b) {
+      var vd = b.querySelector("video"), v = STORE.videos[+b.getAttribute("data-vid")];
+      b.addEventListener("mouseenter", function () { if (!vd.src) vd.src = vidSrc(v); var p = vd.play(); if (p && p.then) p.then(function () { b.classList.add("playing"); }).catch(function () {}); });
+      b.addEventListener("mouseleave", function () { vd.pause(); b.classList.remove("playing"); });
+    });
+  }
+  function openVid(i) {
+    VI = (i + STORE.videos.length) % STORE.videos.length; var pl = $("vplayer");
+    pl.src = vidSrc(STORE.videos[VI]); pl.poster = "img/vid/vp" + (VI + 1) + ".webp";
+    $("vmodal").classList.add("on"); document.body.style.overflow = "hidden"; var p = pl.play(); if (p && p.catch) p.catch(function () {}); $("vx").focus();
+  }
+  function closeVid() { var pl = $("vplayer"); pl.pause(); pl.removeAttribute("src"); pl.load(); $("vmodal").classList.remove("on"); document.body.style.overflow = ""; }
 
   /* ------------------------------ schema ------------------------------ */
   function schema() {
@@ -1687,8 +1838,20 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
       return;
     }
     S.cart = [{ line: line, q: quote(), c: colorObj() }];
-    renderDrawer(); openDrawer(true);
-    var cc = $("cartCount"); cc.hidden = false; cc.textContent = String(1 + STORE.gifts.length + (S.protection ? 1 : 0));
+    var cc = $("cartCount"), n = String(1 + STORE.gifts.length + (S.protection ? 1 : 0) + (S.addon ? 1 : 0));
+    flyToCart(function () { cc.hidden = false; cc.textContent = n; cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump"); renderDrawer(); openDrawer(true); });
+  }
+  function flyToCart(done) {
+    var from = document.querySelector("#gal .slide img") || $("cta"), to = $("openCart");
+    if (!from || !to || matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), sz = 90;
+    if (a.bottom < 0 || a.top > innerHeight) { a = $("cta").getBoundingClientRect(); }
+    var f = document.createElement("img"); f.className = "flyimg"; f.src = colorImg(0, 1); f.alt = "";
+    f.style.cssText = "left:" + (a.left + a.width / 2 - sz / 2) + "px;top:" + (a.top + a.height / 2 - sz / 2) + "px;width:" + sz + "px;height:" + sz + "px";
+    document.body.appendChild(f);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      f.style.transform = "translate(" + (b.left + b.width / 2 - (a.left + a.width / 2)) + "px," + (b.top + b.height / 2 - (a.top + a.height / 2)) + "px) scale(.15)"; f.style.opacity = ".4"; }); });
+    setTimeout(function () { f.remove(); done(); }, 820);
   }
   function thumb(c) {
     return '<svg viewBox="0 0 400 440" aria-hidden="true"><path d="M104 104 Q200 86 296 104 L318 300 Q200 320 82 300 Z" fill="' + c.bolster + '"/><path d="M146 116 Q200 106 254 116 L266 292 Q200 302 134 292 Z" fill="' + c.main + '"/><rect x="146" y="14" width="108" height="74" rx="28" fill="' + c.bolster + '"/><path d="M60 308 Q200 290 340 308 L356 396 Q200 422 44 396 Z" fill="' + c.bolster + '"/><path d="M122 318 Q200 310 278 318 L286 388 Q200 400 114 388 Z" fill="' + c.main + '"/></svg>';
@@ -1701,6 +1864,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     var h = '<div class="d-item"><div class="th">' + thumb(it.c) + "</div><div><b>" + esc(p["Your Vehicle"]) + " seat covers</b><small>" + esc(p.Setup) + "</small>" + (p.Trim ? "<small>Trim: " + esc(p.Trim) + "</small>" : "") +
       "<small>Ships by " + esc(p._ships_by) + "</small></div><div>" + money(q.price) + (q.compareAt ? '<small style="text-decoration:line-through">' + money(q.compareAt) + "</small>" : "") + "</div></div>";
     STORE.gifts.forEach(function (g) { h += '<div class="d-item" style="grid-template-columns:1fr auto"><div><b>' + esc(g.title) + '</b><small>Free add-on</small></div><div style="color:var(--good);font-weight:650"><s style="color:var(--mut);font-weight:400;margin-right:6px">' + money(g.value) + "</s>Free</div></div>"; });
+    if (q.addon) h += '<div class="d-item" style="grid-template-columns:1fr auto"><div><b>' + esc(STORE.addon.title) + "</b><small>Complete the set</small></div><div>" + money(q.addon) + "</div></div>";
     if (q.protection) h += '<div class="d-item" style="grid-template-columns:1fr auto"><div><b>' + esc(STORE.protection.title) + "</b><small>Added by you</small></div><div>" + money2(q.protection) + "</div></div>";
     b.innerHTML = h;
     f.innerHTML = '<div class="row"><span class="l">Subtotal</span><span>' + money(q.total) + '</span></div><div class="row" style="color:var(--good)"><span>You save</span><span>' + money(q.instant + q.gifts) + '</span></div><div class="row"><span class="l">Shipping</span><span>Free</span></div>' +
@@ -1773,12 +1937,19 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     if (a === "setup") chooseSetup(e.target.value);
     else if (a === "answer") { S.answers[e.target.getAttribute("data-q")] = e.target.value; renderBuy(); }
     else if (a === "color") { S.color = e.target.value; applyColor(); renderBuy(); }
+    else if (a === "addon") { S.addon = e.target.checked; renderSummary(); renderCta(); renderReview(); }
     else if (a === "protect") { S.protection = e.target.checked; renderSummary(); renderCta(); renderReview(); }
     else if (a === "cvmake") $("cvModel").innerHTML = DATA.changeVehicle.makes[e.target.value].map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("");
   });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-act],[data-view],[data-scn],[data-zone],[data-mode],[data-g],[data-t],[data-lb],[data-studio],[data-card],[data-hs],[data-cl],[data-cr],#hsToggle,#cmpUse,.slide,#cta,#stickyCta,#openCart,#closeCart,#scrim,#rpMin");
+    var t = e.target.closest("[data-act],[data-view],[data-scn],[data-zone],[data-mode],[data-g],[data-t],[data-lb],[data-studio],[data-card],[data-hs],[data-cl],[data-cr],[data-vid],[data-vnav],[data-rv],#vx,#vmodal,#snBuy,#hsToggle,#cmpUse,.slide,#cta,#stickyCta,#openCart,#closeCart,#scrim,#rpMin");
     if (!t) return;
+    if (t.hasAttribute("data-vid")) { openVid(Number(t.getAttribute("data-vid"))); return; }
+    if (t.hasAttribute("data-vnav")) { openVid(VI + Number(t.getAttribute("data-vnav"))); return; }
+    if (t.id === "vx" || (t.id === "vmodal" && e.target === t)) { closeVid(); return; }
+    if (t.id === "vmodal") return;
+    if (t.hasAttribute("data-rv")) { openLb(STORE.reviews.map(function (r) { return { src: r.photo, alt: "Customer photo: " + r.vehicle, cap: r.name + " · " + r.vehicle }; }), Number(t.getAttribute("data-rv"))); return; }
+    if (t.id === "snBuy") { if (missing().length) goToMissing(); else addToCart(); return; }
     if (t.id === "cta" || t.id === "stickyCta") { missing().length ? goToMissing() : addToCart(); return; }
     if (t.id === "openCart") { renderDrawer(); openDrawer(true); return; }
     if (t.id === "closeCart" || t.id === "scrim") { openDrawer(false); return; }
@@ -1805,7 +1976,8 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     if (a === "checkout") toast("In the store this opens Shopify checkout with the same total.");
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { if (S.lb) closeLb(); else openDrawer(false); }
+    if (e.key === "Escape") { if ($("vmodal").classList.contains("on")) { closeVid(); return; } if (S.lb) closeLb(); else openDrawer(false); }
+    if ($("vmodal").classList.contains("on") && /Arrow(Right|Left)/.test(e.key)) { openVid(VI + (e.key === "ArrowRight" ? 1 : -1)); return; }
     if (S.lb && /Arrow(Right|Left)/.test(e.key)) { S.lb.i = (S.lb.i + (e.key === "ArrowRight" ? 1 : -1) + S.lb.list.length) % S.lb.list.length; showLb(); return; }
     if (e.target.id === "gal" && /Arrow(Right|Left)/.test(e.key)) { e.preventDefault(); goSlide(S.slide + (e.key === "ArrowRight" ? 1 : -1)); }
     var z = e.target.closest && e.target.closest("[data-zone]");
@@ -1830,6 +2002,17 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     new IntersectionObserver(function (en) { var s = $("sticky"), vis = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; s.classList.toggle("show", vis); s.setAttribute("aria-hidden", String(!vis)); $("stickyCta").tabIndex = vis ? 0 : -1; }).observe($("cta"));
     var ro = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); ro.unobserve(x.target); } }); }, { threshold: .12 });
     document.querySelectorAll(".reveal").forEach(function (el) { ro.observe(el); });
+    // section nav: scrollspy + buy button once the main CTA is gone
+    var links = [].slice.call(document.querySelectorAll("#snav a")), secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    var spy = function () {
+      var y = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 65) + 70, cur = 0; secs.forEach(function (s, i) { if (s && !s.hidden && s.getBoundingClientRect().top - y <= 0) cur = i; });
+      links.forEach(function (a, i) { var on = i === cur; if (a.classList.contains("on") !== on) { a.classList.toggle("on", on); if (on) { var w = a.parentNode; w.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" }); } } });
+      var c = $("cta").getBoundingClientRect(); $("snav").classList.toggle("past", !!(S && S.sc) && sellable() && c.bottom < 0);
+    };
+    // THEME: measure the store header so the section nav docks right under it
+    var hd = document.querySelector(".shell-header, .header-wrapper, header"), setH = function () { if (hd) document.documentElement.style.setProperty("--hdr", (getComputedStyle(hd).position === "sticky" || getComputedStyle(hd).position === "fixed" ? hd.offsetHeight : 0) + "px"); };
+    setH(); addEventListener("resize", setH);
+    var raf = 0; addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true }); setTimeout(spy, 0);
   } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
 
   // countdown
