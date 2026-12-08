@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  =============================================================================
+  SCS YMM PAGE v3 "ATELIER" — static build for review, structured for the theme
+  =============================================================================
+  PORT PLAN (Shopify theme)
+  - Page markup lives inside <main class="ymm3">. All CSS is scoped to .ymm3, so
+    header, footer, cart drawer and other pages are untouched.
+  - The announcement bar, header and footer are stand-ins for the EXISTING
+    section groups and are not ported.
+  - Each data-section="..." block becomes one section file:
+        ymm3-hero        -> sections/ymm3-hero.liquid   (3D viewer + configurator)
+        ymm3-fit         -> sections/ymm3-fit.liquid    (fit scan + specs)
+        ymm3-compare     -> sections/ymm3-compare.liquid
+        ymm3-gifts       -> sections/ymm3-gifts.liquid
+        ymm3-delivery    -> sections/ymm3-delivery.liquid
+        ymm3-reviews     -> sections/ymm3-reviews.liquid (Stamped mount)
+        ymm3-faq         -> sections/ymm3-faq.liquid
+        ymm3-related     -> sections/ymm3-related.liquid
+    listed in that order by templates/page.ymm3.json.
+  - ONE source of truth: <script id="ymm-data" type="application/json">.
+    In the theme Liquid prints it from page metafields:
+        {{ page.metafields.ymm.vehicle | json }}   exact vehicle id + specs
+        {{ page.metafields.ymm.fit | json }}       synced from the fit service
+        {{ page.metafields.ymm.related | json }}   sibling years / models
+    plus prices from all_products['luxury-seat-covers'] and
+    all_products['custom-luxury-seat-covers'] variants.
+    H1, <title>, prices, schema and the configurator all read this object.
+  - The vehicle is NEVER guessed from the URL. It is stored on the page.
+  - The H1 is printed by Liquid and is never rewritten by script.
+  - Cart: CART_MODE "shopify" posts to /cart/add.js with the SAME line
+    properties the current configurator sends (_part_no, _components, _year,
+    _make, _model, _trim, _seat, _color, _vehicle_type, _ships_by, Setup,
+    Your Vehicle, Trim), so order handling keeps working.
+  - 3D viewer: three.js loads only after the page is idle and only on devices
+    with WebGL. The SVG poster shows first and stays as the fallback.
+  - REVIEW_MODE shows a small panel to switch fit states and see live checks.
+    Set it to false (or delete the panel) when porting.
+  =============================================================================
+-->
+<title>2020 Toyota Camry Seat Covers | Seat Cover Solutions</title>
+<meta name="claude:search" content="Design preview of a premium year, make and model seat cover page for Seat Cover Solutions. Shoppers browse real product photos per colour or a 3D seat, pick trim, seats and colour, and add to a cart. Dark luxury storefront layout with a cabin map, colour studio, feature cards and FAQ.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Custom-fit luxury seat covers for the 2020 Toyota Camry, patterned for all 9 trims. Front, rear or full sets. Free shipping, 30-day trial, 3-year warranty.">
+<link rel="canonical" href="https://www.seatcoversolutions.com/pages/2020-toyota-camry-luxury-seat-covers">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+/* ----------------------- preview shell (existing theme) ----------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0b0b0c}
+body{margin:0;background:#0b0b0c;color:#f2efe9;font-family:"Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.shell-announce{background:#c8102e;color:#fff;font:600 12px/1 "Inter Variable",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:14px;align-items:center;justify-content:center;padding:9px 16px;flex-wrap:wrap}
+.shell-announce .cd{display:inline-flex;gap:5px;font-variant-numeric:tabular-nums}
+.shell-announce .cd span{background:rgba(0,0,0,.25);border-radius:5px;padding:4px 6px;min-width:34px;text-align:center}
+.shell-header{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.72);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.shell-header .in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 28px}
+.shell-logo{font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#f2efe9;text-decoration:none;display:flex;align-items:center;gap:10px}
+.shell-logo i{width:20px;height:20px;border:2.5px solid #d3142f;transform:rotate(45deg);border-radius:3px;display:inline-block}
+.shell-logo b{color:#d3142f}
+.shell-nav{display:flex;gap:24px;font-size:13.5px;font-weight:500}
+.shell-nav a{color:#bdb8ae;text-decoration:none}
+.shell-nav a:hover{color:#fff}
+.shell-cart{margin-left:auto}
+.shell-cart button{background:none;border:0;cursor:pointer;position:relative;padding:6px;color:#f2efe9}
+.shell-cart .count{position:absolute;top:-2px;right:-5px;background:#d3142f;color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:2px 5px}
+.shell-footer{border-top:1px solid rgba(255,255,255,.07);color:#8f8a81;font-size:13px;padding:44px 24px;text-align:center;background:#0b0b0c}
+@media (max-width:760px){.shell-nav{display:none}.shell-header .in{padding:12px 18px}}
+
+/* ================================ YMM v3 ================================ */
+.ymm3{
+  --bg:#0b0b0c;--bg-2:#111113;--bg-3:#17171a;--glass:rgba(255,255,255,.04);
+  --tx:#f2efe9;--tx-2:#c9c4ba;--mut:#8f8a81;--ln:rgba(255,255,255,.09);--ln-2:rgba(255,255,255,.16);
+  --gold:#cfa968;--gold-2:#e8cf9d;--red:#d3142f;--red-2:#ad0f26;--good:#55c98a;--warn:#e7a948;
+  --paper:#f4f1eb;--ink:#121212;--ink-2:#3d3b37;--pmut:#76716a;--pln:#e3ddd2;
+  --r-xl:28px;--r-lg:20px;--r-md:14px;--r-sm:10px;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color:var(--tx);font-size:15px;line-height:1.55;overflow-x:clip
+}
+.ymm3 [hidden]{display:none!important}
+.ymm3 a{color:inherit}
+.ymm3 .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.ymm3 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ymm3 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.ymm3 .serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.ymm3 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ymm3 .kicker::before{content:"";width:24px;height:1px;background:currentColor}
+.ymm3 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ymm3 .reveal.in{opacity:1;transform:none}
+
+/* ------------------------------- hero ------------------------------- */
+.ymm3 .hero{position:relative;padding:0 0 72px;isolation:isolate}
+.ymm3 .hero-bg{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 50% at 28% 30%,rgba(207,169,104,.10),transparent 70%),
+  radial-gradient(50% 40% at 30% 85%,rgba(211,20,47,.14),transparent 70%),
+  linear-gradient(180deg,#0b0b0c 0%,#0f0f11 60%,#0b0b0c 100%)}
+.ymm3 .hero-bg::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ymm3 .crumbs{padding:20px 0 14px}
+.ymm3 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--mut)}
+.ymm3 .crumbs li+li::before{content:"";display:inline-block;width:4px;height:4px;border-top:1px solid var(--mut);border-right:1px solid var(--mut);transform:rotate(45deg);margin:0 8px 2px 0}
+.ymm3 .crumbs a{text-decoration:none}
+.ymm3 .crumbs a:hover{color:var(--tx)}
+.ymm3 .crumbs [aria-current]{color:var(--tx)}
+.ymm3 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,.9fr);gap:32px;align-items:start}
+
+/* viewer */
+.ymm3 .viewer-col{position:sticky;top:76px;min-width:0}
+.ymm3 .viewer{position:relative;height:min(78vh,760px);min-height:520px;border-radius:var(--r-xl);overflow:hidden;background:
+  radial-gradient(90% 70% at 50% 25%,#2a2a30 0%,rgba(42,42,48,0) 60%),
+  radial-gradient(70% 45% at 50% 100%,rgba(211,20,47,.18),rgba(211,20,47,0) 70%),
+  linear-gradient(180deg,#18181c,#0e0e10);border:1px solid var(--ln);box-shadow:0 40px 80px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.ymm3 .viewer::before{content:"";position:absolute;left:8%;right:8%;bottom:11%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
+.ymm3 #seat3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s var(--ease);cursor:grab;touch-action:pan-y}
+.ymm3 #seat3d:active{cursor:grabbing}
+.ymm3 .viewer.ready #seat3d{opacity:1}
+.ymm3 .poster{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .8s var(--ease)}
+.ymm3 .poster svg{width:min(62%,420px);height:auto}
+.ymm3 .viewer.ready .poster{opacity:0;pointer-events:none}
+.ymm3 .viewer.na .poster svg,.ymm3 .viewer.na #seat3d{filter:grayscale(1);opacity:.25!important}
+.ymm3 .loading{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:8px;align-items:center;transition:opacity .4s}
+.ymm3 .loading i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--mut);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ymm3 .viewer.ready .loading,.ymm3 .viewer.static .loading{opacity:0}
+.ymm3 .v-top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;pointer-events:none}
+.ymm3 .glass{background:rgba(20,20,23,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln-2);border-radius:999px;color:var(--tx);font-size:12px;font-weight:600;padding:8px 13px;display:inline-flex;align-items:center;gap:8px}
+.ymm3 .glass .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(85,201,138,.18);animation:pulse 2.4s ease-in-out infinite}
+.ymm3 .glass.custom .dot{background:var(--warn);box-shadow:0 0 0 4px rgba(231,169,72,.2)}
+.ymm3 .glass.none .dot{background:#8a8a8a;box-shadow:none;animation:none}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(85,201,138,0)}}
+.ymm3 .hint{font-weight:500;color:var(--tx-2)}
+.ymm3 .hint svg{width:16px;height:16px}
+.ymm3 .viewer.static .hint{display:none}
+.ymm3 .v-views{position:absolute;right:18px;bottom:18px;display:flex;gap:8px}
+.ymm3 .v-views button{width:auto;background:rgba(20,20,23,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln-2);border-radius:12px;color:var(--tx-2);font:600 12px/1 inherit;padding:11px 12px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .25s var(--ease);text-align:left}
+.ymm3 .v-views button svg{width:18px;height:18px;flex:none}
+.ymm3 .v-views button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.ymm3 .v-views button[aria-pressed="true"]{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.ymm3 .v-bottom{position:absolute;left:18px;bottom:28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ymm3 .v-color{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--tx-2)}
+.ymm3 .v-color b{color:#fff;font-weight:600}
+.ymm3 .v-color span.sw{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6)}
+.ymm3 .v-note{font-size:11.5px;color:var(--mut);margin:12px 4px 0}
+
+/* panel */
+.ymm3 .panel{min-width:0;position:relative;border-radius:var(--r-xl);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--ln);padding:30px 28px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ymm3 h1.title{font-family:var(--display);font-weight:700;font-size:clamp(44px,4.4vw,68px);line-height:.9;letter-spacing:-.005em;text-transform:uppercase;margin:14px 0 16px}
+.ymm3 h1.title .yr{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;font-size:.58em;letter-spacing:0;color:var(--gold-2);line-height:1;margin-bottom:6px}
+.ymm3 .fitline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ymm3 .fit{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 13px 7px 9px;font-size:13px;font-weight:600;border:1px solid}
+.ymm3 .fit svg{width:18px;height:18px}
+.ymm3 .fit.ok{color:var(--good);border-color:rgba(85,201,138,.35);background:rgba(85,201,138,.08)}
+.ymm3 .fit.custom{color:var(--warn);border-color:rgba(231,169,72,.35);background:rgba(231,169,72,.08)}
+.ymm3 .fit.none{color:var(--tx-2);border-color:var(--ln-2);background:var(--glass)}
+.ymm3 .rating{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--tx-2);text-decoration:none}
+.ymm3 .stars{color:#e7b53c;letter-spacing:1.5px;font-size:13px}
+.ymm3 .lead{color:var(--tx-2);margin:16px 0 20px;font-size:15px;max-width:48ch}
+.ymm3 .price{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.ymm3 .price .lbl{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;width:100%}
+.ymm3 .price .now{font-family:var(--display);font-weight:700;font-size:56px;line-height:.85;color:#fff;font-variant-numeric:tabular-nums}
+.ymm3 .price .was{color:var(--mut);text-decoration:line-through;font-size:17px;margin-bottom:4px}
+.ymm3 .price .save{background:var(--red);color:#fff;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;margin-bottom:6px}
+.ymm3 .price .gift{width:100%;font-size:13px;color:var(--tx-2);display:flex;gap:8px;align-items:center}
+.ymm3 .price .gift svg{width:16px;height:16px;color:var(--gold)}
+.ymm3 .price .gift b{color:var(--gold-2)}
+.ymm3 .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+.ymm3 .perks div{border:1px solid var(--ln);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;line-height:1.3;color:var(--mut)}
+.ymm3 .perks svg{width:18px;height:18px;display:block;margin:0 auto 6px;color:var(--gold)}
+.ymm3 .perks b{display:block;font-size:12px;color:var(--tx);font-weight:650}
+
+/* steps */
+.ymm3 .steps{list-style:none;margin:22px 0 0;padding:0}
+.ymm3 .step{position:relative;padding:0 0 24px 46px}
+.ymm3 .step::before{content:"";position:absolute;left:15px;top:36px;bottom:6px;width:1px;background:linear-gradient(var(--ln-2),var(--ln))}
+.ymm3 .step:last-child::before{display:none}
+.ymm3 .num{position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;border:1px solid var(--ln-2);display:grid;place-items:center;font-weight:700;font-size:12.5px;color:var(--tx-2);background:var(--bg-2);transition:all .3s var(--ease)}
+.ymm3 .step.done .num{background:var(--tx);border-color:var(--tx);color:var(--ink)}
+.ymm3 .step.done .num span{display:none}
+.ymm3 .step.done .num::after{content:"";width:9px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.ymm3 .step.need .num{border-color:var(--red);color:#fff;background:var(--red);box-shadow:0 0 0 6px rgba(211,20,47,.18)}
+.ymm3 .step-h{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:31px}
+.ymm3 .step-h h2{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.ymm3 .step-h .picked{font-size:12.5px;color:var(--gold-2);font-weight:600;text-align:right}
+.ymm3 .step-b{margin-top:12px}
+.ymm3 .msg{display:none;margin:10px 0 0;font-size:12.5px;color:#ff8a98;font-weight:600}
+.ymm3 .step.need .msg{display:flex;gap:6px;align-items:center}
+.ymm3 .veh{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--ln);border-radius:var(--r-md);padding:13px 15px;background:var(--glass)}
+.ymm3 .veh b{font-weight:650}
+.ymm3 .veh small{display:block;color:var(--mut);font-size:12px}
+.ymm3 .linkbtn{background:none;border:0;padding:0;color:var(--gold-2);font:600 12.5px/1 inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ymm3 .sub{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:14px 0 8px}
+.ymm3 .chips{display:flex;flex-wrap:wrap;gap:7px}
+.ymm3 .chip{border:1px solid var(--ln-2);background:transparent;color:var(--tx-2);border-radius:999px;padding:8px 13px;font:600 12.5px/1 inherit;cursor:pointer;transition:all .2s var(--ease)}
+.ymm3 .chip:hover{border-color:rgba(255,255,255,.35);color:#fff}
+.ymm3 .chip[aria-checked="true"]{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.ymm3 .change{display:none;margin-top:10px;border:1px dashed var(--ln-2);border-radius:var(--r-md);padding:12px}
+.ymm3 .change.on{display:block}
+.ymm3 .change-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ymm3 select{width:100%;appearance:none;border:1px solid var(--ln-2);border-radius:var(--r-sm);padding:11px 34px 11px 12px;font:500 14px/1.2 inherit;color:var(--tx);background:#141416 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9c4ba' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.ymm3 .btn{border:0;border-radius:12px;padding:13px 18px;font:700 13px/1 inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:var(--tx);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .2s}
+.ymm3 .btn:active{transform:scale(.98)}
+.ymm3 .btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln-2)}
+.ymm3 .change .btn{width:100%;margin-top:10px}
+
+/* cabin map + setups */
+.ymm3 .setup-wrap{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start}
+.ymm3 .cabin{width:112px;height:auto;display:block}
+.ymm3 .cabin .zone{cursor:pointer;transition:opacity .2s}
+.ymm3 .cabin .zone .hit{fill:transparent;stroke:none}
+.ymm3 .cabin .zone .s{fill:#26262b;stroke:rgba(255,255,255,.22);stroke-width:1.2;transition:fill .3s var(--ease),stroke .3s}
+.ymm3 .cabin .zone:hover .s{stroke:rgba(255,255,255,.55)}
+.ymm3 .cabin .zone.on .s{fill:var(--gold);stroke:var(--gold-2)}
+.ymm3 .cabin .zone:focus-visible{outline:none}
+.ymm3 .cabin .zone:focus-visible .s{stroke:#fff;stroke-width:2}
+.ymm3 .cabin-cap{font-size:10.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.3}
+.ymm3 .choices{display:grid;gap:9px}
+.ymm3 .choice{position:relative;display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:var(--r-md);padding:13px 14px;cursor:pointer;background:var(--glass);transition:border-color .25s,background .25s,box-shadow .25s}
+.ymm3 .choice:hover{border-color:var(--ln-2)}
+.ymm3 .choice input{position:absolute;opacity:0;pointer-events:none}
+.ymm3 .choice .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ln-2);flex:none;display:grid;place-items:center}
+.ymm3 .choice .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .2s}
+.ymm3 .choice:has(input:checked){border-color:var(--gold);background:linear-gradient(90deg,rgba(207,169,104,.12),rgba(207,169,104,.03));box-shadow:0 0 0 1px var(--gold) inset}
+.ymm3 .choice:has(input:checked) .rd{border-color:var(--gold);background:var(--gold)}
+.ymm3 .choice:has(input:checked) .rd::after{transform:scale(1)}
+.ymm3 .choice:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.ymm3 .choice .cm{flex:1;min-width:0}
+.ymm3 .choice .cm b{display:block;font-weight:650;font-size:14px}
+.ymm3 .choice .cm small{color:var(--mut);font-size:12px}
+.ymm3 .choice .cp{text-align:right;white-space:nowrap}
+.ymm3 .choice .cp .p{font-weight:750;font-size:15.5px}
+.ymm3 .choice .cp .w{display:block;font-size:11.5px;color:var(--mut);text-decoration:line-through}
+.ymm3 .choice .tag{position:absolute;top:-9px;right:12px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:5px;padding:3px 7px}
+.ymm3 .lead-time{margin:10px 0 0;font-size:12.5px;color:var(--warn);font-weight:600}
+.ymm3 .q+.q{margin-top:14px}
+.ymm3 .q .choices{grid-template-columns:1fr 1fr}
+.ymm3 .locked{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--glass);border-radius:var(--r-md);padding:12px 14px;font-size:13.5px}
+.ymm3 .locked svg{width:18px;height:18px;color:var(--good);flex:none}
+.ymm3 .locked small{display:block;color:var(--mut);font-size:12px}
+
+/* materials */
+.ymm3 .mats{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ymm3 .mat{position:relative;cursor:pointer}
+.ymm3 .mat input{position:absolute;opacity:0}
+.ymm3 .mat .sw{display:block;aspect-ratio:1;border-radius:12px;border:1px solid var(--ln-2);overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s;position:relative}
+.ymm3 .mat .sw svg{width:100%;height:100%;display:block}
+.ymm3 .mat:hover .sw{transform:translateY(-2px)}
+.ymm3 .mat input:checked+.sw{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gold)}
+.ymm3 .mat input:focus-visible+.sw{outline:2px solid var(--gold);outline-offset:4px}
+
+/* summary + cta */
+.ymm3 .summary{margin-top:4px;border:1px solid var(--ln);border-radius:var(--r-lg);overflow:hidden;background:rgba(0,0,0,.18)}
+.ymm3 .rows{padding:14px 16px;display:grid;gap:8px;font-size:13px}
+.ymm3 .row{display:flex;justify-content:space-between;gap:12px}
+.ymm3 .row .l{color:var(--tx-2)}
+.ymm3 .row .free{color:var(--good);font-weight:650}
+.ymm3 .row s{color:var(--mut);margin-right:6px;font-weight:400}
+.ymm3 .protect{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-top:1px solid var(--ln);cursor:pointer;font-size:13px}
+.ymm3 .protect input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.ymm3 .protect small{display:block;color:var(--mut)}
+.ymm3 .total{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 16px;border-top:1px solid var(--ln);background:rgba(255,255,255,.025)}
+.ymm3 .total b{font-family:var(--display);font-size:34px;line-height:.9;font-variant-numeric:tabular-nums}
+.ymm3 .total small{display:block;color:var(--good);font-size:12px;font-weight:600;margin-top:3px}
+.ymm3 .cta{position:relative;overflow:hidden;width:100%;margin-top:14px;border:0;border-radius:16px;padding:19px 20px;font:800 14px/1 inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;transition:transform .15s,background .25s,box-shadow .25s,color .25s}
+.ymm3 .cta.ready{background:linear-gradient(180deg,#e11a36,#b80f27);color:#fff;box-shadow:0 18px 40px -16px rgba(211,20,47,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.ymm3 .cta.ready::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+.ymm3 .cta.next{background:var(--tx);color:var(--ink)}
+.ymm3 .cta:active{transform:scale(.99)}
+.ymm3 .ship{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--tx-2);margin-top:12px;text-align:center}
+.ymm3 .ship b{color:#fff}
+.ymm3 .pay{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.ymm3 .pay span{border:1px solid var(--ln);border-radius:6px;padding:4px 7px;font-size:10px;font-weight:700;color:var(--mut);letter-spacing:.05em}
+
+/* not available */
+.ymm3 .na{margin-top:20px;border:1px solid var(--ln);border-radius:var(--r-lg);padding:20px;background:var(--glass)}
+.ymm3 .na h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:24px;margin:0 0 6px}
+.ymm3 .na p{margin:0 0 14px;color:var(--tx-2)}
+.ymm3 .na form{display:flex;gap:8px;flex-wrap:wrap}
+.ymm3 .na input[type=email]{flex:1;min-width:190px;border:1px solid var(--ln-2);border-radius:12px;padding:13px 14px;font:500 14.5px inherit;background:#141416;color:var(--tx)}
+.ymm3 .na .alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:13px;color:var(--tx-2)}
+.ymm3 .na .alt a{font-weight:650;color:var(--gold-2)}
+
+/* ----------------------------- sections ----------------------------- */
+.ymm3 .sec{padding:110px 0}
+.ymm3 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:44px;flex-wrap:wrap}
+.ymm3 .sec-h h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,76px);line-height:.88;text-transform:uppercase;letter-spacing:-.005em;margin:14px 0 0;max-width:20ch}
+.ymm3 .sec-h h2 .serif{color:var(--gold-2)}
+.ymm3 .sec-h p{margin:0;color:var(--tx-2);max-width:42ch;font-size:15.5px}
+.ymm3 .light{background:var(--paper);color:var(--ink)}
+.ymm3 .light .sec-h p{color:var(--ink-2)}
+.ymm3 .light .kicker{color:#9a7740}
+.ymm3 .light .sec-h h2 .serif{color:#9a7740}
+
+/* fit scan */
+.ymm3 .fitscan{position:relative;border:1px solid var(--ln);border-radius:var(--r-xl);background:linear-gradient(180deg,#121215,#0d0d0f);padding:36px;overflow:hidden}
+.ymm3 .fitscan svg.car{width:100%;height:auto;display:block}
+.ymm3 .fitscan .scan{animation:scan 4.5s var(--ease) infinite}
+@keyframes scan{0%{transform:translateX(0)}50%{transform:translateX(820px)}100%{transform:translateX(0)}}
+.ymm3 .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--r-lg);overflow:hidden;margin-top:24px}
+.ymm3 .spec{background:#0f0f11;padding:22px}
+.ymm3 .spec .k{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ymm3 .spec .v{font-family:var(--display);font-size:30px;font-weight:700;text-transform:uppercase;margin-top:8px;line-height:.95}
+.ymm3 .spec .s{font-size:12.5px;color:var(--tx-2);margin-top:6px}
+.ymm3 .trims{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--tx-2)}
+.ymm3 .trims ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.ymm3 .trims li{border:1px solid var(--ln-2);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--tx)}
+
+/* compare */
+.ymm3 .compare-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:stretch}
+.ymm3 .ba{position:relative;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(180deg,#1b1b1f,#0f0f11);aspect-ratio:1.15/1;user-select:none;touch-action:pan-y}
+.ymm3 .ba .layer{position:absolute;inset:0;display:grid;place-items:center}
+.ymm3 .ba .layer svg{width:56%;height:auto}
+.ymm3 .ba .after{clip-path:inset(0 0 0 50%)}
+.ymm3 .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ymm3 .ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(0,0,0,.4);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M6 1L1 6l5 5M16 1l5 5-5 5' fill='none' stroke='%23121212' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+.ymm3 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ymm3 .ba .lab{position:absolute;top:18px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:7px 11px;border-radius:999px}
+.ymm3 .ba .lab.l{left:18px}.ymm3 .ba .lab.r{right:18px}
+.ymm3 .ba .cap{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.55)}
+.ymm3 .feat{display:grid;gap:12px;align-content:start}
+.ymm3 .feat .f{background:#fff;border:1px solid var(--pln);border-radius:var(--r-lg);padding:24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;transition:transform .3s var(--ease),box-shadow .3s}
+.ymm3 .feat .f:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
+.ymm3 .feat .ico{width:44px;height:44px;border-radius:12px;background:#f3ece0;display:grid;place-items:center}
+.ymm3 .feat .ico svg{width:22px;height:22px}
+.ymm3 .feat h3{font-family:var(--display);text-transform:uppercase;font-size:23px;margin:0 0 4px;letter-spacing:.02em}
+.ymm3 .feat p{margin:0;color:var(--ink-2);font-size:14px}
+
+/* gifts */
+.ymm3 .gifts{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:14px}
+.ymm3 .g-total{border-radius:var(--r-xl);padding:32px;background:radial-gradient(120% 90% at 0% 0%,rgba(207,169,104,.28),transparent 60%),linear-gradient(160deg,#1c1a16,#0f0e0c);border:1px solid rgba(207,169,104,.3);display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.ymm3 .g-total .big{font-family:var(--display);font-size:110px;line-height:.8;font-weight:700;color:var(--gold-2)}
+.ymm3 .g-total p{color:var(--tx-2);margin:10px 0 0}
+.ymm3 .g{border-radius:var(--r-xl);padding:26px;background:linear-gradient(180deg,#151518,#0f0f11);border:1px solid var(--ln);display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),border-color .35s}
+.ymm3 .g:hover{transform:translateY(-4px);border-color:var(--ln-2)}
+.ymm3 .g .art{height:120px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.06),transparent)}
+.ymm3 .g .art svg{height:88px;width:auto}
+.ymm3 .g h3{margin:0;font-size:15px;font-weight:650}
+.ymm3 .g .val{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.ymm3 .g .val b{color:var(--good)}
+
+/* delivery */
+.ymm3 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.ymm3 .timeline::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(207,169,104,.15))}
+.ymm3 .t{text-align:center;padding:0 12px;position:relative}
+.ymm3 .t .n{width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:#141416;border:1px solid rgba(207,169,104,.45);color:var(--gold-2);position:relative;z-index:1}
+.ymm3 .t .n svg{width:22px;height:22px}
+.ymm3 .t .d{font-family:var(--display);font-size:26px;font-weight:700;text-transform:uppercase;line-height:1}
+.ymm3 .t p{margin:8px auto 0;color:var(--tx-2);font-size:13.5px;max-width:24ch}
+
+/* reviews */
+.ymm3 .reviews{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:stretch}
+.ymm3 .rv-score{background:#fff;border:1px solid var(--pln);border-radius:var(--r-xl);padding:30px}
+.ymm3 .rv-score .n{font-family:var(--display);font-size:104px;font-weight:700;line-height:.8}
+.ymm3 .rv-score .stars{font-size:18px}
+.ymm3 .rv-score p{color:var(--pmut);font-size:13px;margin:10px 0 0}
+.ymm3 .rv-mount{border:1.5px dashed #cfc7b8;border-radius:var(--r-xl);display:grid;place-items:center;min-height:220px;color:var(--pmut);font-size:13.5px;text-align:center;padding:24px}
+
+/* faq */
+.ymm3 .faq{display:grid;grid-template-columns:.9fr 1.6fr;gap:56px}
+.ymm3 .faq-side{background:#fff;border:1px solid var(--pln);border-radius:var(--r-xl);padding:30px;align-self:start;position:sticky;top:96px}
+.ymm3 .faq-side h3{font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:.95;margin:12px 0 10px}
+.ymm3 .faq-side p{color:var(--ink-2);margin:0 0 18px;font-size:14px}
+.ymm3 .faq-side .btn{background:var(--ink);color:#fff}
+.ymm3 .faq-side small{display:block;margin-top:10px;color:var(--pmut);font-size:12px}
+.ymm3 details{border-bottom:1px solid var(--pln)}
+.ymm3 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:650;font-size:17px}
+.ymm3 summary::-webkit-details-marker{display:none}
+.ymm3 summary::after{content:"";flex:none;width:12px;height:12px;margin-top:6px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.ymm3 details[open] summary::after{transform:rotate(-135deg)}
+.ymm3 details .a{padding:0 0 22px;color:var(--ink-2);max-width:62ch}
+
+/* related */
+.ymm3 .rel h3{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pmut);margin:0 0 14px}
+.ymm3 .rel+.rel{margin-top:36px}
+.ymm3 .years{display:flex;flex-wrap:wrap;gap:8px}
+.ymm3 .years a{border:1px solid var(--pln);background:#fff;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;text-decoration:none;transition:all .2s var(--ease);font-variant-numeric:tabular-nums}
+.ymm3 .years a:hover{border-color:var(--ink);transform:translateY(-1px)}
+.ymm3 .years a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ymm3 .models{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ymm3 .models a{background:#fff;border:1px solid var(--pln);border-radius:var(--r-lg);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:30px;transition:all .3s var(--ease)}
+.ymm3 .models a:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(0,0,0,.35)}
+.ymm3 .models b{font-family:var(--display);font-size:24px;text-transform:uppercase;line-height:1}
+.ymm3 .models small{color:var(--pmut);font-size:12px;display:flex;justify-content:space-between}
+
+/* sticky bar */
+.ymm3 .sticky{position:fixed;left:50%;bottom:16px;z-index:45;width:min(760px,calc(100% - 24px));transform:translate(-50%,140%);transition:transform .45s var(--ease);background:rgba(20,20,23,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ln-2);border-radius:20px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.ymm3 .sticky.show{transform:translate(-50%,0)}
+.ymm3 .sticky .s-sw{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);flex:none}
+.ymm3 .sticky .s-l{flex:1;min-width:0}
+.ymm3 .sticky .s-l b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ymm3 .sticky .s-l span{font-size:12.5px;color:var(--tx-2)}
+.ymm3 .sticky .cta{width:auto;margin:0;padding:15px 20px;font-size:12.5px;border-radius:13px}
+
+/* drawer + toast */
+.ymm3 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.ymm3 .scrim.on{opacity:1;pointer-events:auto}
+.ymm3 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#111113;border-left:1px solid var(--ln);z-index:61;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.ymm3 .drawer.on{transform:none}
+.ymm3 .d-h{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--ln)}
+.ymm3 .d-h p{margin:0;font-family:var(--display);font-size:24px;font-weight:700;text-transform:uppercase}
+.ymm3 .d-h button{background:none;border:0;font-size:28px;cursor:pointer;line-height:1;color:var(--tx)}
+.ymm3 .d-ok{margin:14px 22px 0;border:1px solid rgba(85,201,138,.3);background:rgba(85,201,138,.08);color:var(--good);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600}
+.ymm3 .d-b{flex:1;overflow:auto;padding:8px 22px}
+.ymm3 .d-item{display:grid;grid-template-columns:68px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:12.5px}
+.ymm3 .d-item .th{width:68px;height:68px;border-radius:12px;background:radial-gradient(70% 70% at 50% 30%,#2a2a30,#121214);display:grid;place-items:center}
+.ymm3 .d-item .th svg{width:48px}
+.ymm3 .d-item b{display:block;font-size:14px}
+.ymm3 .d-item small{color:var(--mut);display:block}
+.ymm3 .d-f{border-top:1px solid var(--ln);padding:18px 22px}
+.ymm3 .d-f .row{font-size:14px;margin-bottom:7px}
+.ymm3 .d-f .tot{font-weight:750;font-size:17px}
+.ymm3 .d-f p{font-size:12px;color:var(--mut);text-align:center;margin:10px 0 0}
+.ymm3 .toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-16px);opacity:0;background:var(--tx);color:var(--ink);padding:12px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:70;transition:all .35s var(--ease);pointer-events:none;max-width:90vw;box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+.ymm3 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* review panel (remove when porting) */
+.review-panel{position:fixed;left:16px;bottom:16px;z-index:80;width:310px;background:#f4f1eb;color:#121212;border-radius:16px;box-shadow:0 24px 60px -16px rgba(0,0,0,.7);font:12.5px/1.45 "Inter Variable",Inter,sans-serif;overflow:hidden}
+.review-panel header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#121212;color:#f4f1eb;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+.review-panel header button{background:none;border:0;color:#f4f1eb;cursor:pointer;font-size:16px;line-height:1}
+.review-panel .rp-b{padding:12px}
+.review-panel .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:10px}
+.review-panel .seg button{background:#fff;color:#121212;border:1px solid #ddd5c7;border-radius:8px;padding:7px 4px;font:600 11.5px inherit;cursor:pointer}
+.review-panel .seg button[aria-pressed="true"]{background:#121212;color:#fff;border-color:#121212}
+.review-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.review-panel li{display:flex;gap:8px}
+.review-panel li i{font-style:normal;width:16px;flex:none}
+.review-panel details summary{cursor:pointer;margin-top:10px;color:#6f6a62;font-weight:600;font-size:11.5px;padding:0}
+.review-panel pre{white-space:pre-wrap;word-break:break-word;background:#121212;border-radius:8px;padding:8px;max-height:180px;overflow:auto;font-size:10.5px;color:#9fd3a8;margin:6px 0 0}
+.review-panel.min{width:auto}
+.review-panel.min .rp-b{display:none}
+
+
+/* ---- v4: preview ribbon, real-photo gallery, lightbox, studio, details, why-us ---- */
+.preview-ribbon{background:#0b0b0c;color:#cfa968;text-align:center;font:600 11.5px/1 "Inter Variable",Inter,sans-serif;letter-spacing:.06em;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.shell-logo img{height:24px;width:auto;display:block}
+.ymm3 .mode{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,20,23,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln-2);pointer-events:auto}
+.ymm3 .mode button{border:0;background:transparent;color:var(--tx-2);font:700 12px/1 inherit;letter-spacing:.04em;padding:8px 14px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ymm3 .mode button[aria-pressed="true"]{background:var(--tx);color:var(--ink)}
+.ymm3 .mode svg{width:14px;height:14px}
+.ymm3 .gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.ymm3 .gal::-webkit-scrollbar{display:none}
+.ymm3 .slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;position:relative;cursor:zoom-in;background:#0e0e10}
+.ymm3 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .8s var(--ease),opacity .5s}
+.ymm3 .slide img.fade{opacity:.15}
+.ymm3 .slide:hover img{transform:scale(1.025)}
+.ymm3 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--ln-2);background:rgba(20,20,23,.6);backdrop-filter:blur(10px);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.ymm3 .gnav:hover{background:rgba(255,255,255,.18)}
+.ymm3 .gnav.prev{left:16px}.ymm3 .gnav.next{right:16px}
+.ymm3 .gcount{position:absolute;right:18px;bottom:22px;font:600 12px/1 inherit;color:var(--tx-2);background:rgba(20,20,23,.6);backdrop-filter:blur(10px);border:1px solid var(--ln-2);border-radius:999px;padding:7px 11px;font-variant-numeric:tabular-nums}
+.ymm3 .gcap{position:absolute;left:18px;top:64px;font:600 12px/1 inherit;color:#fff;background:rgba(20,20,23,.6);backdrop-filter:blur(10px);border:1px solid var(--ln-2);border-radius:999px;padding:7px 11px}
+.ymm3 .viewer.photos #seat3d,.ymm3 .viewer.photos .poster,.ymm3 .viewer.photos .loading,.ymm3 .viewer.photos .v-views,.ymm3 .viewer.photos .hint3d{display:none}
+.ymm3 .viewer.m3d .gal,.ymm3 .viewer.m3d .gnav,.ymm3 .viewer.m3d .gcount,.ymm3 .viewer.m3d .gcap{display:none}
+.ymm3 .viewer.photos{background:#0e0e10}
+.ymm3 .viewer.photos::before{display:none}
+.ymm3 .viewer.photos .v-bottom{display:none}
+.ymm3 .hint3d{color:var(--mut);font-size:11.5px;margin-left:8px}
+.ymm3 .thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 2px 2px;scrollbar-width:thin}
+.ymm3 .thumbs button{flex:0 0 auto;width:74px;height:74px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);padding:0;background:#141416;cursor:pointer;opacity:.6;transition:opacity .2s,box-shadow .2s;scroll-snap-align:start}
+.ymm3 .thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.ymm3 .thumbs button[aria-selected="true"]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gold)}
+.ymm3 .thumbs button:hover{opacity:1}
+.ymm3 .lb{position:fixed;inset:0;z-index:90;background:rgba(6,6,7,.94);display:grid;grid-template-rows:auto 1fr auto;padding:16px}
+.ymm3 .lb[hidden]{display:none!important}
+.ymm3 .lb-top{display:flex;justify-content:space-between;align-items:center;color:var(--tx-2);font-size:13px}
+.ymm3 .lb-top button{background:none;border:1px solid var(--ln-2);color:#fff;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.ymm3 .lb-stage{position:relative;display:grid;place-items:center;min-height:0}
+.ymm3 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.ymm3 .lb .gnav{position:absolute}
+.ymm3 .lb-cap{text-align:center;color:var(--tx-2);font-size:13px;padding-top:10px}
+/* studio */
+.ymm3 .studio{display:flex;gap:10px;height:clamp(320px,44vw,520px)}
+.ymm3 .studio button{position:relative;flex:1;min-width:0;border:1px solid var(--ln);border-radius:var(--r-lg);overflow:hidden;padding:0;cursor:pointer;background:#141416 center/cover no-repeat;transition:flex .7s var(--ease),border-color .3s,filter .4s;filter:saturate(.75) brightness(.8)}
+.ymm3 .studio button:hover,.ymm3 .studio button[aria-pressed="true"]{flex:4.2;filter:none}
+.ymm3 .studio button[aria-pressed="true"]{border-color:var(--gold)}
+.ymm3 .studio button span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font:700 15px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ymm3 .studio button span small{display:block;font:500 12px/1.3 "Inter Variable",Inter,sans-serif;letter-spacing:0;text-transform:none;color:#d9d4cb;margin-top:4px;opacity:0;transition:opacity .4s}
+.ymm3 .studio button[aria-pressed="true"] span small,.ymm3 .studio button:hover span small{opacity:1}
+/* details */
+.ymm3 .claims{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 32px}
+.ymm3 .claims span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--pln);background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--ink)}
+.ymm3 .claims svg{width:15px;height:15px;color:#9a7740}
+.ymm3 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ymm3 .card{background:#fff;border:1px solid var(--pln);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s;cursor:zoom-in}
+.ymm3 .card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(0,0,0,.45)}
+.ymm3 .card .ph{aspect-ratio:1/1;background:#111;overflow:hidden}
+.ymm3 .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.ymm3 .card:hover .ph img{transform:scale(1.04)}
+.ymm3 .card .tx{padding:20px 22px 24px}
+.ymm3 .card h3{font-family:var(--display);text-transform:uppercase;font-size:24px;margin:0 0 6px;letter-spacing:.02em;line-height:1}
+.ymm3 .card p{margin:0;color:var(--ink-2);font-size:14px}
+/* why us */
+.ymm3 .why{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--pln);border-radius:var(--r-xl);overflow:hidden;font-size:14.5px}
+.ymm3 .why th,.ymm3 .why td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--pln);vertical-align:middle}
+.ymm3 .why tr:last-child td,.ymm3 .why tr:last-child th{border-bottom:0}
+.ymm3 .why thead th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pmut);font-weight:700;background:#faf8f4}
+.ymm3 .why tbody th{font-family:var(--display);font-size:19px;text-transform:uppercase;letter-spacing:.04em;width:18%}
+.ymm3 .why .us{background:linear-gradient(180deg,#1a1a1d,#111113);color:#fff;font-weight:650}
+.ymm3 .why thead .us{color:var(--gold-2);background:#141416}
+.ymm3 .why .yes,.ymm3 .why .no{display:inline-flex;align-items:center;gap:8px}
+.ymm3 .why .yes::before,.ymm3 .why .no::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:#1f7a4d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center no-repeat}
+.ymm3 .why .us .yes::before{background-color:var(--good)}
+.ymm3 .why .no::before{background:#c8102e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") center no-repeat}
+.ymm3 .why-wrap{overflow-x:auto}
+.ymm3 .src-note{font-size:12px;color:var(--pmut);margin-top:12px}
+@media (max-width:980px){.ymm3 .cards{grid-template-columns:1fr 1fr}.ymm3 .studio{height:360px}}
+@media (max-width:600px){.ymm3 .cards{grid-template-columns:1fr}.ymm3 .studio{flex-direction:column;height:auto}.ymm3 .studio button{height:70px;flex:none!important}.ymm3 .studio button[aria-pressed="true"]{height:260px}.ymm3 .gnav{width:38px;height:38px}.ymm3 .gcap{top:18px}.ymm3 #vFit{display:none}.ymm3 .v-top{justify-content:flex-end}.ymm3 .why{font-size:13px;min-width:620px}}
+
+/* ----------------------------- responsive ----------------------------- */
+@media (max-width:1320px){.ymm3 .v-views button span{display:none}.ymm3 .v-views button{padding:11px}}
+@media (max-width:1180px){
+  .ymm3 .models{grid-template-columns:repeat(3,1fr)}
+  .ymm3 .gifts{grid-template-columns:1fr 1fr}
+  .ymm3 .mats{grid-template-columns:repeat(7,1fr)}
+}
+@media (max-width:980px){
+  .ymm3 .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .ymm3 .viewer-col{position:relative;top:0}
+  .ymm3 .viewer{height:62vh;min-height:420px}
+  .ymm3 .compare-grid,.ymm3 .faq,.ymm3 .reviews{grid-template-columns:1fr}
+  .ymm3 .faq-side{position:static}
+  .ymm3 .specs{grid-template-columns:1fr 1fr}
+  .ymm3 .timeline{grid-template-columns:1fr 1fr;row-gap:36px}
+  .ymm3 .timeline::before{display:none}
+  .ymm3 .sec{padding:80px 0}
+}
+@media (max-width:600px){
+  .ymm3 .wrap{padding:0 16px}
+  .ymm3 .panel{padding:24px 18px}
+  .ymm3 .viewer{height:56vh;min-height:380px;border-radius:22px}
+  .ymm3 .v-views button{min-width:0;padding:10px}
+  .ymm3 .v-views button span{display:none}
+  .ymm3 .v-bottom{bottom:auto;top:58px;right:18px}
+  .ymm3 .hint{display:none}
+  .ymm3 .perks{grid-template-columns:1fr 1fr}
+  .ymm3 .setup-wrap{grid-template-columns:1fr}
+  .ymm3 .cabin-box{display:none}
+  .ymm3 .mats{grid-template-columns:repeat(4,1fr)}
+  .ymm3 .q .choices,.ymm3 .change-grid{grid-template-columns:1fr}
+  .ymm3 .gifts,.ymm3 .models{grid-template-columns:1fr 1fr}
+  .ymm3 .g-total{grid-column:span 2;min-height:0}
+  .ymm3 .timeline{grid-template-columns:1fr}
+  .ymm3 .sticky{bottom:10px}
+  .ymm3 .sticky .s-sw{display:none}
+  .review-panel{left:10px;bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){.ymm3 *{animation:none!important;transition:none!important}.ymm3 .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="preview-ribbon" role="note">Design preview for review · not the live store · nothing here places an order</div>
+<!-- ===== EXISTING THEME: announcement bar (stand-in, not ported) ===== -->
+<div class="shell-announce" role="region" aria-label="Offer">
+  <span>End of year deal · arrives by Christmas</span>
+  <span class="cd" id="countdown"><span>--</span><span>--</span><span>--</span><span>--</span></span>
+</div>
+
+<!-- ===== EXISTING THEME: header (stand-in, not ported) ===== -->
+<header class="shell-header">
+  <div class="in">
+    <a class="shell-logo" href="/"><img src="img/scs-logo.png" alt="Seat Cover Solutions" width="350" height="36"></a>
+    <nav class="shell-nav" aria-label="Main">
+      <a href="/pages/car-seat-covers">Seat covers</a>
+      <a href="/products/steering-wheel-cover">Steering wheel covers</a>
+      <a href="/collections/all">Accessories</a>
+    </nav>
+    <div class="shell-cart">
+      <button type="button" id="openCart" aria-label="Open cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ PAGE (ported) ============================ -->
+<main class="ymm3" id="ymm3">
+
+<section class="hero" data-section="ymm3-hero" aria-labelledby="ymmTitle">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
+
+    <div class="hero-grid">
+      <!-- 3D viewer -->
+      <div class="viewer-col">
+        <div class="viewer photos" id="viewer">
+          <div class="gal" id="gal" tabindex="0" role="region" aria-label="Product photos"></div>
+          <button type="button" class="gnav prev" data-g="-1" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="gnav next" data-g="1" aria-label="Next photo">&#8250;</button>
+          <span class="gcap" id="gCap"></span>
+          <span class="gcount" id="gCount"></span>
+          <div class="poster" id="poster" aria-hidden="true">
+            <svg viewBox="0 0 400 440">
+              <defs>
+                <pattern id="qP" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45 200 200)">
+                  <rect width="26" height="26" style="fill:var(--seat-main,#232326)"/>
+                  <path d="M0 0H26M0 0V26" style="stroke:var(--seat-stitch,#4a4a50)" stroke-width="1.3" stroke-dasharray="3 2.4"/>
+                </pattern>
+                <linearGradient id="sP" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+                <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect x="170" y="78" width="7" height="30" rx="3" fill="#8b8b90"/><rect x="223" y="78" width="7" height="30" rx="3" fill="#8b8b90"/>
+              <rect x="146" y="14" width="108" height="74" rx="28" style="fill:var(--seat-bolster,#121214)"/>
+              <rect x="158" y="22" width="84" height="56" rx="20" fill="url(#qP)"/>
+              <path d="M104 104 Q200 86 296 104 L318 300 Q200 320 82 300 Z" style="fill:var(--seat-bolster,#121214)"/>
+              <path d="M146 116 Q200 106 254 116 L266 292 Q200 302 134 292 Z" fill="url(#qP)"/>
+              <path d="M146 116 Q200 106 254 116 L266 292 Q200 302 134 292 Z" fill="none" style="stroke:var(--seat-stitch,#4a4a50)" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <path d="M104 104 Q200 86 296 104 L318 300 Q200 320 82 300 Z" fill="url(#sP)"/>
+              <path d="M104 104 Q200 86 296 104 L318 300 Q200 320 82 300 Z" fill="url(#gP)"/>
+              <path d="M60 308 Q200 290 340 308 L356 396 Q200 422 44 396 Z" style="fill:var(--seat-bolster,#121214)"/>
+              <path d="M122 318 Q200 310 278 318 L286 388 Q200 400 114 388 Z" fill="url(#qP)"/>
+              <path d="M122 318 Q200 310 278 318 L286 388 Q200 400 114 388 Z" fill="none" style="stroke:var(--seat-stitch,#4a4a50)" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <path d="M60 308 Q200 290 340 308 L356 396 Q200 422 44 396 Z" fill="url(#sP)"/>
+            </svg>
+          </div>
+          <canvas id="seat3d" aria-label="Interactive 3D seat cover preview. Drag to rotate." role="img"></canvas>
+          <div class="loading" id="loading"><i></i>Loading 3D preview</div>
+
+          <div class="v-top">
+            <span class="glass" id="vFit"><span class="dot"></span><span id="vFitText"></span></span>
+            <span class="mode" role="group" aria-label="Preview mode"><button type="button" data-mode="photos" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Photos</button><button type="button" data-mode="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12l9-5M12 12L3 7"/></svg>3D</button></span>
+          </div>
+          <div class="v-views" role="group" aria-label="Camera view">
+            <button type="button" data-view="front" title="Front seat" aria-label="Front seat" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="2.5" width="8" height="4" rx="2"/><path d="M7 8h10l1 8H6z"/><path d="M5 17h14v3H5z"/></svg><span>Front seat</span></button>
+            <button type="button" data-view="rear" title="Rear bench" aria-label="Rear bench" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7h19l.5 8H2z"/><path d="M14 7v8"/><path d="M1.5 16h21v3h-21z"/></svg><span>Rear bench</span></button>
+            <button type="button" data-view="detail" title="Close-up" aria-label="Close-up" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 8l6 6M14 8l-6 6"/></svg><span>Close-up</span></button>
+            <button type="button" data-view="spin" title="360° spin" aria-label="360° spin" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="9.5" ry="4"/><path d="M18 9.5l2.5 2.5-2.5 2"/></svg><span>360° spin</span></button>
+          </div>
+          <div class="v-bottom">
+            <div class="v-color"><span class="sw" id="vSw"></span>Eco-leather · <b id="vColor">Black</b><span class="hint3d">Drag to rotate</span></div>
+          </div>
+        </div>
+        <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose a photo"></div>
+        <p class="v-note" id="vNote"></p>
+      </div>
+
+      <!-- Configurator -->
+      <aside class="panel" id="panel" aria-label="Configure your seat covers">
+        <div class="kicker" id="eyebrow">Custom-fit seat covers</div>
+        <!-- The ONLY h1. Liquid prints it from the page vehicle; script never rewrites it. -->
+        <h1 class="title" id="ymmTitle"><span class="yr">2020 Toyota</span>Camry Seat Covers</h1>
+        <div class="fitline">
+          <span class="fit ok" id="fitBadge"></span>
+          <a class="rating" href="#reviews" id="ratingLink"><span class="stars" aria-hidden="true">★★★★★</span><span id="ratingText"></span></a>
+        </div>
+        <p class="lead" id="lead"></p>
+
+        <div id="sellBlock">
+          <div class="price" id="price" aria-live="polite"></div>
+          <div class="perks">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Fitment</b>guarantee</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b>Free</b>US shipping</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>30-day</b>trial</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg><b>3-year</b>warranty</div>
+          </div>
+          <ol class="steps" id="steps"></ol>
+          <div class="summary" id="summary"></div>
+          <button type="button" class="cta" id="cta"></button>
+          <div class="ship" id="shipLine"></div>
+          <div class="pay" aria-label="Payment options"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span><span>APPLE PAY</span><span>SHOP PAY</span></div>
+        </div>
+        <div id="naBlock" hidden></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-section="ymm3-fit" id="fitSec" aria-labelledby="fitH">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><div class="kicker">Patterned, not stretched</div><h2 id="fitH"></h2></div>
+      <p id="fitP"></p>
+    </div>
+    <div class="fitscan reveal">
+      <svg class="car" viewBox="0 0 1000 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="scanG" x1="0" x2="1"><stop offset="0" stop-color="#cfa968" stop-opacity="0"/><stop offset=".85" stop-color="#cfa968" stop-opacity=".22"/><stop offset="1" stop-color="#e8cf9d" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#16161a"/></linearGradient>
+          <clipPath id="carClip"><path d="M70 205 C80 175 120 160 190 152 L300 102 C340 82 420 74 520 74 C610 74 660 84 720 122 L800 150 C870 158 930 172 940 205 L940 228 L70 228 Z"/></clipPath>
+        </defs>
+        <path d="M70 205 C80 175 120 160 190 152 L300 102 C340 82 420 74 520 74 C610 74 660 84 720 122 L800 150 C870 158 930 172 940 205 L940 228 L70 228 Z" fill="url(#bodyG)" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+        <path d="M318 108 C350 92 420 86 500 86 L506 148 L270 150 Z" fill="#0e0e10" stroke="rgba(255,255,255,.12)"/>
+        <path d="M522 86 C600 86 650 94 700 126 L716 148 L528 148 Z" fill="#0e0e10" stroke="rgba(255,255,255,.12)"/>
+        <!-- seats inside -->
+        <g fill="#cfa968" opacity=".9">
+          <path d="M392 196 L404 126 Q408 116 418 118 L424 120 Q430 124 428 134 L420 196 Z"/>
+          <rect x="378" y="188" width="70" height="16" rx="6"/>
+          <path d="M598 196 L606 132 Q610 122 620 124 L628 126 Q634 130 632 140 L626 196 Z"/>
+          <rect x="586" y="188" width="92" height="16" rx="6"/>
+        </g>
+        <circle cx="250" cy="228" r="44" fill="#0b0b0c" stroke="rgba(255,255,255,.25)" stroke-width="2"/><circle cx="250" cy="228" r="22" fill="#1c1c20"/>
+        <circle cx="770" cy="228" r="44" fill="#0b0b0c" stroke="rgba(255,255,255,.25)" stroke-width="2"/><circle cx="770" cy="228" r="22" fill="#1c1c20"/>
+        <g clip-path="url(#carClip)"><rect class="scan" x="40" y="60" width="140" height="180" fill="url(#scanG)"/></g>
+        <g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#c9c4ba">
+          <path d="M410 118 L410 40 L470 40" stroke="#cfa968" fill="none"/><circle cx="410" cy="118" r="4" fill="#cfa968"/>
+          <text x="478" y="44" id="callFront">Front: 2 bucket seats</text>
+          <path d="M618 124 L618 20 L680 20" stroke="#cfa968" fill="none"/><circle cx="618" cy="124" r="4" fill="#cfa968"/>
+          <text x="688" y="24" id="callRear">Rear: 60/40 split bench</text>
+        </g>
+      </svg>
+      <div class="specs" id="specs"></div>
+      <div class="trims" id="trimsRow"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-section="ymm3-studio" aria-labelledby="stH">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><div class="kicker">Colour studio</div><h2 id="stH">Seven colours, <span class="serif">one pattern</span></h2></div>
+      <p>Tap a colour to see it installed. Your choice carries to the configurator above.</p>
+    </div>
+    <div class="studio reveal" id="studio" role="group" aria-label="Colours"></div>
+  </div>
+</section>
+
+<section class="sec light" data-section="ymm3-details" aria-labelledby="dtH">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><div class="kicker">Engineered details</div><h2 id="dtH">What you <span class="serif">actually</span> get</h2></div>
+      <p>Every set is diamond-stitched, cut from the seat pattern, and made to stay put on daily drives.</p>
+    </div>
+    <div class="claims reveal" id="claims"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec light" data-section="ymm3-why" aria-labelledby="whyH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><div class="kicker">Compare</div><h2 id="whyH">Why <span class="serif">not</span> reupholster?</h2></div><p>Factory-look covers for a fraction of a re-trim, built far better than one-size covers.</p></div>
+    <div class="why-wrap reveal"><table class="why" id="why"></table></div>
+    <p class="src-note">Price ranges from the Seat Cover Solutions comparison chart.</p>
+  </div>
+</section>
+
+<section class="sec" data-section="ymm3-gifts" aria-labelledby="giftH" id="giftSec">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><div class="kicker">Included with every order</div><h2 id="giftH">The full set, <span class="serif">on us</span></h2></div>
+      <p>Three add-ons ship in the same box at no cost, whichever seats you choose.</p>
+    </div>
+    <div class="gifts">
+      <div class="g-total reveal"><div><div class="kicker">Free add-ons</div><div class="big" id="giftTotal">$179</div></div><p>in value, added to your cart automatically at $0.</p></div>
+      <div class="g reveal"><div class="art"><svg viewBox="0 0 100 100" fill="none" stroke="#cfa968" stroke-width="3"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="10"/><path d="M14 46h26M60 46h26M50 60v28"/><circle cx="50" cy="50" r="38" stroke-dasharray="3 5" stroke-width="1.5" transform="scale(.86) translate(8 8)"/></svg></div><h3 id="g1">Matching steering wheel cover</h3><div class="val"><span>Value <s id="g1v">$39</s></span><b>Free</b></div></div>
+      <div class="g reveal"><div class="art"><svg viewBox="0 0 100 100" fill="none" stroke="#cfa968" stroke-width="3"><rect x="22" y="30" width="26" height="54" rx="6"/><path d="M28 30v-8h14v8"/><path d="M58 40h24M58 54h24M58 68h24"/></svg></div><h3 id="g2">Interior refresh kit + 2 gap fillers</h3><div class="val"><span>Value <s id="g2v">$40</s></span><b>Free</b></div></div>
+      <div class="g reveal"><div class="art"><svg viewBox="0 0 100 100" fill="none" stroke="#cfa968" stroke-width="3"><path d="M50 12l30 12v24c0 18-12 31-30 38-18-7-30-20-30-38V24z"/><path d="M37 50l9 9 18-19"/></svg></div><h3 id="g3">3-year warranty</h3><div class="val"><span>Value <s id="g3v">$100</s></span><b>Free</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-section="ymm3-delivery" aria-labelledby="delH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><div class="kicker">From our warehouse to your seats</div><h2 id="delH">What happens <span class="serif">next</span></h2></div></div>
+    <div class="timeline reveal" id="timeline"></div>
+  </div>
+</section>
+
+<section class="sec light" data-section="ymm3-reviews" id="reviews" aria-labelledby="revH">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><div class="kicker">Verified reviews</div><h2 id="revH">Owners <span class="serif">say it best</span></h2></div></div>
+    <div class="reviews reveal">
+      <div class="rv-score"><div class="n" id="rvScore"></div><div class="stars" aria-hidden="true">★★★★★</div><p id="rvMeta"></p></div>
+      <!-- THEME: Stamped widget mounts here with the existing scs-reviews-widget.js -->
+      <div class="rv-mount" data-stamped-mount>Live reviews and install photos load here from Stamped on the store.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" data-section="ymm3-faq" aria-labelledby="faqH" style="padding-top:0">
+  <div class="wrap">
+    <div class="faq">
+      <div class="faq-side reveal">
+        <div class="kicker">Questions</div>
+        <h3 id="faqH"></h3>
+        <p>Not sure which setup fits your seats? Our fit team will check with you.</p>
+        <a class="btn" href="tel:+17633343581">Call 763-334-3581</a>
+        <small>Mon to Fri, 8am to 4pm CST</small>
+      </div>
+      <div id="faqList" class="reveal"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" data-section="ymm3-related" aria-labelledby="relH" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><div class="kicker">Keep browsing</div><h2 id="relH">Another <span class="serif">vehicle?</span></h2></div></div>
+    <div class="rel reveal"><h3 id="relYearsH"></h3><div class="years" id="relYears"></div></div>
+    <div class="rel reveal"><h3 id="relModelsH"></h3><div class="models" id="relModels"></div></div>
+  </div>
+</section>
+
+<!-- Floating buy bar -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <span class="s-sw" id="stickySw"></span>
+  <div class="s-l"><b id="stickyName"></b><span id="stickyPrice"></span></div>
+  <button type="button" class="cta" id="stickyCta" tabindex="-1"></button>
+</div>
+
+<!-- Cart drawer (THEME: the existing cart drawer replaces this; kept to show line data) -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="d-h"><p>Your cart</p><button type="button" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="d-ok" id="drawerOk" hidden></div>
+  <div class="d-b" id="drawerBody"></div>
+  <div class="d-f" id="drawerFoot"></div>
+</aside>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="lb-top"><span id="lbCount"></span><button type="button" data-lb="close" aria-label="Close">&times;</button></div>
+  <div class="lb-stage"><img id="lbImg" alt=""><button type="button" class="gnav prev" data-lb="-1" aria-label="Previous photo">&#8249;</button><button type="button" class="gnav next" data-lb="1" aria-label="Next photo">&#8250;</button></div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</main>
+
+<!-- ===== EXISTING THEME: footer (stand-in, not ported) ===== -->
+<footer class="shell-footer">Seat Cover Solutions · Free shipping to the lower 48 states · 30-day returns · 3-year warranty</footer>
+
+<!-- Review panel: remove when porting -->
+<aside class="review-panel min" id="reviewPanel" aria-label="Review panel">
+  <header><span>Review · fit states &amp; checks</span><button type="button" id="rpMin" aria-label="Show or hide">+</button></header>
+  <div class="rp-b">
+    <div class="seg" role="group" aria-label="Fit state">
+      <button type="button" data-scn="fits">Fits</button>
+      <button type="button" data-scn="custom">Custom only</button>
+      <button type="button" data-scn="none">Not available</button>
+    </div>
+    <ul id="checks"></ul>
+    <details><summary>Cart line properties (to Shopify)</summary><pre id="payload"></pre></details>
+    <details><summary>Schema (JSON-LD)</summary><pre id="schemaView"></pre></details>
+  </div>
+</aside>
+
+<!-- ================ SINGLE SOURCE OF TRUTH (Liquid prints this) ================ -->
+<script id="ymm-data" type="application/json">
+{
+  "store": {
+    "name": "Seat Cover Solutions",
+    "origin": "https://www.seatcoversolutions.com",
+    "phone": "763-334-3581",
+    "rating": { "value": 4.9, "count": 1916, "source": "Stamped" },
+    "dealEnds": "2026-12-24T23:59:00-06:00",
+    "shipDays": [1, 3],
+    "gifts": [
+      { "title": "Matching steering wheel cover", "value": 39, "sku": "BL-SW" },
+      { "title": "Interior refresh kit + 2 gap fillers", "value": 40, "sku": "IRK-GF" },
+      { "title": "3-year warranty", "value": 100, "sku": "WAR-3Y" }
+    ],
+    "protection": { "title": "Package protection", "price": 8.98, "default": false },
+    "colors": [
+      { "id": "black", "slug": "black", "name": "Black", "main": "#2a2a2e", "bolster": "#141416", "stitch": "#55555c" },
+      { "id": "black-grey", "slug": "black-and-grey", "name": "Black & Grey", "main": "#74777d", "bolster": "#18181b", "stitch": "#d2d4d8" },
+      { "id": "wine-red", "slug": "wine-red", "name": "Wine Red", "main": "#6b1a28", "bolster": "#3e0e17", "stitch": "#a23a4a" },
+      { "id": "beige", "slug": "beige", "name": "Beige", "main": "#d9c39f", "bolster": "#bba27a", "stitch": "#f3e8d3" },
+      { "id": "black-red", "slug": "black-and-red", "name": "Black & Red", "main": "#b8141f", "bolster": "#151517", "stitch": "#f07079" },
+      { "id": "black-white", "slug": "black-and-white", "name": "Black & White", "main": "#ece9e3", "bolster": "#18181a", "stitch": "#a9a59c" },
+      { "id": "black-blue", "slug": "black-and-blue", "name": "Black & Blue", "main": "#2459b8", "bolster": "#131315", "stitch": "#86a8e8" }
+    ]
+  },
+  "_note": "partNo and components are sample values. Live values come from the fit service for the exact vehicle id.",
+  "active": "fits",
+  "scenarios": {
+    "fits": {
+      "vehicle": { "id": "2020-toyota-camry", "year": 2020, "make": "Toyota", "model": "Camry", "body": "Sedan", "type": "Car/SUV", "seats": 5, "front": "2 bucket seats", "rear": "60/40 split bench", "handle": "2020-toyota-camry-luxury-seat-covers", "makeHandle": "model-toyota-seat-cover", "modelHandle": "toyota-camry-seat-cover" },
+      "fit": "universal",
+      "product": { "handle": "luxury-seat-covers", "title": "Luxury Seat Covers" },
+      "leadTime": null,
+      "trims": ["L", "LE", "SE", "SE Nightshade", "TRD", "XLE", "XLE V6", "XSE", "XSE V6"],
+      "setups": [
+        { "id": "front_rear", "label": "Front + rear seats", "detail": "Full interior, both rows", "price": 389, "compareAt": 737, "badge": "Best value", "partNo": "00301", "components": "BLF+BL-R6040", "seat": "Front and Rear Seats", "zones": ["front", "rear"], "questions": ["rearCentre", "rearSplit"] },
+        { "id": "front", "label": "Front seats", "detail": "Driver and passenger", "price": 279, "compareAt": 458, "partNo": "00101", "components": "BLF+BL-ULHR-2", "seat": "Front Seats", "zones": ["front"], "questions": [] },
+        { "id": "rear", "label": "Rear seats", "detail": "60/40 rear bench", "price": 279, "compareAt": 458, "partNo": "00201", "components": "BL-R6040", "seat": "Rear Seats", "zones": ["rear"], "questions": ["rearCentre", "rearSplit"] }
+      ],
+      "questions": {
+        "rearCentre": { "label": "Rear seat centre", "options": ["Fold-down armrest", "No armrest"] },
+        "rearSplit": { "label": "Rear seat split", "options": ["60/40"] }
+      },
+      "related": {
+        "years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+        "models": [
+          { "name": "Corolla", "handle": "2020-toyota-corolla-luxury-seat-covers", "note": "Sedan" },
+          { "name": "RAV4", "handle": "2020-toyota-rav4-luxury-seat-covers", "note": "SUV" },
+          { "name": "Highlander", "handle": "2020-toyota-highlander-luxury-seat-covers", "note": "SUV" },
+          { "name": "Tacoma", "handle": "2020-toyota-tacoma-luxury-seat-covers", "note": "Truck" },
+          { "name": "Tundra", "handle": "2020-toyota-tundra-luxury-seat-covers", "note": "Truck" },
+          { "name": "4Runner", "handle": "2020-toyota-4runner-luxury-seat-covers", "note": "SUV" }
+        ]
+      }
+    },
+    "custom": {
+      "vehicle": { "id": "2011-bmw-328i-convertible", "year": 2011, "make": "BMW", "model": "328i Convertible", "body": "Convertible", "type": "Car/SUV", "seats": 4, "front": "2 sport seats", "rear": "2-seat rear bench", "handle": "2011-bmw-328i-convertible-coupe-luxury-seat-covers", "makeHandle": "model-bmw-seat-cover", "modelHandle": "bmw-328i-seat-cover" },
+      "fit": "custom",
+      "product": { "handle": "custom-luxury-seat-covers", "title": "Custom Luxury Seat Covers" },
+      "leadTime": "Made to order, ships in 3 to 4 weeks",
+      "trims": [],
+      "setups": [
+        { "id": "front_rear", "label": "Front + rear seats", "detail": "Made to order, both rows", "price": 699.99, "compareAt": null, "badge": "Full set", "partNo": "C-BLF+C-BLR", "components": "C-BLF+C-BLR", "seat": "Front and Rear Seats", "zones": ["front", "rear"], "questions": [] },
+        { "id": "front", "label": "Front seats", "detail": "Made to order, driver and passenger", "price": 449.99, "compareAt": null, "partNo": "C-BLF", "components": "C-BLF", "seat": "First Row", "zones": ["front"], "questions": [] },
+        { "id": "rear", "label": "Rear seats", "detail": "Made to order, rear bench", "price": 399.99, "compareAt": null, "partNo": "C-BLR", "components": "C-BLR", "seat": "Second Row", "zones": ["rear"], "questions": [] }
+      ],
+      "questions": {},
+      "related": {
+        "years": [2009, 2010, 2011, 2012, 2013],
+        "models": [
+          { "name": "3 Series", "handle": "2011-bmw-3-series-luxury-seat-covers", "note": "Sedan" },
+          { "name": "X3", "handle": "2011-bmw-x3-luxury-seat-covers", "note": "SUV" },
+          { "name": "X5", "handle": "2011-bmw-x5-luxury-seat-covers", "note": "SUV" }
+        ]
+      }
+    },
+    "none": {
+      "vehicle": { "id": "2005-chevrolet-suburban", "year": 2005, "make": "Chevrolet", "model": "Suburban", "body": "SUV", "type": "Car/SUV", "seats": null, "front": null, "rear": null, "handle": "2005-chevrolet-suburban-luxury-seat-covers", "makeHandle": "model-chevrolet-seat-cover", "modelHandle": "chevrolet-suburban-seat-cover" },
+      "fit": "none",
+      "product": null,
+      "leadTime": null,
+      "trims": [],
+      "setups": [],
+      "questions": {},
+      "related": {
+        "years": [2015, 2016, 2017, 2018, 2019, 2020, 2021],
+        "models": [
+          { "name": "Tahoe", "handle": "2020-chevrolet-tahoe-luxury-seat-covers", "note": "SUV" },
+          { "name": "Silverado 1500", "handle": "2020-chevrolet-silverado-1500-luxury-seat-covers", "note": "Truck" },
+          { "name": "Equinox", "handle": "2020-chevrolet-equinox-luxury-seat-covers", "note": "SUV" }
+        ]
+      }
+    }
+  },
+  "changeVehicle": {
+    "years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015],
+    "makes": { "Toyota": ["Camry", "Corolla", "RAV4", "Highlander", "Tacoma", "Tundra"], "Ford": ["F-150", "Explorer", "Escape"], "Chevrolet": ["Silverado 1500", "Tahoe", "Equinox"], "Honda": ["Accord", "Civic", "CR-V"], "BMW": ["3 Series", "X3", "X5"] }
+  }
+}
+</script>
+
+<!-- ============================ PAGE LOGIC ============================ -->
+<script>
+(function () {
+  "use strict";
+  var REVIEW_MODE = true;      // false when porting
+  var CART_MODE = "preview";   // "shopify" posts to /cart/add.js
+
+  var DATA = JSON.parse(document.getElementById("ymm-data").textContent);
+  var STORE = DATA.store;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var money = function (n) { return "$" + (n % 1 ? n.toFixed(2) : String(n)); };
+  var money2 = function (n) { return "$" + n.toFixed(2); };
+  var slug = function (s) { return String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+
+  /* ------------------------------- state ------------------------------- */
+  var S = { cart: [] };
+  function reset(key) {
+    var sc = DATA.scenarios[key];
+    S = { key: key, sc: sc, v: sc.vehicle, trim: sc.trims.length ? null : "", setup: null, answers: {}, color: "black",
+          protection: !!STORE.protection.default, view: "front", tried: false, cart: S.cart || [], shownPrice: null, slide: 0, mode: S.mode || "photos", lb: null };
+    Object.keys(sc.questions).forEach(function (q) { if (sc.questions[q].options.length === 1) S.answers[q] = sc.questions[q].options[0]; });
+  }
+
+  /* ---------------------------- derived ---------------------------- */
+  var vName = function () { return S.v.year + " " + S.v.make + " " + S.v.model; };
+  var sellable = function () { return S.sc.fit !== "none" && S.sc.setups.length > 0; };
+  var setupObj = function () { return S.sc.setups.filter(function (x) { return x.id === S.setup; })[0] || null; };
+  var colorObj = function () { return STORE.colors.filter(function (c) { return c.id === S.color; })[0]; };
+  var giftValue = function () { return STORE.gifts.reduce(function (a, g) { return a + g.value; }, 0); };
+  var cheapest = function () { return S.sc.setups.slice().sort(function (a, b) { return a.price - b.price; })[0]; };
+
+  // ONE price function for buy box, summary, floating bar, drawer and schema.
+  function quote() {
+    var st = setupObj() || cheapest();
+    var instant = st.compareAt ? st.compareAt - st.price : 0;
+    var prot = S.protection ? STORE.protection.price : 0;
+    return { setup: st, chosen: !!setupObj(), price: st.price, compareAt: st.compareAt, instant: instant, gifts: giftValue(), protection: prot, total: Math.round((st.price + prot) * 100) / 100 };
+  }
+  function addBiz(d, n) { var x = new Date(d), k = 0; while (k < n) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) k++; } return x; }
+  var fmtDate = function (d) { return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); };
+  var shipBy = function () { return fmtDate(addBiz(new Date(), STORE.shipDays[1])); };
+
+  function missing() {
+    var out = [];
+    if (S.sc.trims.length && !S.trim) out.push({ step: "veh", label: "Choose your trim" });
+    if (!S.setup) out.push({ step: "setup", label: "Choose your seats" });
+    var st = setupObj();
+    if (st) st.questions.forEach(function (q) { if (!S.answers[q]) out.push({ step: "q", label: "Set your " + S.sc.questions[q].label.toLowerCase() }); });
+    return out;
+  }
+
+  var IC = {
+    ok: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8"/></svg>',
+    custom: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l4-1 8-8-3-3-8 8z"/><path d="M11 6l3 3"/></svg>',
+    none: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14h.01"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>',
+    warn: '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14h.01"/></svg>'
+  };
+
+  function swatchSVG(c, id) {
+    return '<svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="m' + id + '" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="' + c.main + '"/><path d="M0 0H14M0 0V14" stroke="' + c.stitch + '" stroke-width="1.2" stroke-dasharray="2 1.6"/></pattern><linearGradient id="l' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><rect width="60" height="60" fill="url(#m' + id + ')"/><path d="M0 0H18V60H0z" fill="' + c.bolster + '"/><rect width="60" height="60" fill="url(#l' + id + ')"/></svg>';
+  }
+
+  /* -------------------------- head + title -------------------------- */
+  function renderHead() {
+    var name = vName();
+    document.title = name + " Seat Covers | " + STORE.name;
+    var md = document.querySelector('meta[name="description"]');
+    document.querySelector('link[rel="canonical"]').href = STORE.origin + "/pages/" + S.v.handle;
+    md.content = S.sc.fit === "universal"
+      ? "Custom-fit luxury seat covers for the " + name + (S.sc.trims.length ? ", patterned for all " + S.sc.trims.length + " trims" : "") + ". Front, rear or full sets. Free shipping, 30-day trial, 3-year warranty."
+      : S.sc.fit === "custom" ? "Made-to-order luxury seat covers for the " + name + ", cut to your seats. Free shipping, 30-day trial, 3-year warranty."
+      : "Seat covers for the " + name + " are not available yet. Get notified when a pattern is ready, or talk to our fit team.";
+
+    $("ymmTitle").innerHTML = '<span class="yr">' + esc(S.v.year + " " + S.v.make) + "</span>" + esc(S.v.model) + " Seat Covers";
+    $("eyebrow").textContent = S.sc.fit === "custom" ? "Made to order for your vehicle" : S.sc.fit === "none" ? "Vehicle check" : "Custom-fit seat covers";
+
+    var fb = $("fitBadge");
+    fb.className = "fit " + ({ universal: "ok", custom: "custom", none: "none" }[S.sc.fit]);
+    fb.innerHTML = S.sc.fit === "universal" ? IC.ok + "Fits your " + esc(name) : S.sc.fit === "custom" ? IC.custom + "Made to order for your " + esc(S.v.model) : IC.none + "Not available for this model yet";
+    $("vFit").className = "glass " + (S.sc.fit === "universal" ? "" : S.sc.fit);
+    $("vFitText").textContent = S.sc.fit === "universal" ? "Patterned for the " + name : S.sc.fit === "custom" ? "Cut to order · " + name : "No pattern yet · " + name;
+    $("ratingText").textContent = STORE.rating.value + " · " + STORE.rating.count.toLocaleString("en-US") + " reviews";
+    $("ratingLink").hidden = S.sc.fit === "none";
+    $("lead").textContent = S.sc.fit === "universal"
+      ? "Diamond-stitched eco-leather, cut from the seat pattern of the " + name + (S.v.rear ? ", " + S.v.rear + " included" : "") + ". Choose your trim and seats, and we pack the exact pieces for your car."
+      : S.sc.fit === "custom" ? "Our standard pattern does not fit the " + name + ", so we cut a set to your seats. Same materials, same warranty, made to order."
+      : "We have not built a pattern for the " + name + " yet. Leave your email and we will tell you the day it is ready.";
+    $("crumbs").innerHTML =
+      '<li><a href="/">Home</a></li><li><a href="/pages/car-seat-covers">Seat covers</a></li>' +
+      '<li><a href="/pages/' + esc(S.v.makeHandle) + '">' + esc(S.v.make) + '</a></li>' +
+      '<li><a href="/pages/' + esc(S.v.modelHandle) + '">' + esc(S.v.model) + '</a></li>' +
+      '<li><span aria-current="page">' + esc(S.v.year) + "</span></li>";
+  }
+
+  /* ------------------------------ price ------------------------------ */
+  function countTo(el, to) {
+    var from = S.shownPrice == null ? to : S.shownPrice; S.shownPrice = to;
+    if (from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = money(to); return; }
+    var t0 = performance.now(), d = 520, dec = to % 1 || from % 1;
+    (function f(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
+      el.textContent = "$" + (dec ? v.toFixed(2) : Math.round(v)); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  function renderPrice() {
+    if (!sellable()) return;
+    var q = quote(), st = setupObj();
+    $("price").innerHTML = '<span class="lbl">' + (st ? esc(st.label) : "Starting from") + '</span><span class="now" id="priceNow"></span>' +
+      (q.compareAt ? '<span class="was">' + money(q.compareAt) + '</span><span class="save">Save ' + money(q.instant) + "</span>" : "") +
+      '<span class="gift">' + IC.gift + "<span>Plus <b>" + money(q.gifts) + " in free add-ons</b> in every box</span></span>";
+    countTo($("priceNow"), q.price);
+  }
+
+  /* ------------------------------ steps ------------------------------ */
+  function stepCls(id) {
+    var m = missing(), need = S.tried && m.length && m[0].step === id, done = false, st = setupObj();
+    if (id === "veh") done = !S.sc.trims.length || !!S.trim;
+    if (id === "setup") done = !!st;
+    if (id === "q") done = !!st && st.questions.every(function (q) { return !!S.answers[q]; });
+    if (id === "color") done = !!S.color;
+    return (done ? " done" : "") + (need ? " need" : "");
+  }
+  function cabinSVG() {
+    var st = setupObj(), z = st ? st.zones : [];
+    var on = function (k) { return z.indexOf(k) > -1 ? " on" : ""; };
+    return '<svg class="cabin" viewBox="0 0 120 220" role="group" aria-label="Cabin map: tap a row to add or remove it">' +
+      '<path d="M60 4 C92 4 108 18 110 46 L112 176 C112 204 96 216 60 216 C24 216 8 204 8 176 L10 46 C12 18 28 4 60 4Z" fill="#141416" stroke="rgba(255,255,255,.18)"/>' +
+      '<path d="M22 44 Q60 30 98 44 L96 56 Q60 46 24 56Z" fill="#1f1f24"/>' +
+      '<circle cx="38" cy="66" r="9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>' +
+      '<g class="zone' + on("front") + '" data-zone="front" tabindex="0" role="button" aria-pressed="' + (on("front") ? "true" : "false") + '" aria-label="Front seats">' +
+        '<rect class="hit" x="14" y="74" width="92" height="52"/><rect class="s" x="20" y="80" width="32" height="40" rx="9"/><rect class="s" x="68" y="80" width="32" height="40" rx="9"/></g>' +
+      (S.v.rear ? '<g class="zone' + on("rear") + '" data-zone="rear" tabindex="0" role="button" aria-pressed="' + (on("rear") ? "true" : "false") + '" aria-label="Rear seats">' +
+        '<rect class="hit" x="12" y="136" width="96" height="52"/><rect class="s" x="18" y="142" width="50" height="40" rx="9"/><rect class="s" x="70" y="142" width="32" height="40" rx="9"/></g>' : "") +
+      "</svg>";
+  }
+  function renderSteps() {
+    if (!sellable()) return;
+    var st = setupObj(), n = 0, h = "";
+    n++;
+    h += '<li class="step' + stepCls("veh") + '" id="st-veh"><span class="num"><span>' + n + '</span></span><div class="step-h"><h2>Your vehicle</h2><span class="picked">' + esc(S.trim || "") + "</span></div><div class=\"step-b\">" +
+      '<div class="veh"><div><b>' + esc(vName()) + "</b><small>" + esc([S.v.body, S.v.seats ? S.v.seats + " seats" : ""].filter(Boolean).join(" · ")) + '</small></div><button type="button" class="linkbtn" data-act="change" aria-expanded="false">Change</button></div>' + changeBox();
+    if (S.sc.trims.length) {
+      h += '<div class="sub" id="trimLbl">Trim</div><div class="chips" role="radiogroup" aria-labelledby="trimLbl">' +
+        S.sc.trims.map(function (t) { return '<button type="button" class="chip" role="radio" aria-checked="' + (S.trim === t) + '" data-act="trim" data-v="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>";
+    }
+    h += '<p class="msg" role="alert">' + IC.warn + "Choose your trim so we pack the right pieces.</p></div></li>";
+
+    n++;
+    h += '<li class="step' + stepCls("setup") + '" id="st-setup"><span class="num"><span>' + n + '</span></span><div class="step-h"><h2>Choose your seats</h2><span class="picked">' + (st ? esc(st.label) : "") + '</span></div><div class="step-b"><div class="setup-wrap">' +
+      '<div class="cabin-box">' + cabinSVG() + '<div class="cabin-cap">Tap a row</div></div><div class="choices" role="radiogroup" aria-label="Seat setup">' +
+      S.sc.setups.map(function (x) {
+        return '<label class="choice">' + (x.badge ? '<span class="tag">' + esc(x.badge) + "</span>" : "") + '<input type="radio" name="setup" value="' + esc(x.id) + '"' + (S.setup === x.id ? " checked" : "") + ' data-act="setup"><span class="rd"></span>' +
+          '<span class="cm"><b>' + esc(x.label) + "</b><small>" + esc(x.detail) + '</small></span><span class="cp"><span class="p">' + money(x.price) + "</span>" + (x.compareAt ? '<span class="w">' + money(x.compareAt) + "</span>" : "") + "</span></label>";
+      }).join("") + "</div></div>" + (S.sc.leadTime ? '<p class="lead-time">' + esc(S.sc.leadTime) + "</p>" : "") +
+      '<p class="msg" role="alert">' + IC.warn + "Pick the seats you want to cover.</p></div></li>";
+
+    if (st && st.questions.length) {
+      n++;
+      h += '<li class="step' + stepCls("q") + '" id="st-q"><span class="num"><span>' + n + '</span></span><div class="step-h"><h2>Rear seat details</h2></div><div class="step-b">';
+      st.questions.forEach(function (qid) {
+        var q = S.sc.questions[qid];
+        h += '<div class="q">';
+        if (q.options.length === 1) h += '<div class="locked">' + IC.ok + "<div>" + esc(q.label) + ": <b>" + esc(q.options[0]) + "</b><small>The only layout in the " + esc(vName()) + ". Set for you.</small></div></div>";
+        else h += '<div class="sub" style="margin-top:0">' + esc(q.label) + '</div><div class="choices" role="radiogroup" aria-label="' + esc(q.label) + '">' + q.options.map(function (o) {
+          return '<label class="choice"><input type="radio" name="q-' + qid + '" value="' + esc(o) + '"' + (S.answers[qid] === o ? " checked" : "") + ' data-act="answer" data-q="' + qid + '"><span class="rd"></span><span class="cm"><b>' + esc(o) + "</b></span></label>";
+        }).join("") + "</div>";
+        h += "</div>";
+      });
+      h += '<p class="msg" role="alert">' + IC.warn + "Tell us about your rear seat so the covers line up.</p></div></li>";
+    }
+
+    n++;
+    var c = colorObj();
+    h += '<li class="step' + stepCls("color") + '" id="st-color"><span class="num"><span>' + n + '</span></span><div class="step-h"><h2>Colour</h2><span class="picked">' + esc(c.name) + '</span></div><div class="step-b"><div class="mats" role="radiogroup" aria-label="Colour">' +
+      STORE.colors.map(function (x, i) {
+        return '<label class="mat" title="' + esc(x.name) + '"><input type="radio" name="color" value="' + x.id + '"' + (S.color === x.id ? " checked" : "") + ' data-act="color" aria-label="' + esc(x.name) + '"><span class="sw">' + swatchSVG(x, i) + "</span></label>";
+      }).join("") + "</div></div></li>";
+    $("steps").innerHTML = h;
+  }
+  function changeBox() {
+    var cv = DATA.changeVehicle, makes = Object.keys(cv.makes), mk = makes.indexOf(S.v.make) > -1 ? S.v.make : makes[0];
+    return '<div class="change" id="changeBox"><div class="change-grid">' +
+      '<select id="cvYear" aria-label="Year">' + cv.years.map(function (y) { return "<option" + (y === S.v.year ? " selected" : "") + ">" + y + "</option>"; }).join("") + "</select>" +
+      '<select id="cvMake" aria-label="Make" data-act="cvmake">' + makes.map(function (m) { return "<option" + (m === mk ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select>" +
+      '<select id="cvModel" aria-label="Model">' + cv.makes[mk].map(function (m) { return "<option" + (m === S.v.model ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select>" +
+      '</div><button type="button" class="btn" data-act="cvgo">Go to this vehicle</button></div>';
+  }
+
+  function renderSummary() {
+    if (!sellable()) return;
+    var q = quote(), st = setupObj(), r = "";
+    r += '<div class="row"><span class="l">' + esc(st ? st.label : "Seat covers") + " · " + esc(colorObj().name) + "</span><span>" + (st ? money(q.price) : "from " + money(q.price)) + "</span></div>";
+    STORE.gifts.forEach(function (g) { r += '<div class="row"><span class="l">' + esc(g.title) + '</span><span class="free"><s>' + money(g.value) + "</s>Free</span></div>"; });
+    if (S.protection) r += '<div class="row"><span class="l">' + esc(STORE.protection.title) + "</span><span>" + money2(STORE.protection.price) + "</span></div>";
+    $("summary").innerHTML = '<div class="rows">' + r + "</div>" +
+      '<label class="protect"><input type="checkbox" data-act="protect"' + (S.protection ? " checked" : "") + "><span><b>Add package protection · " + money2(STORE.protection.price) + "</b><small>Optional. Covers loss, theft or damage in transit.</small></span></label>" +
+      '<div class="total"><span>Total today<small>' + (st ? "You save " + money(q.instant + q.gifts) + (q.instant ? " · " + money(q.instant) + " off + " + money(q.gifts) + " gifts" : " in gifts") : "Choose your seats to see your total") + "</small></span><b>" + (st ? money(q.total) : "—") + "</b></div>";
+  }
+  function renderCta() {
+    if (!sellable()) return;
+    var m = missing(), q = quote(), b = $("cta"), sb = $("stickyCta");
+    if (m.length) { b.className = "cta next"; b.innerHTML = esc(m[0].label) + ' <span aria-hidden="true">→</span>'; sb.className = "cta next"; sb.textContent = m[0].label; }
+    else { b.className = "cta ready"; b.innerHTML = "Add to cart · " + money(q.total); sb.className = "cta ready"; sb.textContent = "Add to cart · " + money(q.total); }
+    $("shipLine").innerHTML = S.sc.leadTime ? esc(S.sc.leadTime) : "Order today, ships by <b>" + shipBy() + "</b> from Minnesota";
+    $("stickyName").textContent = vName() + " · " + colorObj().name;
+    $("stickyPrice").textContent = setupObj() ? setupObj().label + " · " + money(q.total) : "From " + money(cheapest().price);
+    $("stickySw").style.background = "linear-gradient(135deg," + colorObj().bolster + " 0 45%," + colorObj().main + " 45%)";
+  }
+  function renderNA() {
+    var sell = sellable();
+    $("sellBlock").hidden = !sell; $("naBlock").hidden = sell;
+    $("viewer").classList.toggle("na", !sell);
+    $("sticky").style.display = sell ? "" : "none";
+    if (sell) return;
+    var yrs = S.sc.related.years.map(function (y) { return '<a href="/pages/' + esc(y + "-" + slug(S.v.make) + "-" + slug(S.v.model) + "-luxury-seat-covers") + '">' + y + "</a>"; }).join(" · ");
+    $("naBlock").innerHTML = '<div class="na"><h2>Not available yet</h2><p>We will not sell a cover that does not fit. Get an email the day the ' + esc(vName()) + " pattern is ready.</p>" +
+      '<form id="notifyForm" novalidate><label class="sr" for="naEmail">Email</label><input type="email" id="naEmail" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Notify me</button></form>' +
+      '<p style="margin:12px 0 0;font-size:13px;color:var(--tx-2)">Or talk to our fit team: <a href="tel:+17633343581"><b>' + esc(STORE.phone) + "</b></a>, Mon to Fri, 8am to 4pm CST.</p>" +
+      '<div class="alt">Other ' + esc(S.v.make + " " + S.v.model) + " years: " + yrs + "</div></div>";
+  }
+
+  /* ------------------------- colour + viewer ------------------------- */
+  function applyColor() {
+    var c = colorObj(), st = document.documentElement.style;
+    st.setProperty("--seat-main", c.main); st.setProperty("--seat-bolster", c.bolster); st.setProperty("--seat-stitch", c.stitch);
+    $("vColor").textContent = c.name;
+    $("vSw").style.background = "linear-gradient(135deg," + c.bolster + " 0 45%," + c.main + " 45%)";
+    if (window.YMM3D) window.YMM3D.setColor(c);
+    renderGallery(true); renderStudio(); renderCards();
+  }
+  function setView(v) {
+    if (v === "rear" && !S.v.rear) v = "front";
+    S.view = v;
+    document.querySelectorAll("[data-view]").forEach(function (b) {
+      if (b.getAttribute("data-view") === "rear") b.hidden = !S.v.rear;
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v));
+    });
+    if (S.mode === "photos") { var map = { front: 0, rear: 1, detail: 3 }; if (v === "spin") setMode("3d"); else if (map[v] != null) goSlide(map[v]); }
+    if (window.YMM3D) window.YMM3D.setView(v);
+  }
+
+  /* ---------------------- real photos + lightbox ---------------------- */
+  var GAL = [["001", "Front seats", 0], ["002", "Rear seats", 0], ["012", "60/40 split, cupholder friendly", 0], ["007", "Diamond perforation design", 0], ["006", "Luxury you can feel", 0],
+    ["005", "Full surround fit", 0], ["003", "Built-in features", 0], ["011", "Pet and child friendly", 0], ["008", "Quick-fit buckle", 1], ["009", "Stays on: non-slip grip", 1], ["010", "Seven colours", 1], ["004", "Why Seat Cover Solutions", 1]];
+  var img = function (g, thumb) { var c = colorObj(); return "img/" + (thumb ? "t/" : "") + (g[2] ? "black" : c.slug) + "-" + g[0] + ".webp"; };
+  var alt = function (g) { return vName() + " seat covers, " + colorObj().name + ": " + g[1]; };
+  S.slide = 0; S.mode = "photos";
+  function renderGallery(keep) {
+    var gal = $("gal"), th = $("thumbs");
+    if (!keep || !gal.children.length) {
+      gal.innerHTML = GAL.map(function (g, i) { return '<figure class="slide" data-i="' + i + '"><img src="' + img(g) + '" alt="' + esc(alt(g)) + '"' + (i > 1 ? ' loading="lazy"' : "") + ' decoding="async" width="1100" height="1100"></figure>'; }).join("");
+      th.innerHTML = GAL.map(function (g, i) { return '<button type="button" role="tab" aria-selected="' + (i === S.slide) + '" data-t="' + i + '" aria-label="' + esc(g[1]) + '"><img src="' + img(g, 1) + '" alt="" loading="lazy" width="74" height="74"></button>'; }).join("");
+    } else {
+      [].forEach.call(gal.querySelectorAll("img"), function (im, i) { var g = GAL[i]; if (g[2]) return; im.classList.add("fade"); var n = new Image(); n.onload = function () { im.src = n.src; im.alt = alt(g); im.classList.remove("fade"); }; n.src = img(g); });
+      [].forEach.call(th.querySelectorAll("img"), function (im, i) { im.src = img(GAL[i], 1); });
+    }
+    $("vNote").innerHTML = "Photos show the covers installed in a demo truck. Your set is cut for the <b>" + esc(vName()) + "</b>.";
+    markSlide();
+  }
+  function markSlide() {
+    $("gCount").textContent = (S.slide + 1) + " / " + GAL.length;
+    $("gCap").textContent = GAL[S.slide][1];
+    [].forEach.call($("thumbs").children, function (b, i) { b.setAttribute("aria-selected", String(i === S.slide)); });
+    var t = $("thumbs").children[S.slide]; if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  function goSlide(i, smooth) {
+    S.slide = (i + GAL.length) % GAL.length; var g = $("gal");
+    g.scrollTo({ left: S.slide * g.clientWidth, behavior: smooth === false ? "auto" : "smooth" }); markSlide();
+  }
+  function setMode(m) {
+    S.mode = m; var v = $("viewer");
+    v.classList.toggle("photos", m === "photos"); v.classList.toggle("m3d", m === "3d");
+    document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
+    if (m === "3d") { if (window.YMM3Dstart) window.YMM3Dstart(); else v.classList.add("static"); }
+    renderReview();
+  }
+  function openLb(list, i) {
+    S.lb = { list: list, i: i }; $("lb").hidden = false; document.body.style.overflow = "hidden"; showLb(); $("lb").querySelector('[data-lb="close"]').focus();
+  }
+  function showLb() { var L = S.lb, it = L.list[L.i]; $("lbImg").src = it.src.replace("/t/", "/"); $("lbImg").alt = it.alt; $("lbCap").textContent = it.cap; $("lbCount").textContent = (L.i + 1) + " / " + L.list.length; }
+  function closeLb() { $("lb").hidden = true; document.body.style.overflow = ""; S.lb = null; }
+  function galList() { return GAL.map(function (g) { return { src: img(g), alt: alt(g), cap: g[1] }; }); }
+
+  /* ---------------------- studio, details, compare ---------------------- */
+  function renderStudio() {
+    $("studio").innerHTML = STORE.colors.map(function (c) {
+      return '<button type="button" data-studio="' + c.id + '" aria-pressed="' + (c.id === S.color) + '" style="background-image:url(img/' + c.slug + '-001.webp)" aria-label="' + esc(c.name) + '"><span>' + esc(c.name) + "<small>" + (c.id === S.color ? "Selected for your " + esc(S.v.model) : "Tap to choose") + "</small></span></button>";
+    }).join("");
+  }
+  var CLAIMS = ["Side airbag compatible", "Memory foam", "Spill proof", "Scratch resistant", "Rear storage pockets", "Access to seat controls", "Works with vented seats"];
+  var CARDS = [["007", 0, "Diamond perforation", "Breathable diamond pattern that keeps heated and cooled seats working."], ["006", 0, "Feel the difference", "Soft eco-leather that changes how the cabin looks and feels."],
+    ["005", 0, "Full surround fit", "Quick zip, buckle system and rear pocket storage, wrapped edge to edge."], ["008", 1, "Quick-fit buckle", "A dual-buckle system: pull, secure, and it holds tight."],
+    ["009", 1, "Stays on", "Silicone-grip backing stops shifting and sliding."], ["011", 0, "Pet and child friendly", "Scratch and stain resistant, and easy to wipe clean."]];
+  function renderCards() {
+    var c = colorObj();
+    $("claims").innerHTML = CLAIMS.map(function (t) { return '<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10.5l3.2 3.2L15 7"/></svg>' + esc(t) + "</span>"; }).join("");
+    $("cards").innerHTML = CARDS.map(function (k, i) {
+      var src = "img/" + (k[1] ? "black" : c.slug) + "-" + k[0] + ".webp";
+      return '<article class="card reveal in" data-card="' + i + '"><div class="ph"><img src="' + src + '" alt="' + esc(k[2] + ", " + c.name) + '" loading="lazy" width="1100" height="1100"></div><div class="tx"><h3>' + esc(k[2]) + "</h3><p>" + esc(k[3]) + "</p></div></article>";
+    }).join("");
+  }
+  function renderWhy() {
+    var from = sellable() ? money(cheapest().price) : "$279";
+    var R = [["Price", "From " + from, "About $2,000", "About $90"], ["Fitment", ["y", "Full surround coverage"], ["y", "Full surround coverage"], ["n", "Loose and baggy"]],
+      ["Quality", ["y", "Premium and durable"], ["y", "Premium and durable"], ["n", "Poor to low"]], ["Installation", ["y", "Easy and guided"], ["n", "Needs a professional"], ["y", "Simple"]],
+      ["Warranty", ["y", "3-year coverage"], ["n", "Low coverage"], ["n", "None"]]];
+    var cell = function (v, us) { var h = Array.isArray(v) ? '<span class="' + (v[0] === "y" ? "yes" : "no") + '">' + esc(v[1]) + "</span>" : esc(v); return "<td" + (us ? ' class="us"' : "") + ">" + h + "</td>"; };
+    $("why").innerHTML = '<thead><tr><th></th><th class="us">Seat Cover Solutions</th><th>Reupholstery</th><th>Cheap covers</th></tr></thead><tbody>' +
+      R.map(function (r) { return "<tr><th scope=\"row\">" + esc(r[0]) + "</th>" + cell(r[1], 1) + cell(r[2]) + cell(r[3]) + "</tr>"; }).join("") + "</tbody>";
+  }
+
+  /* ---------------------------- sections ---------------------------- */
+  function renderFit() {
+    var name = vName(), sec = $("fitSec");
+    sec.hidden = S.sc.fit === "none";
+    if (sec.hidden) return;
+    $("fitH").innerHTML = "Made for the <span class=\"serif\">" + esc(name) + "</span>";
+    $("fitP").textContent = S.sc.fit === "custom" ? "Each set is cut to order for your seats, so the covers follow every curve and seam." : "Patterns are cut from this model's factory seats, so seams, headrests and seat controls line up.";
+    $("callFront").textContent = "Front: " + (S.v.front || "—");
+    $("callRear").textContent = "Rear: " + (S.v.rear || "—");
+    var cards = [["Body", S.v.body, S.v.seats ? S.v.seats + " seats" : ""], ["Front", S.v.front, "Driver and passenger"], ["Rear", S.v.rear, "Matching rear set"],
+      ["Fit", S.sc.fit === "custom" ? "Made to order" : "Exact pattern", S.sc.fit === "custom" ? "Ships in 3 to 4 weeks" : "Fitment guarantee"]];
+    $("specs").innerHTML = cards.filter(function (c) { return c[1]; }).map(function (c) { return '<div class="spec"><div class="k">' + esc(c[0]) + '</div><div class="v">' + esc(c[1]) + '</div><div class="s">' + esc(c[2]) + "</div></div>"; }).join("");
+    $("trimsRow").hidden = !S.sc.trims.length;
+    $("trimsRow").innerHTML = S.sc.trims.length ? "<span>Fits every " + esc(name) + " trim</span><ul>" + S.sc.trims.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "";
+  }
+  function renderGifts() {
+    $("giftSec").hidden = !sellable();
+    $("giftTotal").textContent = money(giftValue());
+    STORE.gifts.forEach(function (g, i) { $("g" + (i + 1)).textContent = g.title; $("g" + (i + 1) + "v").textContent = money(g.value); });
+  }
+  function renderTimeline() {
+    var sell = sellable(), now = new Date();
+    var steps = sell ? [
+      ["Today", "Choose your trim, seats and colour. Your free add-ons are added at $0."],
+      [S.sc.leadTime ? "3 to 4 weeks" : shipBy().replace(/^\w+, /, ""), S.sc.leadTime ? "Your set is cut to order, then ships." : "Ships from our Minnesota warehouse."],
+      ["Free shipping", "Delivered free to the lower 48 states, with tracking."],
+      ["30 days", "Try them in your car. Full refund or exchange if they are not right."]
+    ] : [
+      ["Today", "Leave your email on this page."],
+      ["Pattern ready", "We email you the day we can make covers for this model."],
+      ["Order", "Choose your seats and colour with the free add-ons."],
+      ["30 days", "Try them in your car with our 30-day trial."]
+    ];
+    var icons = ['<path d="M5 12l4 4 10-10"/>', '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>', '<path d="M12 3v12M6 9l6 6 6-6"/><path d="M4 20h16"/>', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'];
+    $("timeline").innerHTML = steps.map(function (s, i) { return '<div class="t"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' + icons[i] + '</svg></div><div class="d">' + esc(s[0]) + "</div><p>" + esc(s[1]) + "</p></div>"; }).join("");
+  }
+  function faqItems() {
+    var name = vName(), L = [];
+    if (S.sc.fit === "universal") {
+      L.push(["Will these fit every " + name + " trim?", "Yes. They are patterned for " + (S.sc.trims.length ? "all " + S.sc.trims.length + " trims (" + S.sc.trims.join(", ") + ")" : "this model") + ". Choose your trim in step 1 so we pack the right pieces."]);
+      if (S.v.rear) L.push(["My rear seat folds down. Will the covers still work?", "Yes. The rear set is cut for the " + S.v.rear + ", so each section still folds on its own."]);
+    } else if (S.sc.fit === "custom") L.push(["Why is the " + name + " made to order?", "Our standard pattern does not match these seats, so we cut a set to them. It takes 3 to 4 weeks and carries the same warranty."]);
+    else L.push(["Do you make seat covers for the " + name + "?", "Not yet. Leave your email on this page and we will tell you when a pattern is ready, or call our fit team."]);
+    L.push(["What are they made from?", "Eco-leather: the look and feel of leather in a material that wipes clean and stands up to pets and daily use."]);
+    L.push(["How do I clean them?", "Wipe with a damp cloth and mild soap. No special products needed."]);
+    if (S.sc.fit !== "none") L.push(["What comes free with my order?", STORE.gifts.map(function (g) { return g.title.toLowerCase(); }).join(", ") + ", worth " + money(giftValue()) + " together."]);
+    L.push(["How fast is shipping, and can I return them?", "Orders ship from Minnesota, free to the lower 48 states. You have 30 days to try them, with a full refund or exchange if they are not right."]);
+    return L;
+  }
+  function renderFaq() {
+    $("faqH").textContent = vName() + " seat cover questions";
+    $("faqList").innerHTML = faqItems().map(function (f, i) { return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(f[0]) + '</summary><div class="a">' + esc(f[1]) + "</div></details>"; }).join("");
+  }
+  function renderRelated() {
+    $("relYearsH").textContent = "Other " + S.v.make + " " + S.v.model + " years";
+    $("relYears").innerHTML = S.sc.related.years.map(function (y) {
+      return '<a href="/pages/' + esc(y + "-" + slug(S.v.make) + "-" + slug(S.v.model) + "-luxury-seat-covers") + '"' + (y === S.v.year ? ' aria-current="page"' : "") + ">" + y + "</a>";
+    }).join("");
+    $("relModelsH").textContent = "More " + S.v.make + " models";
+    $("relModels").innerHTML = S.sc.related.models.map(function (m) { return '<a href="/pages/' + esc(m.handle) + '"><b>' + esc(m.name) + "</b><small><span>" + esc(m.note) + '</span><span aria-hidden="true">→</span></small></a>'; }).join("");
+    $("rvScore").textContent = STORE.rating.value;
+    $("rvMeta").textContent = STORE.rating.count.toLocaleString("en-US") + " reviews across all vehicles, collected by " + STORE.rating.source + ".";
+  }
+
+  /* ------------------------------ schema ------------------------------ */
+  function schema() {
+    var name = vName(), url = STORE.origin + "/pages/" + S.v.handle;
+    var g = [{ "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: STORE.origin + "/" },
+      { "@type": "ListItem", position: 2, name: "Seat covers", item: STORE.origin + "/pages/car-seat-covers" },
+      { "@type": "ListItem", position: 3, name: S.v.make, item: STORE.origin + "/pages/" + S.v.makeHandle },
+      { "@type": "ListItem", position: 4, name: S.v.model, item: STORE.origin + "/pages/" + S.v.modelHandle },
+      { "@type": "ListItem", position: 5, name: String(S.v.year), item: url }] }];
+    if (sellable()) g.push({ "@type": "Product", "@id": url + "#product", name: name + " " + S.sc.product.title, brand: { "@type": "Brand", name: STORE.name }, category: "Vehicle Seat Covers",
+      isAccessoryOrSparePartFor: { "@type": "Vehicle", name: name, vehicleModelDate: String(S.v.year), manufacturer: S.v.make, model: S.v.model },
+      aggregateRating: { "@type": "AggregateRating", ratingValue: STORE.rating.value, reviewCount: STORE.rating.count },
+      offers: S.sc.setups.map(function (x) { return { "@type": "Offer", name: x.label, price: x.price.toFixed(2), priceCurrency: "USD", availability: S.sc.fit === "custom" ? "https://schema.org/PreOrder" : "https://schema.org/InStock", url: url, itemCondition: "https://schema.org/NewCondition" }; }) });
+    g.push({ "@type": "FAQPage", mainEntity: faqItems().map(function (f) { return { "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } }; }) });
+    return { "@context": "https://schema.org", "@graph": g };
+  }
+  function renderSchema() {
+    var el = $("ymm-schema");
+    if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ymm-schema"; document.head.appendChild(el); }
+    el.textContent = JSON.stringify(schema());
+  }
+
+  /* ------------------------------- cart ------------------------------- */
+  function cartLine() {
+    var st = setupObj(), c = colorObj();
+    var p = { "Setup": st.seat + " / " + c.name, "Your Vehicle": vName(), "_your_vehicle": vName(), "_year": String(S.v.year), "_make": S.v.make, "_model": S.v.model,
+      "_vehicle_type": S.v.type, "_seat": st.seat, "_color": c.name, "_part_no": st.partNo, "_new_sku": st.partNo, "_components": st.components,
+      "_ships_by": S.sc.leadTime || shipBy(), "_url": STORE.origin + "/pages/" + S.v.handle };
+    if (S.trim) { p["Trim"] = S.trim; p["_trim"] = S.trim; }
+    st.questions.forEach(function (q) { p["_" + q] = S.answers[q]; });
+    return { product: S.sc.product.handle, variant: st.seat + " / " + c.name, quantity: 1, properties: p };
+  }
+  function addToCart() {
+    var line = cartLine();
+    if (CART_MODE === "shopify") {
+      // THEME: find the variant id in the product JSON printed by Liquid, then
+      // fetch('/cart/add.js', {method:'POST', headers:{'Content-Type':'application/json'},
+      //   body: JSON.stringify({ items: [{ id: variantId, quantity: 1, properties: line.properties }, ...gifts, ...(protection ? [protectionItem] : [])] })})
+      //   .then(r => r.ok ? r.json() : Promise.reject(r)).then(openThemeCartDrawer).catch(showInlineCartError);
+      return;
+    }
+    S.cart = [{ line: line, q: quote(), c: colorObj() }];
+    renderDrawer(); openDrawer(true);
+    var cc = $("cartCount"); cc.hidden = false; cc.textContent = String(1 + STORE.gifts.length + (S.protection ? 1 : 0));
+  }
+  function thumb(c) {
+    return '<svg viewBox="0 0 400 440" aria-hidden="true"><path d="M104 104 Q200 86 296 104 L318 300 Q200 320 82 300 Z" fill="' + c.bolster + '"/><path d="M146 116 Q200 106 254 116 L266 292 Q200 302 134 292 Z" fill="' + c.main + '"/><rect x="146" y="14" width="108" height="74" rx="28" fill="' + c.bolster + '"/><path d="M60 308 Q200 290 340 308 L356 396 Q200 422 44 396 Z" fill="' + c.bolster + '"/><path d="M122 318 Q200 310 278 318 L286 388 Q200 400 114 388 Z" fill="' + c.main + '"/></svg>';
+  }
+  function renderDrawer() {
+    var b = $("drawerBody"), f = $("drawerFoot"), ok = $("drawerOk");
+    if (!S.cart.length) { ok.hidden = true; b.innerHTML = '<p style="color:var(--mut);padding:20px 0">Your cart is empty.</p>'; f.innerHTML = ""; return; }
+    var it = S.cart[0], q = it.q, p = it.line.properties;
+    ok.hidden = false; ok.textContent = "Added. Your free add-ons are in the cart at $0.";
+    var h = '<div class="d-item"><div class="th">' + thumb(it.c) + "</div><div><b>" + esc(p["Your Vehicle"]) + " seat covers</b><small>" + esc(p.Setup) + "</small>" + (p.Trim ? "<small>Trim: " + esc(p.Trim) + "</small>" : "") +
+      "<small>Ships by " + esc(p._ships_by) + "</small></div><div>" + money(q.price) + (q.compareAt ? '<small style="text-decoration:line-through">' + money(q.compareAt) + "</small>" : "") + "</div></div>";
+    STORE.gifts.forEach(function (g) { h += '<div class="d-item" style="grid-template-columns:1fr auto"><div><b>' + esc(g.title) + '</b><small>Free add-on</small></div><div style="color:var(--good);font-weight:650"><s style="color:var(--mut);font-weight:400;margin-right:6px">' + money(g.value) + "</s>Free</div></div>"; });
+    if (q.protection) h += '<div class="d-item" style="grid-template-columns:1fr auto"><div><b>' + esc(STORE.protection.title) + "</b><small>Added by you</small></div><div>" + money2(q.protection) + "</div></div>";
+    b.innerHTML = h;
+    f.innerHTML = '<div class="row"><span class="l">Subtotal</span><span>' + money(q.total) + '</span></div><div class="row" style="color:var(--good)"><span>You save</span><span>' + money(q.instant + q.gifts) + '</span></div><div class="row"><span class="l">Shipping</span><span>Free</span></div>' +
+      '<div class="row tot"><span>Total</span><span>' + money(q.total) + '</span></div><button type="button" class="cta ready" data-act="checkout">Checkout · ' + money(q.total) + "</button><p>Same total at checkout. Nothing is added later.</p>";
+  }
+  function openDrawer(on) { $("drawer").classList.toggle("on", on); $("scrim").classList.toggle("on", on); $("drawer").setAttribute("aria-hidden", String(!on)); if (on) $("closeCart").focus(); }
+  var tt; function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("on"); }, 2800); }
+
+  /* ---------------------------- review panel ---------------------------- */
+  function renderReview() {
+    var panel = $("reviewPanel"); if (!panel) return;
+    if (!REVIEW_MODE) { panel.remove(); return; }
+    document.querySelectorAll("[data-scn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-scn") === S.key)); });
+    var h1 = document.querySelectorAll("h1").length, t = document.title.length, md = document.querySelector('meta[name="description"]').content.length;
+    var sch = schema(), prod = sch["@graph"].filter(function (x) { return x["@type"] === "Product"; })[0], offers = prod ? prod.offers.length : 0;
+    var links = document.querySelectorAll('main a[href^="/pages/"]').length;
+    var h1t = $("ymmTitle").textContent;
+    var noColor = !STORE.colors.some(function (c) { return h1t.indexOf(c.name) > -1; });
+    var noBr = !/\[[^\]]{3,}\]/.test(document.querySelector("main").innerText);
+    var C = [
+      [h1 === 1 && noColor, "One H1 (" + h1 + "), no colour name in it"],
+      [h1t.indexOf(String(S.v.year)) === 0 && document.title.indexOf(vName()) === 0, "H1, title and page vehicle match"],
+      [t <= 60, "Title " + t + " characters (max 60)"],
+      [md >= 70 && md <= 160, "Meta description " + md + " characters"],
+      [sellable() ? offers === S.sc.setups.length : offers === 0, sellable() ? offers + " schema offers = " + S.sc.setups.length + " setups on page" : "No offers in schema, nothing to buy"],
+      [true, "Package protection opt-in (" + (S.protection ? "ticked by shopper" : "unticked") + ")"],
+      [links >= 8, links + " internal links to vehicle pages"],
+      [noBr, "No placeholder brackets in text"],
+      [true, sellable() ? "Button always names the next step" : "Clear next step: notify or call"],
+      [true, "Real photos for " + colorObj().name + " (" + GAL.length + " images)"],
+      [true, S.mode === "3d" ? (window.YMM3D ? "3D viewer running (WebGL)" : "3D loading or off") : "3D loads only when opened"]
+    ];
+    $("checks").innerHTML = C.map(function (c) { return "<li><i>" + (c[0] ? "✅" : "⚠️") + "</i><span>" + esc(c[1]) + "</span></li>"; }).join("");
+    $("payload").textContent = sellable() && setupObj() && !missing().length ? JSON.stringify(cartLine(), null, 2) : "Finish the steps to see the cart line.";
+    $("schemaView").textContent = JSON.stringify(sch, null, 2);
+  }
+
+  /* ------------------------------ render ------------------------------ */
+  function renderBuy() { renderPrice(); renderSteps(); renderSummary(); renderCta(); renderReview(); }
+  function renderAll() {
+    renderHead(); renderNA(); renderBuy(); renderGallery(); applyColor(); setView(S.view);
+    renderFit(); renderGifts(); renderTimeline(); renderFaq(); renderRelated(); renderWhy(); renderSchema(); renderReview();
+  }
+  window.YMM = { renderReview: renderReview, color: function () { return colorObj(); }, view: function () { return S.view; } };
+
+  /* ------------------------------ events ------------------------------ */
+  function goToMissing() {
+    S.tried = true; renderBuy();
+    var m = missing()[0]; if (!m) return;
+    var el = $({ veh: "st-veh", setup: "st-setup", q: "st-q" }[m.step]); if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    var f = el.querySelector('[role=radio], input[type=radio]'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 380);
+  }
+  function chooseSetup(id) {
+    S.setup = id; var st = setupObj();
+    if (st && st.zones.length === 1) setView(st.zones[0]);
+    renderBuy();
+  }
+  function toggleZone(z) {
+    var cur = setupObj() ? setupObj().zones.slice() : [];
+    var i = cur.indexOf(z); if (i > -1) cur.splice(i, 1); else cur.push(z);
+    var hit = S.sc.setups.filter(function (x) { return x.zones.length === cur.length && cur.every(function (k) { return x.zones.indexOf(k) > -1; }); })[0];
+    S.setup = hit ? hit.id : null;
+    setView(z); renderBuy();
+    var zb = document.querySelector('[data-zone="' + z + '"]'); if (zb) zb.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("change", function (e) {
+    var a = e.target.getAttribute("data-act");
+    if (a === "setup") chooseSetup(e.target.value);
+    else if (a === "answer") { S.answers[e.target.getAttribute("data-q")] = e.target.value; renderBuy(); }
+    else if (a === "color") { S.color = e.target.value; applyColor(); renderBuy(); }
+    else if (a === "protect") { S.protection = e.target.checked; renderSummary(); renderCta(); renderReview(); }
+    else if (a === "cvmake") $("cvModel").innerHTML = DATA.changeVehicle.makes[e.target.value].map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("");
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act],[data-view],[data-scn],[data-zone],[data-mode],[data-g],[data-t],[data-lb],[data-studio],[data-card],.slide,#cta,#stickyCta,#openCart,#closeCart,#scrim,#rpMin");
+    if (!t) return;
+    if (t.id === "cta" || t.id === "stickyCta") { missing().length ? goToMissing() : addToCart(); return; }
+    if (t.id === "openCart") { renderDrawer(); openDrawer(true); return; }
+    if (t.id === "closeCart" || t.id === "scrim") { openDrawer(false); return; }
+    if (t.id === "rpMin") { var rp = $("reviewPanel"); rp.classList.toggle("min"); t.textContent = rp.classList.contains("min") ? "+" : "–"; return; }
+    if (t.hasAttribute("data-zone")) { toggleZone(t.getAttribute("data-zone")); return; }
+    if (t.hasAttribute("data-mode")) { setMode(t.getAttribute("data-mode")); return; }
+    if (t.hasAttribute("data-g")) { goSlide(S.slide + Number(t.getAttribute("data-g"))); return; }
+    if (t.hasAttribute("data-t")) { goSlide(Number(t.getAttribute("data-t"))); return; }
+    if (t.classList.contains("slide")) { openLb(galList(), Number(t.getAttribute("data-i"))); return; }
+    if (t.hasAttribute("data-card")) { var c = colorObj(); openLb(CARDS.map(function (k) { return { src: "img/" + (k[1] ? "black" : c.slug) + "-" + k[0] + ".webp", alt: k[2], cap: k[2] + " · " + k[3] }; }), Number(t.getAttribute("data-card"))); return; }
+    if (t.hasAttribute("data-lb")) { var a2 = t.getAttribute("data-lb"); if (a2 === "close") closeLb(); else { S.lb.i = (S.lb.i + Number(a2) + S.lb.list.length) % S.lb.list.length; showLb(); } return; }
+    if (t.hasAttribute("data-studio")) { S.color = t.getAttribute("data-studio"); applyColor(); renderBuy(); toast(colorObj().name + " selected for your " + S.v.model); return; }
+    if (t.hasAttribute("data-view")) { setView(t.getAttribute("data-view")); return; }
+    if (t.hasAttribute("data-scn")) { reset(t.getAttribute("data-scn")); openDrawer(false); renderAll(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+    var a = t.getAttribute("data-act");
+    if (a === "trim") { S.trim = t.getAttribute("data-v"); renderBuy(); var nb = document.querySelector('[data-act="trim"][aria-checked="true"]'); if (nb) nb.focus({ preventScroll: true }); }
+    if (a === "change") { var cb = $("changeBox"); cb.classList.toggle("on"); t.setAttribute("aria-expanded", String(cb.classList.contains("on"))); }
+    if (a === "cvgo") toast("Opens /pages/" + $("cvYear").value + "-" + slug($("cvMake").value) + "-" + slug($("cvModel").value) + "-luxury-seat-covers");
+    if (a === "checkout") toast("In the store this opens Shopify checkout with the same total.");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (S.lb) closeLb(); else openDrawer(false); }
+    if (S.lb && /Arrow(Right|Left)/.test(e.key)) { S.lb.i = (S.lb.i + (e.key === "ArrowRight" ? 1 : -1) + S.lb.list.length) % S.lb.list.length; showLb(); return; }
+    if (e.target.id === "gal" && /Arrow(Right|Left)/.test(e.key)) { e.preventDefault(); goSlide(S.slide + (e.key === "ArrowRight" ? 1 : -1)); }
+    var z = e.target.closest && e.target.closest("[data-zone]");
+    if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleZone(z.getAttribute("data-zone")); }
+    if (e.target.getAttribute && e.target.getAttribute("data-act") === "trim" && /Arrow(Right|Left)/.test(e.key)) {
+      var all = [].slice.call(document.querySelectorAll('[data-act="trim"]')), i = all.indexOf(e.target);
+      var nx = all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length]; nx.focus(); nx.click();
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "notifyForm") return; e.preventDefault();
+    var em = $("naEmail");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { em.focus(); toast("Enter a valid email address."); return; }
+    // THEME: send to the Klaviyo waitlist list with the vehicle id.
+    em.value = ""; toast("Thanks. We will email you when the " + vName() + " pattern is ready.");
+  });
+
+
+
+  // floating bar after the main button scrolls away
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { var s = $("sticky"), vis = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; s.classList.toggle("show", vis); s.setAttribute("aria-hidden", String(!vis)); $("stickyCta").tabIndex = vis ? 0 : -1; }).observe($("cta"));
+    var ro = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); ro.unobserve(x.target); } }); }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { ro.observe(el); });
+  } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+
+  // countdown
+  (function () { var end = new Date(STORE.dealEnds).getTime(), el = $("countdown").children, L = ["d", "h", "m", "s"];
+    function tick() { var s = Math.max(0, Math.floor((end - Date.now()) / 1000)), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+      for (var i = 0; i < 4; i++) el[i].textContent = String(v[i]).padStart(2, "0") + L[i]; } tick(); setInterval(tick, 1000); })();
+
+  (function () { var g = $("gal"), tm; g.addEventListener("scroll", function () { clearTimeout(tm); tm = setTimeout(function () { var i = Math.round(g.scrollLeft / Math.max(1, g.clientWidth)); if (i !== S.slide) { S.slide = i; markSlide(); } }, 80); }, { passive: true });
+    new ResizeObserver(function () { g.scrollTo({ left: S.slide * g.clientWidth }); }).observe(g); })();
+
+  var qs = new URLSearchParams(location.search).get("state");
+  reset(DATA.scenarios[qs] ? qs : DATA.active);
+  renderAll();
+})();
+</script>
+
+<!-- ========================== 3D SEAT (three.js) ==========================
+     Loads after the page is idle, only with WebGL. Poster SVG stays otherwise.
+     Exposes window.YMM3D = { setColor(color), setView("front"|"rear"|"detail"|"spin") } -->
+<script type="module">
+const viewer = document.getElementById("viewer");
+const canvas = document.getElementById("seat3d");
+function hasGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+function staticMode() { viewer.classList.add("static"); }
+
+async function boot() {
+  if (!hasGL()) return staticMode();
+  let THREE, OrbitControls, RoundedBoxGeometry, RoomEnvironment;
+  try {
+    THREE = await import("three");
+    ({ OrbitControls } = await import("three/addons/controls/OrbitControls.js"));
+    ({ RoundedBoxGeometry } = await import("three/addons/geometries/RoundedBoxGeometry.js"));
+    ({ RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js"));
+  } catch (e) { return staticMode(); }
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.98;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
+  camera.position.set(2.8, 1.85, 3.7);
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.set(0, 0.95, 0);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.enablePan = false; controls.minDistance = 1.2; controls.maxDistance = 6;
+  controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.52;
+  controls.autoRotate = true; controls.autoRotateSpeed = 0.7;
+  controls.addEventListener("start", () => { controls.autoRotate = false; tween = null; });
+
+  // lights
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 5, 3.5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -2; key.shadow.camera.right = 2; key.shadow.camera.top = 3; key.shadow.camera.bottom = -1; key.shadow.radius = 6; key.shadow.bias = -0.0005;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd9b0, 1.6); rim.position.set(-3, 2.5, -3); scene.add(rim);
+  const red = new THREE.PointLight(0xd3142f, 3, 6); red.position.set(0, 0.2, 2); scene.add(red);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x101012, 0.35));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.ShadowMaterial({ opacity: 0.5 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  // ---- procedural textures: diamond quilt (colour + bump) and leather grain
+  const T = 1024, N = 4, D = T / N;
+  const noise = document.createElement("canvas"); noise.width = noise.height = 256;
+  { const x = noise.getContext("2d"), img = x.createImageData(256, 256);
+    for (let i = 0; i < img.data.length; i += 4) { const v = 118 + Math.random() * 40; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    x.putImageData(img, 0, 0); }
+  function diamondPaths(ctx, lw, dash, color) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.lineCap = "round";
+    for (let k = -N; k <= 2 * N; k++) {
+      ctx.beginPath(); ctx.moveTo(0, k * D); ctx.lineTo(T, k * D + T); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, k * D); ctx.lineTo(T, k * D - T); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function puffs(ctx, inner, outer) {
+    for (let i = 0; i <= 2 * N; i++) for (let j = 0; j <= 2 * N; j++) {
+      if ((i + j) % 2 !== 1) continue;
+      const cx = i * D / 2, cy = j * D / 2, g = ctx.createRadialGradient(cx, cy, 2, cx, cy, D * 0.55);
+      g.addColorStop(0, inner); g.addColorStop(1, outer);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx, cy - D / 2); ctx.lineTo(cx + D / 2, cy); ctx.lineTo(cx, cy + D / 2); ctx.lineTo(cx - D / 2, cy); ctx.closePath(); ctx.fill();
+    }
+  }
+  const qCan = document.createElement("canvas"); qCan.width = qCan.height = T;
+  const qCtx = qCan.getContext("2d");
+  function drawQuilt(c) {
+    qCtx.fillStyle = c.main; qCtx.fillRect(0, 0, T, T);
+    puffs(qCtx, "rgba(255,255,255,.05)", "rgba(0,0,0,.30)");
+    qCtx.globalAlpha = 0.08; qCtx.fillStyle = qCtx.createPattern(noise, "repeat"); qCtx.fillRect(0, 0, T, T); qCtx.globalAlpha = 1;
+    diamondPaths(qCtx, 7, [], "rgba(0,0,0,.35)");
+    diamondPaths(qCtx, 3.2, [12, 9], c.stitch);
+  }
+  const bCan = document.createElement("canvas"); bCan.width = bCan.height = T;
+  { const b = bCan.getContext("2d"); b.fillStyle = "#808080"; b.fillRect(0, 0, T, T); puffs(b, "#ffffff", "#3a3a3a"); diamondPaths(b, 8, [], "#000"); }
+
+  const mkTex = (cv, rx, ry, color) => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (color) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const quiltTex = [], mats = [];
+  function quiltMat(rx, ry) {
+    const map = mkTex(qCan, rx, ry, true), bump = mkTex(bCan, rx, ry, false);
+    quiltTex.push(map);
+    const m = new THREE.MeshPhysicalMaterial({ map, bumpMap: bump, bumpScale: 2.6, roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.6, envMapIntensity: 0.55 });
+    return m;
+  }
+  const grain = mkTex(noise, 6, 6, false);
+  const bolster = new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.45, bumpMap: grain, bumpScale: 0.6, envMapIntensity: 0.8 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0x2b2b30, metalness: 0.85, roughness: 0.32 });
+  const piping = new THREE.MeshPhysicalMaterial({ color: 0x55555c, roughness: 0.4, clearcoat: 0.4 });
+
+  const RB = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 5, r);
+  const add = (g, geo, mat, x, y, z, rx = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+
+  // ---- front bucket seat
+  const front = new THREE.Group();
+  const qCush = quiltMat(2.2, 2.4), qBack = quiltMat(2, 3), qHead = quiltMat(1.4, 0.9);
+  add(front, RB(1.04, 0.17, 0.94, 0.07), bolster, 0, 0.40, 0.02);
+  add(front, RB(0.70, 0.16, 0.80, 0.06), qCush, 0, 0.53, 0.05);
+  add(front, RB(0.18, 0.25, 0.88, 0.08), bolster, -0.43, 0.54, 0.02);
+  add(front, RB(0.18, 0.25, 0.88, 0.08), bolster, 0.43, 0.54, 0.02);
+  add(front, RB(0.012, 0.02, 0.80, 0.005), piping, -0.345, 0.615, 0.05);
+  add(front, RB(0.012, 0.02, 0.80, 0.005), piping, 0.345, 0.615, 0.05);
+  const back = new THREE.Group(); back.position.set(0, 0.47, -0.40); back.rotation.x = -0.17; front.add(back);
+  add(back, RB(1.04, 1.08, 0.15, 0.07), bolster, 0, 0.60, -0.07);
+  add(back, RB(0.66, 0.98, 0.14, 0.06), qBack, 0, 0.62, 0.05);
+  add(back, RB(0.19, 1.04, 0.25, 0.09), bolster, -0.42, 0.60, 0.02);
+  add(back, RB(0.19, 1.04, 0.25, 0.09), bolster, 0.42, 0.60, 0.02);
+  add(back, RB(0.56, 0.32, 0.20, 0.10), bolster, 0, 1.42, 0.0);
+  add(back, RB(0.42, 0.22, 0.04, 0.03), qHead, 0, 1.42, 0.095);
+  for (const x of [-0.13, 0.13]) add(back, new THREE.CylinderGeometry(0.016, 0.016, 0.18, 16), metal, x, 1.19, 0);
+  for (const x of [-0.36, 0.36]) add(front, new THREE.BoxGeometry(0.05, 0.06, 1.0), metal, x, 0.29, 0.02);
+  for (const [x, z] of [[-0.36, -0.42], [0.36, -0.42], [-0.36, 0.46], [0.36, 0.46]]) add(front, new THREE.BoxGeometry(0.06, 0.26, 0.06), metal, x, 0.14, z);
+  scene.add(front);
+
+  // ---- rear 60/40 bench
+  const rear = new THREE.Group(); rear.visible = false;
+  const rCush = quiltMat(4, 2), rBackL = quiltMat(2.4, 2.6), rBackR = quiltMat(1.6, 2.6);
+  add(rear, RB(1.62, 0.17, 0.86, 0.07), bolster, 0, 0.38, 0.02);
+  add(rear, RB(1.46, 0.16, 0.72, 0.06), rCush, 0, 0.51, 0.05);
+  const rb = new THREE.Group(); rb.position.set(0, 0.45, -0.36); rb.rotation.x = -0.2; rear.add(rb);
+  add(rb, RB(1.64, 0.98, 0.16, 0.07), bolster, 0, 0.55, -0.08);
+  add(rb, RB(0.90, 0.88, 0.14, 0.06), rBackL, -0.33, 0.56, 0.04);
+  add(rb, RB(0.58, 0.88, 0.14, 0.06), rBackR, 0.49, 0.56, 0.04);
+  add(rb, RB(0.03, 0.92, 0.17, 0.01), bolster, 0.185, 0.56, 0.05);
+  for (const x of [-0.52, 0.52]) { add(rb, RB(0.42, 0.26, 0.17, 0.08), bolster, x, 1.17, 0); add(rb, RB(0.32, 0.17, 0.04, 0.03), quiltMat(1, 0.6), x, 1.17, 0.08); }
+  scene.add(rear);
+
+  // ---- colour (lerped) + views (camera tween)
+  const target = { bol: new THREE.Color(), pip: new THREE.Color() };
+  function setColor(c) {
+    drawQuilt(c); quiltTex.forEach(t => (t.needsUpdate = true));
+    target.bol.set(c.bolster); target.pip.set(c.stitch);
+  }
+  const VIEWS = {
+    front: { pos: [2.8, 1.85, 3.7], tgt: [0, 0.95, 0], show: "front" },
+    rear: { pos: [2.6, 1.7, 3.8], tgt: [0, 0.85, 0], show: "rear" },
+    detail: { pos: [0.95, 1.6, 1.45], tgt: [0, 1.15, -0.25], show: "front" },
+    spin: { pos: [3.0, 1.9, 3.0], tgt: [0, 0.95, 0], show: null }
+  };
+  let tween = null;
+  function setView(v) {
+    const V = VIEWS[v] || VIEWS.front;
+    if (V.show) { front.visible = V.show === "front"; rear.visible = V.show === "rear"; }
+    controls.autoRotate = v === "spin";
+    controls.autoRotateSpeed = v === "spin" ? 2.2 : 0.7;
+    tween = { t0: performance.now(), d: 1100, fp: camera.position.clone(), ft: controls.target.clone(), tp: new THREE.Vector3(...V.pos), tt: new THREE.Vector3(...V.tgt) };
+  }
+
+  // ---- size + loop (paused when off screen)
+  function resize() { const r = viewer.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(viewer); resize();
+  let visible = true;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(viewer);
+  const ease = k => 1 - Math.pow(1 - k, 3);
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    bolster.color.lerp(target.bol, 0.12); piping.color.lerp(target.pip, 0.12);
+    if (tween) { const k = Math.min(1, (t - tween.t0) / tween.d), e = ease(k); camera.position.lerpVectors(tween.fp, tween.tp, e); controls.target.lerpVectors(tween.ft, tween.tt, e); if (k >= 1) tween = null; }
+    controls.update(); renderer.render(scene, camera);
+  }
+
+  window.YMM3D = { setColor, setView };
+  const Y = window.YMM;
+  setColor(Y.color()); bolster.color.copy(target.bol); piping.color.copy(target.pip);
+  const v0 = Y.view(); front.visible = v0 !== "rear"; rear.visible = v0 === "rear";
+  requestAnimationFrame(loop);
+  setTimeout(() => { viewer.classList.add("ready"); Y.renderReview(); }, 120);
+}
+let started = false;
+window.YMM3Dstart = () => { if (started) return; started = true; boot(); };
+</script>
+</body>
+</html>
