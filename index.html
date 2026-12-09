@@ -644,6 +644,68 @@ a{color:inherit}
 .ribbon .rs button[aria-pressed=true]{background:#fff;color:#000}
 .ann{padding:7px 16px;font-size:12px}.ann .cd span{padding:4px 6px;min-width:30px}
 .pdx .ugc img{filter:saturate(.9)}
+
+/* ===== v14: editorial stage ===== */
+.pdx .stw{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:540px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:20px;padding:22px 20px 18px 26px;background:var(--paper)}
+.pdx .vidx{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pdx .vidx button{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;opacity:.5;transition:opacity .35s}
+.pdx .vidx button:hover{opacity:.85}.pdx .vidx button[aria-pressed=true]{opacity:1}
+.pdx .vidx .th{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#d9d6cf;outline:1.5px solid transparent;outline-offset:3px;transition:outline-color .35s}
+.pdx .vidx button[aria-pressed=true] .th{outline-color:var(--ink)}
+.pdx .vidx .th img{width:100%;height:100%;object-fit:cover}
+.pdx .vidx .th.ic{display:grid;place-items:center;background:#fff}.pdx .vidx .th.ic svg{width:24px;height:24px}
+.pdx .vidx .th .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25)}.pdx .vidx .th .pl svg{width:16px;height:16px;fill:#fff}
+.pdx .vidx small{font:600 10.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);text-align:center}
+.pdx .vidx small b{display:block;color:var(--mute);font-weight:500;margin-bottom:2px}
+.pdx .frame{margin:0;display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+.pdx .stw .stage{position:relative;top:auto;height:auto;min-height:0;flex:1;border-radius:22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -40px rgba(0,0,0,.45)}
+.pdx .stw .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.18) 0,transparent 18%,transparent 82%,rgba(0,0,0,.18) 100%)}
+.pdx .stw .chip{position:absolute;z-index:3;top:18px;left:18px;font-size:12.5px;padding:8px 13px}
+.pdx .stw .st-open{position:absolute;z-index:3;right:16px;bottom:16px;padding:9px 13px;font-size:12.5px}
+.pdx .stw .cpick{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%)}
+.pdx .fcap{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--mute);padding:0 4px}
+.pdx .fcap b{color:var(--ink);font-weight:600}
+.pdx .fcap .fn{font:600 12px/1 var(--disp);letter-spacing:.12em;color:var(--ink);margin-right:10px}
+.pdx .fc-r{display:flex;align-items:center;gap:20px}
+.pdx .tabs{display:flex;gap:18px}
+.pdx .tabs button{position:relative;border:0;background:none;padding:6px 0;font:600 13px var(--ui);color:var(--mute);cursor:pointer;transition:color .3s}
+.pdx .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .35s var(--ease)}
+.pdx .tabs button[aria-pressed=true]{color:var(--ink)}.pdx .tabs button[aria-pressed=true]::after{transform:scaleX(1)}
+.pdx .hst{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 13px;font:600 12.5px var(--ui);cursor:pointer}
+.pdx .hst i{width:26px;height:15px;border-radius:8px;background:#d6d4cf;position:relative;transition:background .3s}
+.pdx .hst i::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.pdx .hst[aria-pressed=true] i{background:var(--ink)}.pdx .hst[aria-pressed=true] i::after{transform:translateX(11px)}
+.pdx .stw.na .tabs,.pdx .stw.na .hst,.pdx .stw.na .vidx{visibility:hidden}
+.pdx .stage .hs{opacity:0;pointer-events:none;transition:opacity .4s}
+.pdx .stage.hson .hs{opacity:1;pointer-events:auto}
+.pdx .hs button{width:28px;height:28px;margin:-14px 0 0 -14px;font:700 11px/1 var(--ui);color:#000}
+.pdx .hs button::after{content:none}
+.pdx .hs button::before{animation-duration:3.6s}
+.pdx .loupe{position:absolute;z-index:4;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;pointer-events:none;border:3px solid #fff;box-shadow:0 20px 50px -10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.08);background-repeat:no-repeat;background-color:#222;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s var(--ease)}
+.pdx .loupe.on{opacity:1;transform:none}
+.pdx .ob-row{display:flex;align-items:center;gap:16px}
+.pdx .ob-l{display:flex;align-items:center;gap:10px;flex:none}
+.pdx .ob-t small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.pdx .ob-t b{font:700 24px/1 var(--disp);font-variant-numeric:tabular-nums}
+.pdx .obar .cta{flex:1;width:auto;height:52px}
+.pdx .obar{padding:14px 36px 14px}
+.pdx .obar .ob-s{margin-top:8px}
+.pdx .ob-x{margin-top:12px}
+.pdx .pn-in{position:relative}
+.pdx .pn-acts{position:absolute;top:30px;right:32px;display:flex;gap:8px}
+.pdx .pn-acts button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;cursor:pointer;transition:all .3s}
+.pdx .pn-acts button:hover{border-color:var(--ink)}
+.pdx .pn-acts svg{width:18px;height:18px}
+.pdx .pn-acts button[aria-pressed=true]{color:var(--red);border-color:var(--red)}.pdx .pn-acts button[aria-pressed=true] svg{fill:var(--red)}
+@media (max-height:700px){.pdx .vidx .th{width:52px;height:52px}.pdx .vidx{gap:8px}.pdx .stw{padding-top:14px}}
+@media (max-width:900px){
+  .pdx .stw{position:relative;top:0;height:auto;min-height:0;grid-template-columns:1fr;padding:12px 12px 0;gap:10px}
+  .pdx .frame{order:1}.pdx .vidx{order:2;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:none}
+  .pdx .stw .stage{height:58vh;flex:none}
+  .pdx .fcap{flex-direction:column;align-items:flex-start;gap:8px}
+  .pdx .pn{margin-top:0;border-radius:0}
+  .pdx .pn-acts{top:24px;right:16px}.pdx .loupe{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -664,22 +726,26 @@ a{color:inherit}
 <main class="pdx" id="pdx">
   <!-- ================= CONFIGURATOR ================= -->
   <section class="cfg" id="overview" aria-labelledby="ymmTitle">
-    <div class="stage" id="viewer" style="view-transition-name:stage">
-      <div class="st-imgs" id="stImgs"></div>
-      <div class="hs" id="hs"></div>
-      <div class="film" id="film"><img class="bg" id="filmBg" alt=""><video id="filmV" muted loop playsinline preload="none"></video><span class="fs glass"><i></i>Install film · muted</span></div>
-      <div class="cmp" id="cmp" aria-label="Drag to compare two colours"><img class="a" id="cmpA" alt=""><img class="b" id="cmpB" alt=""><span class="cmpl cla glass" id="cmpLa"></span><span class="cmpl clr glass" id="cmpLb"></span><span class="cmph"></span></div>
-      <canvas id="seat3d" aria-label="Interactive 3D seat preview. Drag to rotate." role="img"></canvas>
-      <div class="ld3"><div><i></i>Loading 3D preview</div></div>
-      <div class="st-top">
-        <span class="chip glass" id="chip"><i></i><span id="chipT"></span></span>
-        <span class="seg glass" role="group" aria-label="Preview mode"><button type="button" data-mode="photo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Photo</button><button type="button" data-mode="cmp" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>Compare</button><button type="button" data-mode="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button></span>
-      </div>
-      <div class="st-bot">
-        <div class="cname" id="cname"></div>
-        <div class="dock glass" id="dock" role="group" aria-label="View"></div><div class="cpick glass" id="cpick" role="group" aria-label="Compare with"></div>
-        <button type="button" class="st-open glass" id="openGal" data-cursor="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="galN">12 photos</span></button>
-      </div>
+    <div class="stw" id="stw">
+      <nav class="vidx" id="dock" aria-label="Views"></nav>
+      <figure class="frame">
+        <div class="stage" id="viewer" style="view-transition-name:stage">
+          <div class="st-imgs" id="stImgs"></div>
+          <div class="hs" id="hs"></div>
+          <div class="film" id="film"><img class="bg" id="filmBg" alt=""><video id="filmV" muted loop playsinline preload="none"></video><span class="fs glass"><i></i>Install film · muted</span></div>
+          <div class="cmp" id="cmp" aria-label="Drag to compare two colours"><img class="a" id="cmpA" alt=""><img class="b" id="cmpB" alt=""><span class="cmpl cla glass" id="cmpLa"></span><span class="cmpl clr glass" id="cmpLb"></span><span class="cmph"></span></div>
+          <canvas id="seat3d" aria-label="Interactive 3D seat preview. Drag to rotate." role="img"></canvas>
+          <div class="ld3"><div><i></i>Loading 3D preview</div></div>
+          <div class="loupe" id="loupe" aria-hidden="true"></div>
+          <span class="chip glass" id="chip"><i></i><span id="chipT"></span></span>
+          <div class="cpick glass" id="cpick" role="group" aria-label="Compare with"></div>
+          <button type="button" class="st-open glass" id="openGal" aria-label="Open all photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="galN">12</span></button>
+        </div>
+        <figcaption class="fcap">
+          <span class="fc-l" id="cname"></span>
+          <span class="fc-r"><span class="tabs" role="group" aria-label="Preview mode"><button type="button" data-mode="photo" aria-pressed="true">Photo</button><button type="button" data-mode="cmp" aria-pressed="false">Compare</button><button type="button" data-mode="3d" aria-pressed="false">3D</button></span><button type="button" class="hst" id="hsT" aria-pressed="false"><i></i>Details</button></span>
+        </figcaption>
+      </figure>
     </div>
 
     <aside class="pn" id="pn" aria-label="Build your set">
@@ -688,6 +754,7 @@ a{color:inherit}
         <div class="eyb" id="eyb">Luxury seat covers · custom fit</div>
         <!-- THEME: Liquid prints this h1 from the page vehicle. Script fills it here for the preview states only. -->
         <h1 id="ymmTitle"><small>2020 Toyota</small>Camry Seat Covers</h1>
+        <div class="pn-acts"><button type="button" id="saveB" aria-pressed="false" aria-label="Save build" title="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button><button type="button" id="shareB" aria-label="Share build" title="Share build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M7 8l5-5 5 5"/></svg></button></div>
         <div class="meta"><span class="fit" id="fit"></span><a href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> <span id="rate"></span></a></div>
         <p class="lead" id="lead"></p>
 
@@ -707,6 +774,8 @@ a{color:inherit}
           <div class="grp" id="g-x"><div class="grp-h"><h2><i>5</i>Extras</h2><span>Optional</span></div><div class="xs" id="xs"></div></div>
 
           <div class="sum" id="sum"></div>
+          <!-- THEME: Shopify dynamic checkout ({{ form | payment_button }}) replaces this button -->
+          <div class="ob-x"><button type="button" class="shp" id="shp">Buy with <b>shop</b><em>Pay</em></button><a href="#" id="morePay">More payment options</a></div>
           <div class="trust">
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Fit</b>guaranteed</div>
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b>Free</b>US shipping</div>
@@ -718,12 +787,11 @@ a{color:inherit}
         <div class="na" id="na" hidden></div>
       </div>
       <div class="obar" id="obar">
-        <div class="ob-top"><span class="rg"><span class="ring" id="ring"><svg viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="15"/><circle class="fg" id="ringFg" cx="17" cy="17" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><b id="ringT"></b></span><span>Total today <span class="sv" id="obSv"></span></span></span><b id="obT">—</b></div>
-        <button type="button" class="cta" id="cta"></button>
-        <!-- THEME: Shopify dynamic checkout ({{ form | payment_button }}) replaces this button -->
-        <div class="ob-x"><button type="button" class="shp" id="shp">Buy with <b>shop</b><em>Pay</em></button><a href="#" id="morePay">More payment options</a></div>
+        <div class="ob-row">
+          <div class="ob-l"><span class="ring" id="ring"><svg viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="15"/><circle class="fg" id="ringFg" cx="17" cy="17" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><b id="ringT"></b></span><span class="ob-t"><small id="obSv">Total today</small><b id="obT">—</b></span></div>
+          <button type="button" class="cta" id="cta"></button>
+        </div>
         <div class="ob-s" id="obS"></div>
-        <div class="ob-acts"><button type="button" id="saveB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Save build</button><button type="button" id="shareB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M7 8l5-5 5 5"/></svg>Share build</button></div>
       </div>
     </aside>
   </section>
@@ -1448,13 +1516,22 @@ a{color:inherit}
       var html = VIEWS.map(function (v, i) { var src = v[0] === "front" ? "img/hero/" + c.slug + ".webp" : want[i]; return '<img src="' + src + '" data-v="' + v[0] + '" alt="' + esc(c.name + " seat covers, " + v[1].toLowerCase() + " view") + '"' + (v[0] === S.view ? ' class="on"' : "") + (v[0] === "front" ? ' fetchpriority="high"' : ' loading="lazy"') + ">"; }).join("");
       wrap.innerHTML = html; wrap.setAttribute("data-c", c.id);
     } else [].forEach.call(wrap.children, function (im) { im.classList.toggle("on", im.getAttribute("data-v") === S.view); });
-    $("dock").innerHTML = (S.mode === "3d" ? [["front", "Front"], ["rear", "Rear"], ["detail", "Detail"], ["spin", "360°"]] : VIEWS.concat([["film", "Film"]])).map(function (v) { return '<button type="button" data-view="' + v[0] + '" aria-pressed="' + (v[0] === S.view) + '">' + v[1] + "</button>"; }).join("");
-    $("cname").innerHTML = "<b>" + esc(c.name) + "</b>Eco-leather · diamond stitched";
+    var IC = { front: '<path d="M8 3h8v9H8zM6 12h12v4H6zM8 16v5M16 16v5"/>', rear: '<path d="M3 8h18v8H3zM9 8v8"/>', detail: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', spin: '<path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/>' };
+    var list = S.mode === "3d" ? [["front", "Front"], ["rear", "Rear"], ["detail", "Detail"], ["spin", "360°"]] : VIEWS.concat([["film", "Film"]]);
+    $("dock").innerHTML = list.map(function (v, i) {
+      var th = S.mode === "3d" ? '<span class="th ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' + IC[v[0]] + "</svg></span>" :
+        v[0] === "film" ? '<span class="th"><img src="img/vid/vp1.webp" alt=""><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></span>' :
+        '<span class="th"><img src="' + (v[2].indexOf("c:") === 0 ? "img/crop/" + c.slug + "-" + v[2].slice(2) + ".webp" : "img/t/" + c.slug + "-" + v[2] + ".webp") + '" alt="" loading="lazy"></span>';
+      return '<button type="button" data-view="' + v[0] + '" aria-pressed="' + (v[0] === S.view) + '" aria-label="' + v[1] + ' view">' + th + "<small><b>0" + (i + 1) + "</b>" + v[1] + "</small></button>";
+    }).join("");
+    var cur = list.filter(function (v) { return v[0] === S.view; })[0] || list[0], ci = list.indexOf(cur) + 1;
+    $("cname").innerHTML = '<span class="fn">FIG. 0' + ci + "</span><b>" + esc(cur[1]) + "</b> · " + esc(c.name) + " eco-leather" + (S.mode === "3d" ? " · drag to rotate" : S.mode === "cmp" ? " · drag the line to compare" : "");
+    $("stw").classList.toggle("na", !sellable());
     var ok = sellable(), ch = $("chip");
     ch.className = "chip glass " + (S.sc.fit === "none" ? "none" : S.sc.fit === "custom" ? "custom" : "");
     $("chipT").textContent = S.sc.fit === "none" ? "Not available for the " + vName() + " yet" : S.sc.fit === "custom" ? "Made to order for the " + vName() : "Patterned for the " + vName();
     $("viewer").classList.toggle("na", !ok);
-    $("galN").textContent = GAL.length + " photos";
+    $("galN").textContent = GAL.length;
     renderHS();
   }
   function renderHS() {
@@ -1463,7 +1540,7 @@ a{color:inherit}
     h.innerHTML = HS.map(function (p, i) {
       var x = x0 + p[0] * D, y = y0 + p[1] * D; if (x < 30 || x > r.width - 30 || y < 80 || y > vh - 110) return "";
       var left = x > r.width - 280 ? x - 262 : x + 22;
-      return '<button type="button" data-hs="' + i + '" style="left:' + x + "px;top:" + y + 'px" aria-label="' + esc(p[2]) + '" aria-expanded="false"></button><div class="tip" id="tip' + i + '" style="left:' + Math.max(10, left) + "px;top:" + Math.max(70, y - 30) + 'px"><b>' + esc(p[2]) + "</b>" + esc(p[3]) + "</div>";
+      return '<button type="button" data-hs="' + i + '" style="left:' + x + "px;top:" + y + 'px" aria-label="' + esc(p[2]) + '" aria-expanded="false">' + (i + 1) + '</button><div class="tip" id="tip' + i + '" style="left:' + Math.max(10, left) + "px;top:" + Math.max(70, y - 30) + 'px"><b>' + esc(p[2]) + "</b>" + esc(p[3]) + "</div>";
     }).join("");
   }
   function setView(v) {
@@ -1556,7 +1633,7 @@ a{color:inherit}
     b.innerHTML = esc(lbl) + (m.length ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : "");
     $("shp").disabled = m.length > 0;
     animNum($("obT"), st ? q.total : null);
-    $("obSv").textContent = st ? "· save " + money(q.off + q.gifts) : "";
+    $("obSv").textContent = st ? "Total · you save " + money(q.off + q.gifts) : "Total today";
     $("obS").innerHTML = S.sc.leadTime ? esc(S.sc.leadTime) : "Order today, ships by <b>" + shipBy() + "</b> from Minnesota";
     $("sbT").innerHTML = (st ? esc(st.label) + " · " : "From ") + "<b>" + money(q.total) + "</b>";
     $("sbBtn").textContent = m.length ? m[0].label : "Add to cart";
@@ -1854,6 +1931,7 @@ a{color:inherit}
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
     var a = function (k) { return t.getAttribute(k); };
     if (t.hasAttribute("data-view")) return setView(a("data-view"));
+    if (t.id === "hsT") { var on = a("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); $("viewer").classList.toggle("hson", on); if (on && S.view !== "front" && S.mode === "photo") setView("front"); renderHS(); return; }
     if (t.id === "fgOpen" || t.id === "cbGuide") { $("conc").classList.toggle("show", $("overview").getBoundingClientRect().bottom < 200); $("conc").classList.remove("open"); return openFg(); }
     if (t.id === "fgX") { $("fg").hidden = true; return; }
     if (t.id === "concB") { var o = !$("conc").classList.contains("open"); $("conc").classList.toggle("open", o); t.setAttribute("aria-expanded", o); concierge(); return; }
@@ -1918,7 +1996,19 @@ a{color:inherit}
   }
 
   /* stage: subtle depth on pointer move */
-  if (fine) $("viewer").addEventListener("mousemove", function (e) { if (S.mode !== "photo") return; var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; this.style.setProperty("--tx", (-x * 14).toFixed(1) + "px"); this.style.setProperty("--ty", (-y * 10).toFixed(1) + "px"); });
+  /* stage loupe: inspect the 2000px photo under the cursor */
+  if (fine) (function () {
+    var st = $("viewer"), L = $("loupe"), Z = 2.4;
+    st.addEventListener("mousemove", function (e) {
+      var im = document.querySelector("#stImgs img.on");
+      if (S.mode !== "photo" || S.view === "film" || !im || e.target.closest("button,.tip,.chip,.cpick")) { L.classList.remove("on"); return; }
+      var r = st.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, nw = im.naturalWidth || 1, nh = im.naturalHeight || 1;
+      var sc = Math.max(r.width * 1.04 / nw, r.height * 1.04 / nh), dw = nw * sc, dh = nh * sc, x0 = (r.width - dw) / 2, y0 = (r.height - dh) / 2;
+      L.style.left = x + "px"; L.style.top = y + "px"; L.style.backgroundImage = "url(" + im.currentSrc + ")";
+      L.style.backgroundSize = dw * Z + "px " + dh * Z + "px"; L.style.backgroundPosition = (-(x - x0) * Z + 100) + "px " + (-(y - y0) * Z + 100) + "px"; L.classList.add("on");
+    });
+    st.addEventListener("mouseleave", function () { L.classList.remove("on"); });
+  })();
   /* swatch hover preview */
   if (fine) {
     document.addEventListener("mouseover", function (e) { var b = e.target.closest && e.target.closest("[data-color]"); if (!b || S.mode !== "photo") return; var c = colorObj(b.getAttribute("data-color")), im = document.querySelector("#stImgs img.on"); if (im && c) { var vv = VIEWS.filter(function (v) { return v[0] === S.view; })[0]; if (vv) im.src = vSrc(c, vv[2], vv[0]); $("colSel").textContent = c.name; } });
