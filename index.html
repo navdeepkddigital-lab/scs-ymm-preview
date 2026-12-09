@@ -1109,6 +1109,43 @@ a{color:inherit}
 .pdx .fv.ok .seal svg{animation:sealIn .7s var(--ease)}
 @keyframes sealIn{from{transform:scale(.6) rotate(-30deg);opacity:.3}to{transform:none;opacity:1}}
 @media (max-width:900px){.pdx .bp-f{flex-direction:column;align-items:stretch}.pdx .tblk{grid-template-columns:repeat(2,1fr)}.pdx .tblk div:nth-child(3n){border-right:1px solid var(--line2)}.pdx .tblk div:nth-child(2n){border-right:0}.pdx .tblk div{border-bottom:1px solid var(--line2)!important}}
+
+/* ===== v23: collections compare ===== */
+.pdx .rec{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:16px 20px;margin-bottom:14px}
+.pdx .rec .ic{width:40px;height:40px;border-radius:50%;background:rgba(23,130,74,.1);color:var(--ok);display:grid;place-items:center;flex:none}
+.pdx .rec .ic svg{width:20px;height:20px}
+.pdx .rec b{display:block;font-size:15px}.pdx .rec span{color:var(--ink2);font-size:14px}
+.pdx .rec .src{margin-left:auto;font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;text-align:right;white-space:nowrap}
+.pdx .cmpx{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pdx .cc{background:#fff;border-radius:24px;box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pdx .cc.you{box-shadow:0 0 0 2px var(--ink),0 30px 60px -40px rgba(0,0,0,.45)}
+.pdx .cc .top{padding:28px 30px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pdx .cc .badge{font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:6px 11px;background:var(--paper);color:var(--ink2)}
+.pdx .cc.you .badge{background:var(--ink);color:#fff}
+.pdx .cc h3{font:600 34px/1 var(--disp);text-transform:uppercase;margin:12px 0 6px;letter-spacing:-.005em}
+.pdx .cc .tl{color:var(--ink2);font-size:14.5px;margin:0}
+.pdx .cc .pz{text-align:right;white-space:nowrap}.pdx .cc .pz small{display:block;font-size:11.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}.pdx .cc .pz b{font:700 30px/1 var(--disp)}.pdx .cc .pz span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.pdx .cc .ph{margin:22px 30px 0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;position:relative;background:#111}
+.pdx .cc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pdx .cc:hover .ph img{transform:scale(1.03)}
+.pdx .cc .dots{display:flex;gap:6px;padding:16px 30px 0}
+.pdx .cc .dots i{width:18px;height:18px;border-radius:50%;background-size:240%;background-position:50% 58%;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.pdx .cc .dots span{font-size:12.5px;color:var(--mute);margin-left:6px;align-self:center}
+.pdx .cc dl{margin:18px 0 0;padding:0 30px}
+.pdx .cc dl>div{display:grid;grid-template-columns:22px 128px 1fr;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
+.pdx .cc dl svg{width:18px;height:18px;color:var(--ink2)}
+.pdx .cc dt{color:var(--mute)}.pdx .cc dd{margin:0;font-weight:500}
+.pdx .cc dd.diff{font-weight:700}
+.pdx .dbar{display:block;margin-top:8px;height:6px;border-radius:6px;background:var(--paper2);position:relative;overflow:hidden}
+.pdx .dbar i{position:absolute;top:0;bottom:0;left:0;border-radius:6px;background:var(--ink);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.pdx .cmpx.on .dbar i{width:var(--w)}
+.pdx .dscale{display:flex;justify-content:space-between;font:600 9.5px ui-monospace,Menlo,monospace;color:var(--mute);margin-top:4px;letter-spacing:.04em}
+.pdx .cc .act{padding:22px 30px 28px;margin-top:auto;display:flex;gap:10px;align-items:center}
+.pdx .cc .act button{height:50px;border-radius:12px;border:0;font:700 15px var(--ui);padding:0 22px;cursor:pointer}
+.pdx .cc .act .pri{background:var(--red);color:#fff;flex:1}
+.pdx .cc .act .sec2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2);flex:1}
+.pdx .cc .act .na2{flex:1;text-align:center;font-size:13.5px;color:var(--mute);padding:14px;border-radius:12px;background:var(--paper)}
+@media (max-width:900px){.pdx .cmpx{grid-template-columns:1fr}.pdx .rec{flex-wrap:wrap}.pdx .rec .src{margin-left:0;text-align:left}.pdx .cc .top,.pdx .cc dl,.pdx .cc .act,.pdx .cc .dots{padding-left:20px;padding-right:20px}.pdx .cc .ph{margin:18px 20px 0}.pdx .cc dl>div{grid-template-columns:20px 100px 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -1272,7 +1309,7 @@ a{color:inherit}
   <section class="sec" id="collections" aria-labelledby="colsH" style="padding-top:0">
     <div class="wrap">
       <div class="sh rv-in"><div><div class="kick">Two collections</div><h2 id="colsH">Which one is<br><em>right</em> for you</h2></div><p>Same eco-leather, same stitching, same warranty. The difference is how the pattern is made.</p></div>
-      <div class="cols" id="cols"></div>
+      <div id="cols"></div>
     </div>
   </section>
 
@@ -2457,14 +2494,29 @@ a{color:inherit}
     box.innerHTML = html + slip; setupReveal();
   }
   function renderCols() {
-    var fitsSc = DATA.scenarios.fits, cusSc = DATA.scenarios.custom;
+    var fitsSc = DATA.scenarios.fits, cusSc = DATA.scenarios.custom, c = colorObj();
     var rng = function (sc) { var p = sc.setups.map(function (x) { return x.price; }); return [Math.min.apply(null, p), Math.max.apply(null, p)]; };
-    var a = rng(fitsSc), b = rng(cusSc), cur = S.sc.fit === "custom" ? "custom" : "universal";
-    var card = function (id, title, img, r, rows, foot) { return '<div class="col rv-in' + (cur === id ? " on" : "") + '"><div class="ci"><img src="' + img + '" alt="" loading="lazy"><span class="tag">' + (cur === id && sellable() ? "Your " + esc(S.v.model) + " uses this" : id === "universal" ? "Ships fast" : "Made to order") + '</span></div><div class="cb"><h3>' + title + '</h3><div class="pr"><b>' + money(r[0]) + "</b>to " + money(r[1]) + "</div><dl>" + rows.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + '</dl><div class="cf">' + foot + "</div></div></div>"; };
-    $("cols").innerHTML =
-      card("universal", "Luxury Seat Covers", "img/black-001.webp", a, [["Pattern", "Made for your model and trim"], ["Ships", "In 1 to 3 business days"], ["Material", "Diamond-stitched eco-leather"], ["Colours", "7 colours"], ["Warranty", "3 years, plus 30-day trial"]], "<b>✓</b> Best for most cars, SUVs and trucks") +
-      card("custom", "Custom Luxury Seat Covers", "img/black-and-red-001.webp", b, [["Pattern", "Cut to your exact seats"], ["Ships", "Made to order, 3 to 4 weeks"], ["Material", "Diamond-stitched eco-leather"], ["Colours", "7 colours"], ["Warranty", "3 years, same as Luxury"]], "<b>✓</b> For seats our standard pattern does not fit"); setupReveal();
+    var a = rng(fitsSc), b = rng(cusSc), cur = S.sc.fit === "custom" ? "custom" : S.sc.fit === "none" ? "" : "universal";
+    var I = { pat: '<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/>', ship: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>', mat: '<path d="M4 5h16v14H4z"/><path d="M4 12l4-4 4 4 4-4 4 4M4 19l4-4 4 4 4-4 4 4"/>', col: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>', war: '<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>', fit: '<path d="M12 21s-7-5-7-11a7 7 0 0114 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>' };
+    var ic = function (k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' + I[k] + "</svg>"; };
+    var dots = STORE.colors.map(function (x) { return '<i title="' + esc(x.name) + '" style="background-image:url(img/t/' + x.slug + '-001.webp)"></i>'; }).join("") + "<span>7 colours</span>";
+    var card = function (id, name, line, img, r, rows, days, act) {
+      var you = cur === id;
+      return '<article class="cc rv-in' + (you ? " you" : "") + '"><div class="top"><div><span class="badge">' + (you ? "Recommended for your " + esc(S.v.model) : id === "universal" ? "Ships in days" : "Made to order") + "</span><h3>" + name + '</h3><p class="tl">' + line + '</p></div><div class="pz"><small>From</small><b>' + money(r[0]) + "</b><span>to " + money(r[1]) + "</span></div></div>" +
+        '<div class="ph"><img src="' + img + '" alt="" loading="lazy"></div><div class="dots">' + dots + "</div><dl>" +
+        rows.map(function (x) { return "<div>" + ic(x[0]) + "<dt>" + x[1] + "</dt><dd" + (x[3] ? ' class="diff"' : "") + ">" + x[2] + "</dd></div>"; }).join("") +
+        "<div>" + ic("ship") + '<dt>Delivery</dt><dd class="diff">' + days[0] + '<span class="dbar"><i style="--w:' + days[1] + '%"></i></span><span class="dscale"><span>Today</span><span>2 wks</span><span>4 wks</span></span></dd></div></dl><div class="act">' + act + "</div></article>";
+    };
+    var uniAct = cur === "universal" ? '<button type="button" class="pri" data-colgo="1">Build this set</button>' : '<div class="na2">Our standard pattern does not fit this vehicle</div>';
+    var cusAct = cur === "custom" ? '<button type="button" class="pri" data-colgo="1">Build this set</button>' : cur === "universal" ? '<div class="na2">Not needed. Our pattern already fits your ' + esc(S.v.model) + "</div>" : '<button type="button" class="sec2" data-colhelp="1">Ask the fit team</button>';
+    var rec = cur ? '<div class="rec rv-in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></span><span><b>' + (cur === "universal" ? "Luxury Seat Covers fit your " + esc(vName()) + "." : "Your " + esc(vName()) + " needs Custom Luxury Seat Covers.") + "</b>" + (cur === "universal" ? "Our standard pattern is made for this model, so it ships in days and there is nothing to measure." : "Our standard pattern does not match these seats, so we cut a set to them. Same materials, same warranty.") + '</span><span class="src">Based on fit data<br>for this page</span></div>' : "";
+    $("cols").innerHTML = rec + '<div class="cmpx" id="cmpx">' +
+      card("universal", "Luxury", "Seat covers patterned for your model and trim.", "img/" + c.slug + "-001.webp", a, [["pat", "Pattern", "Made for your model", 1], ["fit", "Fitting", "Trim-specific pieces"], ["mat", "Material", "Diamond-stitched eco-leather"], ["war", "Warranty", "3 years + 30-day trial"]], ["Ships in 1 to 3 business days", 8], uniAct) +
+      card("custom", "Custom Luxury", "Cut to the exact seats in your vehicle.", "img/black-and-red-001.webp", b, [["pat", "Pattern", "Cut to your seats", 1], ["fit", "Fitting", "Made for one vehicle"], ["mat", "Material", "Diamond-stitched eco-leather"], ["war", "Warranty", "3 years + 30-day trial"]], ["Made to order, 3 to 4 weeks", 88], cusAct) + "</div>";
+    setupReveal();
+    var cx = $("cmpx"); if ("IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { cx.classList.add("on"); o.disconnect(); } }, { threshold: .3 }).observe(cx); else cx.classList.add("on");
   }
+
   function openFg() {
     var v = S.v;
     $("fgP").textContent = sellable() ? "How to read your seats, with the " + vName() + " highlighted." : "How to read your seats before you order.";
@@ -2531,6 +2583,8 @@ a{color:inherit}
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
     var a = function (k) { return t.getAttribute(k); };
     if (t.hasAttribute("data-view")) return setView(a("data-view"));
+    if (t.hasAttribute("data-colgo")) { scrollTo({ top: 0, behavior: "smooth" }); setTimeout(goMissing, 600); return; }
+    if (t.hasAttribute("data-colhelp")) { $("conc").classList.add("open", "show"); concierge(); return; }
     if (t.hasAttribute("data-goto")) { var g = $(a("data-goto")); scrollTo({ top: g.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); g.classList.remove("need"); void g.offsetWidth; g.classList.add("need"); return; }
     if (t.hasAttribute("data-light") && t.tagName === "BUTTON") return setLight(a("data-light"));
     if (t.hasAttribute("data-shwc")) return setColor(a("data-shwc"));
