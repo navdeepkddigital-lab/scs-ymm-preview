@@ -935,6 +935,74 @@ a{color:inherit}
   .pdx .lp .ct{flex-direction:column;align-items:flex-start;left:20px;right:20px;bottom:20px;gap:14px}
   .pdx .stag{width:180px;transform:rotate(-2deg)}
 }
+
+/* ===== v19: unboxing ===== */
+.pdx .ubx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px;align-items:stretch}
+.pdx .ub-st{position:relative;align-self:start;height:640px;border-radius:28px;background:radial-gradient(120% 90% at 50% 110%,#e7e3da 0,#f5f4f0 55%,#fbfaf7 100%);min-height:620px;overflow:hidden;perspective:1500px;perspective-origin:50% 30%;box-shadow:inset 0 0 0 1px var(--line)}
+.pdx .ub-floor{position:absolute;left:50%;bottom:120px;width:520px;height:80px;margin-left:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(8px)}
+.pdx .ub-world{position:absolute;left:50%;bottom:190px;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(var(--ry,-28deg));transition:transform .9s var(--ease)}
+.pdx .bx3{position:absolute;transform-style:preserve-3d;--w:380px;--d:280px;--h:150px}
+.pdx .bx3 .f{position:absolute;left:calc(var(--w) / -2);top:calc(var(--h) * -1);width:var(--w);height:var(--h);background:linear-gradient(180deg,#1b1b1d,#0d0d0e);backface-visibility:visible}
+.pdx .bx3 .f.fr{transform:translateZ(calc(var(--d) / 2))}
+.pdx .bx3 .f.bk{transform:translateZ(calc(var(--d) / -2)) rotateY(180deg)}
+.pdx .bx3 .f.lf,.pdx .bx3 .f.rt{width:var(--d);left:calc(var(--d) / -2)}
+.pdx .bx3 .f.lf{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));background:linear-gradient(180deg,#141416,#08080a)}
+.pdx .bx3 .f.rt{transform:rotateY(90deg) translateZ(calc(var(--w) / 2));background:linear-gradient(180deg,#232326,#111113)}
+.pdx .bx3 .f.bt{height:var(--d);top:calc(var(--d) / -2);transform:rotateX(90deg);background:#7d0f1c}
+.pdx .bx3 .f.tissue{height:var(--d);top:calc(var(--d) / -2);transform:rotateX(90deg) translateZ(calc(var(--h) - 26px));background:repeating-linear-gradient(115deg,#c8102e 0 14px,#b30d27 14px 26px);opacity:.95}
+.pdx .bx3 .f.fr::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%)}
+.pdx .bx3 .f.fr img{position:absolute;left:50%;top:50%;width:200px;transform:translate(-50%,-50%);filter:brightness(0) invert(1);opacity:.92}
+.pdx .bx3 .f.fr .rib,.pdx .ub-lid .f.tp .rib{position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:linear-gradient(90deg,#a30d22,#ED1B34,#a30d22)}
+.pdx .bx3 .f.fr img{z-index:2}
+.pdx .ub-lid{position:absolute;transform-style:preserve-3d;transform-origin:0 calc(var(--h) * -1) calc(var(--d) / -2);transform:translateY(-1px);transition:transform 1.3s cubic-bezier(.6,-.15,.25,1)}
+.pdx .ubx.open .ub-lid{transform:translateY(-1px) rotateX(-108deg)}
+.pdx .ub-lid .f{position:absolute;background:linear-gradient(180deg,#1d1d20,#0f0f10)}
+.pdx .ub-lid .f.tp{left:calc(var(--w) / -2 - 6px);top:calc(var(--d) / -2 - 6px);width:calc(var(--w) + 12px);height:calc(var(--d) + 12px);transform:translateY(calc(var(--h) * -1 - 2px)) rotateX(90deg);background:linear-gradient(135deg,#202023,#0c0c0d)}
+.pdx .ub-lid .f.tp .rib{width:30px;margin-left:-15px}
+.pdx .ub-lid .f.tp .bow{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,#ED1B34 0 18%,transparent 19%),conic-gradient(from 45deg,#c8102e 0 25%,transparent 0 50%,#c8102e 0 75%,transparent 0);opacity:.95}
+.pdx .ub-lid .f.lfr{left:calc(var(--w) / -2 - 6px);top:calc(var(--h) * -1 - 2px);width:calc(var(--w) + 12px);height:34px;transform:translateZ(calc(var(--d) / 2 + 6px))}
+/* items */
+.pdx .ub-items{position:absolute;inset:0;pointer-events:none}
+.pdx .ub-it{position:absolute;left:50%;top:54%;width:190px;margin-left:-95px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 30px 50px -24px rgba(0,0,0,.55);opacity:0;transform:translate(var(--x0,0),90px) scale(.6) rotate(0deg);transition:transform 1.1s cubic-bezier(.2,1.2,.3,1),opacity .5s;pointer-events:auto;cursor:default}
+.pdx .ubx.open .ub-it{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}
+.pdx .ubx.open .ub-it:hover{transform:translate(var(--x),calc(var(--y) - 10px)) rotate(0deg) scale(1.04);z-index:5;transition-duration:.45s}
+.pdx .ub-it .ph{height:118px;border-radius:10px;overflow:hidden;background:var(--paper);display:grid;place-items:center;position:relative}
+.pdx .ub-it .ph img{width:100%;height:100%;object-fit:cover}
+.pdx .ub-it .ph svg{width:54px;height:54px;color:var(--ink)}
+.pdx .ub-it .ph.cert{background:linear-gradient(135deg,#f7f4ee,#ebe5d8)}
+.pdx .ub-it .ph.cert::before{content:"";position:absolute;inset:8px;border:1px solid rgba(0,0,0,.18);border-radius:6px}
+.pdx .ub-it .ph.cert b{font:700 26px/1 var(--disp);letter-spacing:.02em}
+.pdx .ub-it .ph.cert small{display:block;text-align:center;font:600 9px var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#777;margin-top:4px}
+.pdx .ub-it .no{position:absolute;top:8px;left:8px;background:#fff;border-radius:999px;padding:3px 8px;font:700 10px var(--disp);letter-spacing:.1em;color:var(--red);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pdx .ub-it b.t{display:block;font:600 14px/1.2 var(--disp);text-transform:uppercase;margin:10px 2px 4px}
+.pdx .ub-it .v{display:flex;justify-content:space-between;font-size:12px;margin:0 2px}
+.pdx .ub-it .v s{color:var(--mute)}.pdx .ub-it .v em{font-style:normal;color:var(--ok);font-weight:700}
+.pdx .ub-ctl{position:absolute;left:24px;right:24px;top:22px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.pdx .ub-ctl span{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pdx .ub-ctl button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font:600 13px var(--ui);cursor:pointer;display:flex;align-items:center;gap:8px}
+.pdx .ub-ctl button svg{width:15px;height:15px}
+.pdx .ub-drag{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+/* packing slip */
+.pdx .slip{position:relative;background:#fff;border-radius:6px;padding:30px 26px 26px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#222;box-shadow:0 30px 60px -40px rgba(0,0,0,.5);align-self:start;--zz:radial-gradient(circle at 8px 0,transparent 7px,#fff 7.5px)}
+.pdx .slip::before,.pdx .slip::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--zz);background-size:16px 10px}
+.pdx .slip::before{top:-9px;transform:rotate(180deg)}.pdx .slip::after{bottom:-9px}
+.pdx .slip .hd{text-align:center;border-bottom:1px dashed #bbb;padding-bottom:14px;margin-bottom:12px}
+.pdx .slip .hd img{height:16px;width:auto;margin:0 auto 10px}
+.pdx .slip .hd b{display:block;font-size:12px;letter-spacing:.2em}
+.pdx .slip .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.pdx .slip .row.on{opacity:1;transform:none}
+.pdx .slip .row span:last-child{text-align:right;white-space:nowrap}
+.pdx .slip .row.sk{color:#888;font-size:11.5px}
+.pdx .slip .row.sg span:last-child{color:var(--ok);font-weight:700}
+.pdx .slip hr{border:0;border-top:1px dashed #bbb;margin:10px 0}
+.pdx .slip .row.stt{font-size:15px;font-weight:700;color:#000}
+.pdx .slip .row.svl{color:#888}
+.pdx .slip .sv{margin-top:12px;text-align:center;background:#111;color:#fff;border-radius:4px;padding:10px;font-weight:700;letter-spacing:.06em;opacity:0;transition:opacity .5s}
+.pdx .slip .sv.on{opacity:1}
+.pdx .slip .bcd{margin:16px auto 0;height:38px;width:80%;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 9px,#111 9px 12px,transparent 12px 13px)}
+.pdx .slip .bcn{text-align:center;font-size:10.5px;letter-spacing:.3em;color:#666;margin-top:4px}
+@media (max-width:1100px){.pdx .ubx{grid-template-columns:1fr}.pdx .slip{max-width:520px;justify-self:center;width:100%}}
+@media (max-width:700px){.pdx .ub-st{height:540px;min-height:0;perspective:2400px}.pdx .ub-world{transform:rotateX(-14deg) rotateY(var(--ry,-28deg)) scale(.5);bottom:120px}.pdx .ub-items{transform:scale(.47);transform-origin:50% 62%}.pdx .ub-ctl>span{display:none}.pdx .ub-drag{display:none}.pdx .ub-floor{width:320px;margin-left:-160px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -1078,7 +1146,7 @@ a{color:inherit}
   <section class="sec" id="inbox" aria-labelledby="boxH" style="padding-top:0">
     <div class="wrap">
       <div class="sh rv-in"><div><div class="kick">What arrives</div><h2 id="boxH">Everything in<br>the <em>box</em></h2></div><p id="boxP"></p></div>
-      <div class="box" id="box"></div>
+      <div class="ubx" id="box"></div>
     </div>
   </section>
 
@@ -2150,7 +2218,7 @@ a{color:inherit}
   var tt; function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, 2600); }
   function setColor(id) {
     if (id === S.color) return; S.color = id;
-    swap(function () { renderStage(); renderSteps(); renderSum(); renderCta(); renderPass(); markReel(); renderFinal(); renderBento(); setupReveal(); syncUrl(); if (S.mode === "cmp") { if (S.cmpB === S.color) S.cmpB = STORE.colors.filter(function (c) { return c.id !== S.color; })[0].id; renderCmp(); } });
+    swap(function () { renderBox(); renderStage(); renderSteps(); renderSum(); renderCta(); renderPass(); markReel(); renderFinal(); renderBento(); setupReveal(); syncUrl(); if (S.mode === "cmp") { if (S.cmpB === S.color) S.cmpB = STORE.colors.filter(function (c) { return c.id !== S.color; })[0].id; renderCmp(); } });
     if (window.YMM3D) window.YMM3D.setColor(colorObj());
   }
   function schema() {
@@ -2222,13 +2290,45 @@ a{color:inherit}
 
 
   /* ---------- v12 ---------- */
+  var UB = { built: false, open: false };
   function renderBox() {
-    var st = setupObj(), c = colorObj(), q = quote();
+    var st = setupObj(), c = colorObj(), q = quote(), box = $("box");
     $("inbox").hidden = !sellable(); if (!sellable()) return;
-    $("boxP").textContent = "One box, packed for the " + vName() + ". Here is exactly what is inside, and what it would cost on its own.";
-    var ic = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.5 16.5l5-3M19.5 16.5l-5-3"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M9 12h6"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'];
-    $("box").innerHTML = '<div class="bx main rv-in"><img src="img/' + c.slug + '-002.webp" alt="" loading="lazy"><div class="t"><div class="no">01</div><b>' + esc(st ? st.label : "Your seat covers") + "</b><span>" + esc(c.name) + " eco-leather, cut for the " + esc(S.v.model) + (st ? ". " + money(st.price) : ". From " + money(q.price)) + "</span></div></div>" +
-      STORE.gifts.map(function (g, i) { return '<div class="bx rv-in"><div class="no">0' + (i + 2) + '</div><div class="ic">' + ic[i] + "</div><b>" + esc(g.title) + '</b><div class="val"><s>' + money(g.value) + "</s><em>Free</em></div></div>"; }).join(""); setupReveal();
+    $("boxP").textContent = "One box, packed for the " + vName() + ". Open it to see exactly what is inside, and what it would cost on its own.";
+    var ic = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.4M4.3 16.3l5.4-3M19.7 16.3l-5.4-3"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h16v11H4z"/><path d="M8 8V5h8v3M9 13h6"/></svg>'];
+    if (!UB.built) {
+      box.innerHTML = '<div class="ub-st" id="ubSt"><div class="ub-ctl"><span id="ubTag">Box No. 00101</span><button type="button" id="ubBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l8-6 8 6M6 10v10h12V10"/></svg><span>Open the box</span></button></div><div class="ub-floor"></div>' +
+        '<div class="ub-world" id="ubW"><div class="bx3"><div class="f bt"></div><div class="f tissue"></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f fr"><span class="rib"></span><img src="img/scs-logo.png" alt=""></div>' +
+        '<div class="ub-lid"><div class="f tp"><span class="rib"></span><span class="bow"></span></div><div class="f lfr"></div></div></div></div>' +
+        '<div class="ub-items" id="ubI"></div><div class="ub-drag">Drag across the stage to turn the box</div></div><div class="slip" id="slip" aria-live="polite"></div>';
+      UB.built = true; setupBox();
+    }
+    var items = [{ ph: '<img src="img/' + c.slug + '-001.webp" alt="">', t: (st ? st.label : "Seat covers") + " · " + c.name, was: st ? st.compareAt : q.compareAt, now: st ? st.price : q.price, pos: [-250, -250, -9] },
+      { ph: ic[0], t: STORE.gifts[0].title, was: STORE.gifts[0].value, now: 0, pos: [-40, -330, 4] },
+      { ph: ic[1], t: STORE.gifts[1].title, was: STORE.gifts[1].value, now: 0, pos: [170, -300, 8] },
+      { ph: "<div><b>3 YEARS</b><small>Warranty certificate</small></div>", cert: 1, t: STORE.gifts[2].title, was: STORE.gifts[2].value, now: 0, pos: [300, -160, 12] }];
+    $("ubI").innerHTML = items.map(function (it, i) { return '<div class="ub-it" style="--x:' + it.pos[0] + "px;--y:" + it.pos[1] + "px;--r:" + it.pos[2] + "deg;transition-delay:" + (UB.open ? 0 : .55 + i * .22) + 's"><div class="ph' + (it.cert ? " cert" : "") + '">' + it.ph + '<span class="no">0' + (i + 1) + '</span></div><b class="t">' + esc(it.t) + '</b><div class="v">' + (it.was ? "<s>" + money(it.was) + "</s>" : "<span></span>") + (it.now ? "<b>" + money(it.now) + "</b>" : "<em>Free</em>") + "</div></div>"; }).join("");
+    var code = st ? st.partNo : "pending", value = (st ? (st.compareAt || st.price) : (q.compareAt || q.price)) + giftValue(), pay = st ? st.price : q.price;
+    $("ubTag").textContent = "Box No. " + (st ? st.partNo : "—") + " · " + c.name;
+    var rows = [["sk", "Packed for", vName()], ["sk", "Trim", S.trim || (S.sc.trims.length ? "to choose" : "All trims")], ["sk", "Pattern", code], ["sk", "Ships", S.sc.leadTime ? "Made to order" : shipBy()], ["hr"],
+      ["", "01 " + (st ? st.label : "Seat covers"), money(st ? st.price : q.price)]].concat(STORE.gifts.map(function (g, i) { return ["sg", "0" + (i + 2) + " " + g.title, "FREE"]; })).concat([["hr"], ["svl", "Value inside", money(value)], ["stt", st ? "You pay" : "You pay from", money(pay)]]);
+    $("slip").innerHTML = '<div class="hd"><img src="img/scs-logo.png" alt="Seat Cover Solutions"><b>PACKING SLIP</b></div>' + rows.map(function (r, i) { return r[0] === "hr" ? "<hr>" : '<div class="row ' + r[0] + (UB.open ? " on" : "") + '" style="transition-delay:' + (UB.open ? 0 : .5 + i * .12) + 's"><span>' + esc(r[1]) + "</span><span>" + esc(r[2]) + "</span></div>"; }).join("") +
+      '<div class="sv' + (UB.open ? " on" : "") + '" id="slipSv">YOU KEEP ' + money(value - pay) + '</div><div class="bcd"></div><div class="bcn">' + esc(String(code).replace(/\W/g, "")) + "</div>";
+  }
+  function openBox(on) {
+    UB.open = on; $("box").classList.toggle("open", on);
+    var b = $("ubBtn"); if (b) b.querySelector("span").textContent = on ? "Pack it again" : "Open the box";
+    [].forEach.call(document.querySelectorAll("#slip .row"), function (r) { r.classList.toggle("on", on); });
+    var sv = $("slipSv"); if (sv) setTimeout(function () { sv.classList.toggle("on", on); }, on ? 1500 : 0);
+    if (!on) setTimeout(function () { [].forEach.call(document.querySelectorAll(".ub-it"), function (it, i) { it.style.transitionDelay = (.55 + i * .22) + "s"; }); }, 50);
+  }
+  function setupBox() {
+    var st = $("ubSt"), w = $("ubW"), dragging = false, sx = 0, ry = -28;
+    st.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" && !dragging) { var r = st.getBoundingClientRect(); w.style.setProperty("--ry", (-28 + ((e.clientX - r.left) / r.width - .5) * 40).toFixed(1) + "deg"); } else if (dragging) { ry += (e.clientX - sx) * .4; sx = e.clientX; w.style.setProperty("--ry", ry + "deg"); } });
+    st.addEventListener("pointerdown", function (e) { if (e.target.closest("button,.ub-it")) return; dragging = true; sx = e.clientX; });
+    addEventListener("pointerup", function () { dragging = false; });
+    st.addEventListener("click", function (e) { if (e.target.closest("#ubBtn")) openBox(!UB.open); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { setTimeout(function () { openBox(true); }, 500); o.disconnect(); } }, { threshold: .55 }).observe(st); else openBox(true);
   }
   function renderCols() {
     var fitsSc = DATA.scenarios.fits, cusSc = DATA.scenarios.custom;
