@@ -1003,6 +1003,36 @@ a{color:inherit}
 .pdx .slip .bcn{text-align:center;font-size:10.5px;letter-spacing:.3em;color:#666;margin-top:4px}
 @media (max-width:1100px){.pdx .ubx{grid-template-columns:1fr}.pdx .slip{max-width:520px;justify-self:center;width:100%}}
 @media (max-width:700px){.pdx .ub-st{height:540px;min-height:0;perspective:2400px}.pdx .ub-world{transform:rotateX(-14deg) rotateY(var(--ry,-28deg)) scale(.5);bottom:120px}.pdx .ub-items{transform:scale(.47);transform-origin:50% 62%}.pdx .ub-ctl>span{display:none}.pdx .ub-drag{display:none}.pdx .ub-floor{width:320px;margin-left:-160px}}
+
+/* ===== v20: what's in the box, product-sheet style ===== */
+.pdx .ubx{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.pdx .kn{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.pdx .kt{position:relative;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.pdx .kt.main{grid-row:span 2}
+.pdx .kt.wide{grid-column:span 2}.pdx .kt.wide .im{min-height:190px}
+.pdx .kt .im{position:relative;flex:1;min-height:220px;background:#fff;overflow:hidden}
+.pdx .kt.main .im{min-height:420px}
+.pdx .kt .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pdx .kt .im.pk img{object-fit:contain;padding:22px}
+.pdx .kt:hover .im img{transform:scale(1.035)}
+.pdx .kt .im.dual{display:grid;grid-template-columns:1fr 1fr}
+.pdx .kt .im.dual>div{position:relative;overflow:hidden}
+.pdx .kt .im.dual>div:first-child{border-right:1px solid var(--line)}
+.pdx .kt .no{position:absolute;z-index:2;top:14px;left:14px;font:600 11px/1 var(--disp);letter-spacing:.14em;color:var(--ink);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px;box-shadow:0 0 0 1px var(--line)}
+.pdx .kt .mt{position:absolute;z-index:2;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--ui);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px 6px 6px;box-shadow:0 0 0 1px var(--line)}
+.pdx .kt .mt i{width:14px;height:14px;border-radius:50%;background-size:240%;background-position:50% 58%}
+.pdx .kt .cp{padding:16px 18px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pdx .kt .cp b{display:block;font:600 17px/1.15 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.pdx .kt .cp small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}
+.pdx .kt .cp .pr{text-align:right;font-size:13px;white-space:nowrap}
+.pdx .kt .cp .pr s{display:block;color:var(--mute);font-size:12px}
+.pdx .kt .cp .pr em{font-style:normal;color:var(--ok);font-weight:700}
+.pdx .kt .cp .pr b{font:700 20px/1 var(--disp);text-transform:none}
+.pdx .slip{position:sticky;top:calc(var(--hdr) + 74px)}
+.pdx .slip .row{opacity:1;transform:none}
+.pdx .slip .sv{opacity:1;background:transparent;color:var(--ok);border:1px solid rgba(23,130,74,.35);font-weight:700}
+@media (max-width:1180px){.pdx .ubx{grid-template-columns:1fr}.pdx .slip{position:static}}
+@media (max-width:760px){.pdx .kn{grid-template-columns:1fr 1fr}.pdx .kt.main{grid-column:span 2;grid-row:auto}.pdx .kt.main .im{min-height:300px}.pdx .kt .im{min-height:160px}.pdx .kt .cp{flex-direction:column;align-items:flex-start}.pdx .kt .cp .pr{text-align:left}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -2290,45 +2320,26 @@ a{color:inherit}
 
 
   /* ---------- v12 ---------- */
-  var UB = { built: false, open: false };
+  var SW = { "black": "solid-black", "black-grey": "black-grey", "wine-red": "solid-wine-red", "beige": "solid-beige", "black-red": "black-red", "black-white": "black-white", "black-blue": "black-blue" };
   function renderBox() {
     var st = setupObj(), c = colorObj(), q = quote(), box = $("box");
     $("inbox").hidden = !sellable(); if (!sellable()) return;
-    $("boxP").textContent = "One box, packed for the " + vName() + ". Open it to see exactly what is inside, and what it would cost on its own.";
-    var ic = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.4M4.3 16.3l5.4-3M19.7 16.3l-5.4-3"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h16v11H4z"/><path d="M8 8V5h8v3M9 13h6"/></svg>'];
-    if (!UB.built) {
-      box.innerHTML = '<div class="ub-st" id="ubSt"><div class="ub-ctl"><span id="ubTag">Box No. 00101</span><button type="button" id="ubBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l8-6 8 6M6 10v10h12V10"/></svg><span>Open the box</span></button></div><div class="ub-floor"></div>' +
-        '<div class="ub-world" id="ubW"><div class="bx3"><div class="f bt"></div><div class="f tissue"></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f fr"><span class="rib"></span><img src="img/scs-logo.png" alt=""></div>' +
-        '<div class="ub-lid"><div class="f tp"><span class="rib"></span><span class="bow"></span></div><div class="f lfr"></div></div></div></div>' +
-        '<div class="ub-items" id="ubI"></div><div class="ub-drag">Drag across the stage to turn the box</div></div><div class="slip" id="slip" aria-live="polite"></div>';
-      UB.built = true; setupBox();
-    }
-    var items = [{ ph: '<img src="img/' + c.slug + '-001.webp" alt="">', t: (st ? st.label : "Seat covers") + " · " + c.name, was: st ? st.compareAt : q.compareAt, now: st ? st.price : q.price, pos: [-250, -250, -9] },
-      { ph: ic[0], t: STORE.gifts[0].title, was: STORE.gifts[0].value, now: 0, pos: [-40, -330, 4] },
-      { ph: ic[1], t: STORE.gifts[1].title, was: STORE.gifts[1].value, now: 0, pos: [170, -300, 8] },
-      { ph: "<div><b>3 YEARS</b><small>Warranty certificate</small></div>", cert: 1, t: STORE.gifts[2].title, was: STORE.gifts[2].value, now: 0, pos: [300, -160, 12] }];
-    $("ubI").innerHTML = items.map(function (it, i) { return '<div class="ub-it" style="--x:' + it.pos[0] + "px;--y:" + it.pos[1] + "px;--r:" + it.pos[2] + "deg;transition-delay:" + (UB.open ? 0 : .55 + i * .22) + 's"><div class="ph' + (it.cert ? " cert" : "") + '">' + it.ph + '<span class="no">0' + (i + 1) + '</span></div><b class="t">' + esc(it.t) + '</b><div class="v">' + (it.was ? "<s>" + money(it.was) + "</s>" : "<span></span>") + (it.now ? "<b>" + money(it.now) + "</b>" : "<em>Free</em>") + "</div></div>"; }).join("");
+    $("boxP").textContent = "One box, packed for the " + vName() + ". These are the items that ship with your order, colour-matched where it matters.";
+    var g = STORE.gifts, dot = '<i style="background-image:url(img/t/' + c.slug + '-001.webp)"></i>';
+    var tile = function (cls, no, im, name, sub, pr, badge) { return '<article class="kt' + cls + '"><div class="im' + (im.cls || "") + '">' + im.html + "</div>" + '<span class="no">' + no + "</span>" + (badge || "") + '<div class="cp"><span><b>' + esc(name) + "</b><small>" + sub + '</small></span><span class="pr">' + pr + "</span></div></article>"; };
+    var seatPr = (st ? (st.compareAt ? "<s>" + money(st.compareAt) + "</s>" : "") + "<b>" + money(st.price) + "</b>" : "from <b>" + money(q.price) + "</b>");
+    var html = '<div class="kn">' +
+      tile(" main", "01", { html: '<img src="img/hero/' + c.slug + '.webp" alt="' + esc(c.name) + ' seat covers" loading="lazy">' }, (st ? st.label : "Seat covers"), esc(c.name) + " eco-leather, cut for the " + esc(S.v.model) + (st ? " · pattern " + esc(st.partNo) : ""), seatPr, '<span class="mt">' + dot + esc(c.name) + "</span>") +
+      tile("", "02", { html: '<img src="img/gift/sw-' + SW[c.id] + '.webp" alt="Matching steering wheel cover in ' + esc(c.name) + '" loading="lazy">' }, g[0].title, "Matched to " + esc(c.name), "<s>" + money(g[0].value) + "</s><em>Free</em>", '<span class="mt">' + dot + "Matched</span>") +
+      tile("", "03", { cls: " dual", html: '<div class="pk"><img src="img/gift/interior-refresh-kit.webp" alt="Interior refresh kit" loading="lazy" style="object-fit:contain;padding:4px;transform-origin:center"></div><div><img src="img/gift/PhoneGapFiller-4.webp" alt="Gap filler installed beside a seat" loading="lazy"></div>' }, g[1].title, "Dressing, applicator and 2 gap fillers", "<s>" + money(g[1].value) + "</s><em>Free</em>") +
+      tile(" wide", "04", { cls: " pk", html: '<img src="img/gift/3-year-warranty.webp" alt="3-year warranty card" loading="lazy">' }, g[2].title, "Plus a 30-day trial", "<s>" + money(g[2].value) + "</s><em>Free</em>") +
+      "</div>";
     var code = st ? st.partNo : "pending", value = (st ? (st.compareAt || st.price) : (q.compareAt || q.price)) + giftValue(), pay = st ? st.price : q.price;
-    $("ubTag").textContent = "Box No. " + (st ? st.partNo : "—") + " · " + c.name;
     var rows = [["sk", "Packed for", vName()], ["sk", "Trim", S.trim || (S.sc.trims.length ? "to choose" : "All trims")], ["sk", "Pattern", code], ["sk", "Ships", S.sc.leadTime ? "Made to order" : shipBy()], ["hr"],
-      ["", "01 " + (st ? st.label : "Seat covers"), money(st ? st.price : q.price)]].concat(STORE.gifts.map(function (g, i) { return ["sg", "0" + (i + 2) + " " + g.title, "FREE"]; })).concat([["hr"], ["svl", "Value inside", money(value)], ["stt", st ? "You pay" : "You pay from", money(pay)]]);
-    $("slip").innerHTML = '<div class="hd"><img src="img/scs-logo.png" alt="Seat Cover Solutions"><b>PACKING SLIP</b></div>' + rows.map(function (r, i) { return r[0] === "hr" ? "<hr>" : '<div class="row ' + r[0] + (UB.open ? " on" : "") + '" style="transition-delay:' + (UB.open ? 0 : .5 + i * .12) + 's"><span>' + esc(r[1]) + "</span><span>" + esc(r[2]) + "</span></div>"; }).join("") +
-      '<div class="sv' + (UB.open ? " on" : "") + '" id="slipSv">YOU KEEP ' + money(value - pay) + '</div><div class="bcd"></div><div class="bcn">' + esc(String(code).replace(/\W/g, "")) + "</div>";
-  }
-  function openBox(on) {
-    UB.open = on; $("box").classList.toggle("open", on);
-    var b = $("ubBtn"); if (b) b.querySelector("span").textContent = on ? "Pack it again" : "Open the box";
-    [].forEach.call(document.querySelectorAll("#slip .row"), function (r) { r.classList.toggle("on", on); });
-    var sv = $("slipSv"); if (sv) setTimeout(function () { sv.classList.toggle("on", on); }, on ? 1500 : 0);
-    if (!on) setTimeout(function () { [].forEach.call(document.querySelectorAll(".ub-it"), function (it, i) { it.style.transitionDelay = (.55 + i * .22) + "s"; }); }, 50);
-  }
-  function setupBox() {
-    var st = $("ubSt"), w = $("ubW"), dragging = false, sx = 0, ry = -28;
-    st.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" && !dragging) { var r = st.getBoundingClientRect(); w.style.setProperty("--ry", (-28 + ((e.clientX - r.left) / r.width - .5) * 40).toFixed(1) + "deg"); } else if (dragging) { ry += (e.clientX - sx) * .4; sx = e.clientX; w.style.setProperty("--ry", ry + "deg"); } });
-    st.addEventListener("pointerdown", function (e) { if (e.target.closest("button,.ub-it")) return; dragging = true; sx = e.clientX; });
-    addEventListener("pointerup", function () { dragging = false; });
-    st.addEventListener("click", function (e) { if (e.target.closest("#ubBtn")) openBox(!UB.open); });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { setTimeout(function () { openBox(true); }, 500); o.disconnect(); } }, { threshold: .55 }).observe(st); else openBox(true);
+      ["", "01 " + (st ? st.label : "Seat covers"), money(st ? st.price : q.price)]].concat(g.map(function (x, i) { return ["sg", "0" + (i + 2) + " " + x.title, "FREE"]; })).concat([["hr"], ["svl", "Value inside", money(value)], ["stt", st ? "You pay" : "You pay from", money(pay)]]);
+    var slip = '<div class="slip" id="slip" aria-live="polite"><div class="hd"><img src="img/scs-logo.png" alt="Seat Cover Solutions"><b>PACKING SLIP</b></div>' + rows.map(function (r) { return r[0] === "hr" ? "<hr>" : '<div class="row ' + r[0] + '"><span>' + esc(r[1]) + "</span><span>" + esc(r[2]) + "</span></div>"; }).join("") +
+      '<div class="sv">You save ' + money(value - pay) + '</div><div class="bcd"></div><div class="bcn">' + esc(String(code).replace(/\W/g, "")) + "</div></div>";
+    box.innerHTML = html + slip; setupReveal();
   }
   function renderCols() {
     var fitsSc = DATA.scenarios.fits, cusSc = DATA.scenarios.custom;
