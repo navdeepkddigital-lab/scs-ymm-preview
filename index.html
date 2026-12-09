@@ -493,10 +493,54 @@ a{color:inherit}
   .cur{display:none}
   .lb .lm{padding:0 8px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v11: intro, compare, ring, share, tilt, grain ===== */
+.intro{position:fixed;inset:0;z-index:300;background:#0b0b0c;display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro .ib{text-align:center;color:#fff}
+.intro img{height:30px;width:auto;margin:0 auto;filter:brightness(0) invert(1);opacity:0;transform:translateY(12px);animation:iu .7s .1s var(--ease) forwards}
+.intro .iv{font:600 13px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:18px;opacity:0;animation:iu .7s .3s var(--ease) forwards}
+.intro .il{width:180px;height:2px;background:rgba(255,255,255,.12);margin:22px auto 0;overflow:hidden}.intro .il i{display:block;height:100%;background:var(--red);animation:il .9s .2s var(--ease) both}
+@keyframes iu{to{opacity:1;transform:none}}@keyframes il{from{transform:translateX(-100%)}to{transform:none}}
+.sprog{position:fixed;left:0;top:0;height:3px;background:var(--red);z-index:70;transform-origin:left;transform:scaleX(0);width:100%}
+@supports (animation-timeline:scroll()){.sprog{animation:sp linear both;animation-timeline:scroll(root)}@keyframes sp{to{transform:scaleX(1)}}}
+.pdx .st-imgs img.on{animation:kb 18s ease-out both}
+@keyframes kb{from{scale:1.07}to{scale:1}}
+.pdx .cmp{position:absolute;inset:0;z-index:2;display:none;cursor:ew-resize;touch-action:none}
+.pdx .stage.mcmp .cmp{display:block}.pdx .stage.mcmp .st-imgs,.pdx .stage.mcmp .hs{opacity:0}
+.pdx .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pdx .cmp .b{clip-path:inset(0 0 0 var(--cx,50%))}
+.pdx .cmp .cmph{position:absolute;top:0;bottom:0;left:var(--cx,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.4)}
+.pdx .cmp .cmph::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 18px/1 var(--ui);letter-spacing:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pdx .cmp .cmpl{position:absolute;top:84px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;pointer-events:none}
+.pdx .cmp .cla{left:24px}.pdx .cmp .clr{right:24px}
+.pdx .cpick{display:none;gap:6px;border-radius:14px;padding:6px}
+.pdx .stage.mcmp .cpick{display:inline-flex}.pdx .stage.mcmp .dock{display:none}
+.pdx .cpick button{width:32px;height:32px;border-radius:50%;border:2px solid transparent;background-size:240%;background-position:50% 58%;cursor:pointer;padding:0}
+.pdx .cpick button[aria-pressed=true]{border-color:#fff}
+.pdx .ob-top .rg{display:flex;align-items:center;gap:10px}
+.pdx .ring{width:34px;height:34px;position:relative;flex:none}
+.pdx .ring svg{width:34px;height:34px;transform:rotate(-90deg)}
+.pdx .ring circle{fill:none;stroke-width:3}.pdx .ring .bg{stroke:var(--line2)}.pdx .ring .fg{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset .7s var(--ease)}
+.pdx .ring.full .fg{stroke:var(--ok)}
+.pdx .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 10.5px/1 var(--ui);color:var(--ink)}
+.pdx .ob-acts{display:flex;justify-content:center;gap:18px;margin-top:10px}
+.pdx .ob-acts button{border:0;background:none;padding:0;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pdx .ob-acts svg{width:15px;height:15px}
+.pdx .ob-acts button[aria-pressed=true]{color:var(--red)}
+.pdx .ob-acts button[aria-pressed=true] svg{fill:var(--red)}
+.pdx .tilt{transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.pdx .tilt::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.pdx .tilt:hover::before{opacity:1}
+.pdx .reel,.pdx .fin,.pdx .proof,.pdx .why,.pdx .bt.dk{position:relative}
+.pdx .reel::before,.pdx .fin::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (max-width:900px){.pdx .cmp .cmpl{top:64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><div class="ib"><img src="img/scs-logo.png" alt=""><div class="iv" id="introV">Your build</div><div class="il"><i></i></div></div></div>
+<div class="sprog" aria-hidden="true"></div>
 <div class="ribbon">Design preview for review · not the live store · nothing here places an order</div>
 <div class="ann" id="ann"><span>End of year deal · arrives by Christmas</span><span class="cd" id="cd"></span></div>
 <header class="hdr"><div class="in">
@@ -514,15 +558,16 @@ a{color:inherit}
     <div class="stage" id="viewer" style="view-transition-name:stage">
       <div class="st-imgs" id="stImgs"></div>
       <div class="hs" id="hs"></div>
+      <div class="cmp" id="cmp" aria-label="Drag to compare two colours"><img class="a" id="cmpA" alt=""><img class="b" id="cmpB" alt=""><span class="cmpl cla glass" id="cmpLa"></span><span class="cmpl clr glass" id="cmpLb"></span><span class="cmph"></span></div>
       <canvas id="seat3d" aria-label="Interactive 3D seat preview. Drag to rotate." role="img"></canvas>
       <div class="ld3"><div><i></i>Loading 3D preview</div></div>
       <div class="st-top">
         <span class="chip glass" id="chip"><i></i><span id="chipT"></span></span>
-        <span class="seg glass" role="group" aria-label="Preview mode"><button type="button" data-mode="photo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Photo</button><button type="button" data-mode="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button></span>
+        <span class="seg glass" role="group" aria-label="Preview mode"><button type="button" data-mode="photo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Photo</button><button type="button" data-mode="cmp" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>Compare</button><button type="button" data-mode="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button></span>
       </div>
       <div class="st-bot">
         <div class="cname" id="cname"></div>
-        <div class="dock glass" id="dock" role="group" aria-label="View"></div>
+        <div class="dock glass" id="dock" role="group" aria-label="View"></div><div class="cpick glass" id="cpick" role="group" aria-label="Compare with"></div>
         <button type="button" class="st-open glass" id="openGal" data-cursor="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="galN">12 photos</span></button>
       </div>
     </div>
@@ -563,11 +608,12 @@ a{color:inherit}
         <div class="na" id="na" hidden></div>
       </div>
       <div class="obar" id="obar">
-        <div class="ob-top"><span>Total today <span class="sv" id="obSv"></span></span><b id="obT">—</b></div>
+        <div class="ob-top"><span class="rg"><span class="ring" id="ring"><svg viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="15"/><circle class="fg" id="ringFg" cx="17" cy="17" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><b id="ringT"></b></span><span>Total today <span class="sv" id="obSv"></span></span></span><b id="obT">—</b></div>
         <button type="button" class="cta" id="cta"></button>
         <!-- THEME: Shopify dynamic checkout ({{ form | payment_button }}) replaces this button -->
         <div class="ob-x"><button type="button" class="shp" id="shp">Buy with <b>shop</b><em>Pay</em></button><a href="#" id="morePay">More payment options</a></div>
         <div class="ob-s" id="obS"></div>
+        <div class="ob-acts"><button type="button" id="saveB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Save build</button><button type="button" id="shareB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M7 8l5-5 5 5"/></svg>Share build</button></div>
       </div>
     </aside>
   </section>
@@ -1223,7 +1269,7 @@ a{color:inherit}
 
   function reset(key) {
     var sc = DATA.scenarios[key];
-    S = { key: key, sc: sc, v: sc.vehicle, trim: null, setup: null, answers: {}, color: S.color || "black", addon: false, protection: !!STORE.protection.default, view: "front", mode: "photo", cart: S.cart || null, rvf: "all", lbI: 0, vi: 0 };
+    S = { key: key, sc: sc, v: sc.vehicle, trim: null, setup: null, answers: {}, color: S.color || "black", addon: false, protection: !!STORE.protection.default, view: "front", mode: "photo", cart: S.cart || null, rvf: "all", lbI: 0, vi: 0, cmpB: S.cmpB || "wine-red", cx: 50 };
     if (!sc.trims.length) S.trim = "";
   }
   /* ---------- the one price function ---------- */
@@ -1278,7 +1324,8 @@ a{color:inherit}
   function setMode(m) {
     S.mode = m; S.view = "front";
     [].forEach.call(document.querySelectorAll("[data-mode]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m); });
-    $("viewer").classList.toggle("m3d", m === "3d");
+    $("viewer").classList.toggle("m3d", m === "3d"); $("viewer").classList.toggle("mcmp", m === "cmp");
+    if (m === "cmp") { if (S.cmpB === S.color) S.cmpB = STORE.colors.filter(function (c) { return c.id !== S.color; })[0].id; renderCmp(); }
     if (m === "3d" && window.YMM3Dstart) window.YMM3Dstart();
     if (m === "3d" && window.YMM3D) window.YMM3D.setView("front");
     renderStage();
@@ -1382,7 +1429,7 @@ a{color:inherit}
       ["Warranty & fit", "<p style=\"margin:0\">A 3-year warranty is included with every set, and the fit is guaranteed for the vehicle on this page.</p>"]];
     $("acc").innerHTML = it.map(function (x, i) { return "<details" + (op[i] ? " open" : "") + "><summary>" + x[0] + '</summary><div class="ab">' + x[1] + "</div></details>"; }).join("");
   }
-  function renderBuy() { renderPrice(); renderSteps(); renderSum(); renderCta(); renderAcc(); renderPass(); markReel(); renderFinal(); schema(); }
+  function renderBuy() { renderPrice(); renderSteps(); renderSum(); renderCta(); renderAcc(); renderPass(); markReel(); renderFinal(); schema(); renderRing(); syncUrl(); if (S.mode === "cmp") renderCmp(); }
 
   /* ---------- sections ---------- */
   function renderProof() {
@@ -1393,10 +1440,10 @@ a{color:inherit}
     var c = colorObj(), f = FEAT, src = function (k) { return "img/" + (k[1] ? "black" : c.slug) + "-" + k[0] + ".webp"; };
     $("featP").textContent = "Six details that separate a fitted interior from a slip-on cover, shown on the colour you picked.";
     $("bento").innerHTML =
-      '<div class="bt ph c8 r2 rv-in" data-cursor="View" data-gi="0"><img src="img/hero/' + c.slug + '.webp" alt="' + esc(c.name) + ' seat covers fitted" loading="lazy"><div class="tx"><b>Patterned for the ' + esc(S.v.model) + "</b><span>Cut from the seat pattern, not stretched over it. Every seam lands where your seats are shaped.</span></div></div>" +
+      '<div class="bt ph c8 r2 rv-in tilt" data-cursor="View" data-gi="0"><img src="img/hero/' + c.slug + '.webp" alt="' + esc(c.name) + ' seat covers fitted" loading="lazy"><div class="tx"><b>Patterned for the ' + esc(S.v.model) + "</b><span>Cut from the seat pattern, not stretched over it. Every seam lands where your seats are shaped.</span></div></div>" +
       '<div class="bt st dk c4 rv-in"><div class="n">' + STORE.rating.value + '<em>★</em></div><p>Average from ' + STORE.rating.count.toLocaleString("en-US") + " verified reviews, collected by " + esc(STORE.rating.source) + ".</p></div>" +
       '<div class="bt st rd c4 rv-in"><div class="n">' + money(giftValue()) + '</div><p>In free add-ons in every box: ' + STORE.gifts.map(function (g) { return g.title.toLowerCase(); }).join(", ") + ".</p></div>" +
-      f.slice(0, 3).map(function (k, i) { return '<div class="bt card c4 rv-in" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(k[0]) + '"><div class="im"><img src="' + src(k) + '" alt="' + esc(k[2]) + '" loading="lazy"></div><div class="cp"><b>' + esc(k[2]) + "</b><span>" + esc(k[3]) + "</span></div></div>"; }).join("") +
+      f.slice(0, 3).map(function (k, i) { return '<div class="bt card c4 rv-in tilt" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(k[0]) + '"><div class="im"><img src="' + src(k) + '" alt="' + esc(k[2]) + '" loading="lazy"></div><div class="cp"><b>' + esc(k[2]) + "</b><span>" + esc(k[3]) + "</span></div></div>"; }).join("") +
       '<div class="bt st c3 rv-in"><div class="n">3<em>yr</em></div><p>Warranty included with every set.</p></div>' +
       '<div class="bt st c3 rv-in"><div class="n">30<em>d</em></div><p>Trial. Try them in your car.</p></div>' +
       f.slice(3).map(function (k, i) { return '<div class="bt card ' + (i === 2 ? "c6" : "c3") + ' rv-in" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(k[0]) + '"><div class="im"><img src="' + src(k) + '" alt="' + esc(k[2]) + '" loading="lazy"></div><div class="cp"><b>' + esc(k[2]) + "</b><span>" + esc(k[3]) + "</span></div></div>"; }).join("");
@@ -1414,7 +1461,7 @@ a{color:inherit}
     $("whyL").innerHTML = [["Seams in the right place", "Stitch lines follow the shape of your " + v.model + " seats, so nothing bunches or slides."], ["Airbags keep working", "Built to work with seat-mounted side airbags."], ["Everything still works", (v.rear ? "The " + v.rear + " still folds, " : "") + "headrests, armrests and seat controls stay usable."], ["Backed by a guarantee", "If it does not fit the vehicle on this page, we make it right."]].map(function (x, i) { return "<li><i>" + (i + 1) + "</i><span><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</span></li>"; }).join("");
   }
   function renderReel() {
-    $("rtrack").innerHTML = STORE.colors.map(function (c, i) { return '<button type="button" class="rc' + (c.id === S.color ? " sel" : "") + '" data-reel="' + c.id + '" data-cursor="Choose"><img src="img/' + c.slug + '-001.webp" alt="' + esc(c.name) + ' seat covers installed" loading="lazy"><span class="n">0' + (i + 1) + " / 0" + STORE.colors.length + '</span><span class="t"><span><b>' + esc(c.name) + '</b><small>Eco-leather, diamond stitched</small></span><span class="go">' + (c.id === S.color ? "Selected ✓" : "Choose") + "</span></span></button>"; }).join("");
+    $("rtrack").innerHTML = STORE.colors.map(function (c, i) { return '<button type="button" class="rc tilt' + (c.id === S.color ? " sel" : "") + '" data-reel="' + c.id + '" data-cursor="Choose"><img src="img/' + c.slug + '-001.webp" alt="' + esc(c.name) + ' seat covers installed" loading="lazy"><span class="n">0' + (i + 1) + " / 0" + STORE.colors.length + '</span><span class="t"><span><b>' + esc(c.name) + '</b><small>Eco-leather, diamond stitched</small></span><span class="go">' + (c.id === S.color ? "Selected ✓" : "Choose") + "</span></span></button>"; }).join("");
     sizeReel();
   }
   function markReel() { [].forEach.call(document.querySelectorAll(".rc"), function (b) { var on = b.getAttribute("data-reel") === S.color; b.classList.toggle("sel", on); b.querySelector(".go").textContent = on ? "Selected ✓" : "Choose"; }); }
@@ -1533,7 +1580,7 @@ a{color:inherit}
   var tt; function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, 2600); }
   function setColor(id) {
     if (id === S.color) return; S.color = id;
-    swap(function () { renderStage(); renderSteps(); renderSum(); renderCta(); renderPass(); markReel(); renderFinal(); renderBento(); setupReveal(); });
+    swap(function () { renderStage(); renderSteps(); renderSum(); renderCta(); renderPass(); markReel(); renderFinal(); renderBento(); setupReveal(); syncUrl(); if (S.mode === "cmp") { if (S.cmpB === S.color) S.cmpB = STORE.colors.filter(function (c) { return c.id !== S.color; })[0].id; renderCmp(); } });
     if (window.YMM3D) window.YMM3D.setColor(colorObj());
   }
   function schema() {
@@ -1553,11 +1600,64 @@ a{color:inherit}
     [].forEach.call(document.querySelectorAll(".rv-in:not(.on)"), function (el) { ro.observe(el); });
   }
 
+
+  /* ---------- v11 ---------- */
+  function renderCmp() {
+    var a = colorObj(), b = colorObj(S.cmpB);
+    $("cmpA").src = "img/hero/" + a.slug + ".webp"; $("cmpB").src = "img/hero/" + b.slug + ".webp";
+    $("cmpLa").textContent = a.name + " · yours"; $("cmpLb").textContent = b.name;
+    $("cmp").style.setProperty("--cx", S.cx + "%");
+    $("cpick").innerHTML = STORE.colors.filter(function (c) { return c.id !== S.color; }).map(function (c) { return '<button type="button" data-cmpb="' + c.id + '" aria-pressed="' + (c.id === S.cmpB) + '" aria-label="Compare with ' + esc(c.name) + '" title="' + esc(c.name) + '" style="background-image:url(img/t/' + c.slug + '-001.webp)"></button>'; }).join("");
+  }
+  (function () {
+    var el = $("cmp"), drag = false;
+    var mv = function (x) { var r = el.getBoundingClientRect(); S.cx = Math.max(4, Math.min(96, (x - r.left) / r.width * 100)); el.style.setProperty("--cx", S.cx + "%"); };
+    el.addEventListener("pointerdown", function (e) { drag = true; el.setPointerCapture(e.pointerId); mv(e.clientX); });
+    el.addEventListener("pointermove", function (e) { if (drag || fine) mv(e.clientX); });
+    el.addEventListener("pointerup", function () { drag = false; });
+  })();
+  function renderRing() {
+    if (!sellable()) return;
+    var tot = (S.sc.trims.length ? 1 : 0) + 1, st = setupObj(); if (st) tot += st.questions.length;
+    var done = tot - missing().length, k = done / tot;
+    $("ringFg").style.strokeDashoffset = (94.25 * (1 - k)).toFixed(2);
+    $("ring").classList.toggle("full", k >= 1); $("ringT").textContent = k >= 1 ? "✓" : done + "/" + tot;
+  }
+  function syncUrl() {
+    try { var u = new URL(location.href), P = u.searchParams; P.set("color", S.color); S.setup ? P.set("seats", S.setup) : P.delete("seats"); S.trim ? P.set("trim", S.trim) : P.delete("trim"); if (S.key !== DATA.active) P.set("state", S.key); else P.delete("state"); history.replaceState(null, "", u.toString()); } catch (e) {}
+    try { $("saveB").setAttribute("aria-pressed", localStorage.getItem("scs-build-" + S.v.id) === location.search); } catch (e) {}
+  }
+  function restoreUrl() {
+    var P = new URLSearchParams(location.search);
+    if (P.get("color") && colorObj(P.get("color"))) S.color = P.get("color");
+    if (P.get("seats") && S.sc.setups.some(function (x) { return x.id === P.get("seats"); })) S.setup = P.get("seats");
+    if (P.get("trim") && S.sc.trims.indexOf(P.get("trim")) > -1) S.trim = P.get("trim");
+  }
+  function setupTilt() {
+    if (!fine || reduce) return;
+    document.addEventListener("mousemove", function (e) {
+      var t = e.target.closest && e.target.closest(".tilt"); if (!t) return;
+      var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.transform = "perspective(1000px) rotateX(" + ((.5 - y) * 5).toFixed(2) + "deg) rotateY(" + ((x - .5) * 6).toFixed(2) + "deg)";
+      t.style.setProperty("--gx", x * 100 + "%"); t.style.setProperty("--gy", y * 100 + "%");
+    }, { passive: true });
+    document.addEventListener("mouseout", function (e) { var t = e.target.closest && e.target.closest(".tilt"); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) t.style.transform = ""; });
+  }
+  function intro() {
+    var el = $("intro"), seen = false; try { seen = sessionStorage.getItem("scs-intro") === "1"; sessionStorage.setItem("scs-intro", "1"); } catch (e) {}
+    $("introV").textContent = S.v.year + " " + S.v.make + " " + S.v.model;
+    if (seen || reduce) { el.remove(); return; }
+    setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 1100); }, 1150);
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
     var a = function (k) { return t.getAttribute(k); };
     if (t.hasAttribute("data-view")) return setView(a("data-view"));
+    if (t.hasAttribute("data-cmpb")) { S.cmpB = a("data-cmpb"); return renderCmp(); }
+    if (t.id === "saveB") { try { var key = "scs-build-" + S.v.id, on = localStorage.getItem(key) === location.search; if (on) localStorage.removeItem(key); else localStorage.setItem(key, location.search); t.setAttribute("aria-pressed", !on); toast(on ? "Build removed" : "Build saved on this device"); } catch (er) { toast("Saving is not available in this browser"); } return; }
+    if (t.id === "shareB") { var url = location.href, done = function () { toast("Link to this exact build copied"); }; if (navigator.share && !fine) { navigator.share({ title: vName() + " seat covers", url: url }).catch(function () {}); } else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { toast(url); }); else toast(url); return; }
     if (t.hasAttribute("data-mode")) return setMode(a("data-mode"));
     if (t.hasAttribute("data-hs")) { var i = +a("data-hs"), open = a("aria-expanded") !== "true"; [].forEach.call(document.querySelectorAll("[data-hs]"), function (b) { b.setAttribute("aria-expanded", "false"); }); [].forEach.call(document.querySelectorAll(".tip"), function (x) { x.classList.remove("on"); }); if (open) { t.setAttribute("aria-expanded", "true"); $("tip" + i).classList.add("on"); } return; }
     if (t.id === "openGal") return openLb(galList(), Math.max(0, GAL.map(function (g) { return g[0]; }).indexOf(VIEWS.filter(function (v) { return v[0] === S.view; })[0] ? VIEWS.filter(function (v) { return v[0] === S.view; })[0][2] : "001")));
@@ -1636,8 +1736,8 @@ a{color:inherit}
 
   window.YMM = { color: function () { return colorObj(); }, view: function () { return S.view; }, renderReview: function () {} };
   var qs = new URLSearchParams(location.search).get("state");
-  reset(DATA.scenarios[qs] ? qs : DATA.active);
-  renderAll(); countdown(); onScroll();
+  reset(DATA.scenarios[qs] ? qs : DATA.active); restoreUrl();
+  renderAll(); countdown(); onScroll(); setupTilt(); intro();
   requestAnimationFrame(renderHS);
 })();
 </script>
