@@ -1028,6 +1028,54 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 @media (max-width:1024px){.ymm3 .cin-in{grid-template-columns:1fr;gap:28px;padding-top:90px}.ymm3 .cin-stats{grid-template-columns:repeat(3,1fr);row-gap:18px}.ymm3 .cin-scroll{display:none}.ymm3 .cin-shade{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.25) 100%)}}
 @media (max-width:760px){.ymm3 .cin{min-height:auto}.ymm3 .cin-sub{font-size:16px}.ymm3 .cin-go,.ymm3 .cin-play{flex:1;justify-content:center}.ymm3 .cin-stats{grid-template-columns:repeat(2,1fr)}.ymm3 .cin-stats b{font-size:26px}.ymm3 .cin-card{padding:18px}}
 @media (prefers-reduced-motion:reduce){.ymm3 .cin-bg img.on{animation:none}.ymm3 .cin-t .ln>span{transform:none}}
+
+/* ===== SCS V9: 2027 product page layout ===== */
+@media (min-width:1025px){
+  .ymm3 .viewer-col{position:static!important}
+  .ymm3 .hero-grid{align-items:start}
+  .ymm3 .panel{position:sticky;top:var(--ptop,80px);transition:top .1s linear}
+  .ymm3 .thumbs{display:none!important}
+}
+.ymm3 .mgrid{display:none}
+@media (min-width:1025px){.ymm3 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}}
+.ymm3 .mt{position:relative;border:0;padding:0;margin:0;border-radius:10px;overflow:hidden;background:#f2f2f2;aspect-ratio:1;cursor:zoom-in;display:block;width:100%}
+.ymm3 .mt.wide{grid-column:span 2;aspect-ratio:16/10}
+.ymm3 .mt img,.ymm3 .mt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ymm3 .mt:hover img{transform:scale(1.045)}
+.ymm3 .mt .mc{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(255,255,255,.94);color:#000;font-size:12.5px;font-weight:600;border-radius:5px;padding:6px 10px;opacity:0;transform:translateY(6px);transition:all .3s}
+.ymm3 .mt:hover .mc{opacity:1;transform:none}
+.ymm3 .mt.vt{cursor:pointer;background:#000}
+.ymm3 .mt.vt .vlab{position:absolute;z-index:2;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;border-radius:5px;padding:6px 10px}
+.ymm3 .mt.vt .vlab i{width:7px;height:7px;border-radius:50%;background:#ED1B34;animation:pulse 2s infinite}
+/* stock line */
+.ymm3 .stock{display:flex;align-items:center;gap:8px;font-size:14px;color:#1a7f37;font-weight:500;margin:12px 0 0}
+.ymm3 .stock i{width:8px;height:8px;border-radius:50%;background:#1a9d48;box-shadow:0 0 0 0 rgba(26,157,72,.6);animation:pulse 2s infinite}
+.ymm3 .stock span{color:#444;font-weight:400}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(26,157,72,0)}100%{box-shadow:0 0 0 0 rgba(26,157,72,0)}}
+/* express checkout */
+.ymm3 .xpay{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.ymm3 .xpay .sp{height:50px;border:0;border-radius:5px;background:#5a31f4;color:#fff;font:700 17px/1 Roboto,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.ymm3 .xpay .sp b{font-weight:800;letter-spacing:-.01em}.ymm3 .xpay .sp em{font-style:normal;background:#fff;color:#5a31f4;border-radius:4px;padding:2px 6px;font-weight:800}
+.ymm3 .xpay .sp:disabled{opacity:.4;cursor:not-allowed}
+.ymm3 .xpay a{font-size:13px;color:#000;text-align:center;text-decoration:underline}
+/* buy box accordions */
+.ymm3 .acc{margin-top:22px;border-top:1px solid #e6e6e6}
+.ymm3 .acc details{border-bottom:1px solid #e6e6e6}
+.ymm3 .acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:17px 2px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.02em}
+.ymm3 .acc summary::-webkit-details-marker{display:none}
+.ymm3 .acc .ab{padding:0 2px 18px;font-size:14.5px;line-height:1.6;color:#333}
+.ymm3 .acc .ab ul{margin:0;padding-left:18px}.ymm3 .acc .ab li{margin:4px 0}
+.ymm3 .acc .ab b{color:#000}
+/* review highlights + filters */
+.ymm3 .rv-hl{background:#fff;border:1px solid #e6e6e6;border-left:4px solid #ED1B34;border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.ymm3 .rv-hl .k{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.06em;color:#ED1B34}
+.ymm3 .rv-hl p{margin:6px 0 10px;font-size:15px;line-height:1.55;color:#222}
+.ymm3 .rv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ymm3 .rv-tags span{font-size:12.5px;background:#f5f5f5;border-radius:4px;padding:5px 9px;color:#333}
+.ymm3 .rv-f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ymm3 .rv-f button{font:500 13.5px Roboto,sans-serif;background:#fff;border:1px solid #cfcfcf;border-radius:999px;padding:8px 14px;cursor:pointer;color:#000}
+.ymm3 .rv-f button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+.ymm3 .rv-f button small{opacity:.6;margin-left:4px}
 </style>
 </head>
 <body>
@@ -1060,23 +1108,6 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 
 <!-- ============================ PAGE (ported) ============================ -->
 <main class="ymm3" id="ymm3">
-
-<!-- THEME: sections/ymm3-cinema.liquid (vehicle hero; the h1 stays in the buy panel) -->
-<section class="cin" data-section="ymm3-cinema" id="cinSec" aria-label="Overview">
-  <div class="cin-bg" id="cinBg"></div>
-  <div class="cin-shade"></div>
-  <div class="wrap cin-in">
-    <div class="cin-l">
-      <span class="cin-fit" id="cinFit"><span class="dot"></span><span id="cinFitT"></span></span>
-      <p class="cin-t" aria-hidden="true"><span class="ln"><span id="cinL1">Made for your</span></span><span class="ln"><span id="cinYr"></span></span><span class="ln"><span class="red" id="cinMd"></span></span></p>
-      <p class="cin-sub" id="cinSub"></p>
-      <div class="cin-cta"><button type="button" class="cin-go" id="cinGo" data-cursor="Build"><span id="cinGoT">Build your set</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" class="cin-play" data-vid="0"><i><svg viewBox="0 0 24 24" fill="#000"><path d="M7 4l13 8-13 8z"/></svg></i>Watch an install</button></div>
-    </div>
-    <div class="cin-card" id="cinCard"></div>
-  </div>
-  <div class="wrap cin-stats" id="cinStats"></div>
-  <a class="cin-scroll" href="#buySec">Scroll</a>
-</section>
 
 <section class="hero" data-section="ymm3-hero" id="buySec" aria-labelledby="ymmTitle">
   <div class="hero-bg" aria-hidden="true"></div>
@@ -1137,6 +1168,8 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
           </div>
         </div>
         <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose a photo"></div>
+        <!-- THEME: desktop media grid (all product images + an install clip) -->
+        <div class="mgrid" id="mgrid"></div>
         <p class="v-note" id="vNote"></p>
       </div>
 
@@ -1152,6 +1185,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
         <p class="lead" id="lead"></p>
 
         <div id="sellBlock">
+          <p class="stock" id="stock"></p>
           <div class="price" id="price" aria-live="polite"></div>
           <div class="perks">
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Fitment</b>guarantee</div>
@@ -1163,9 +1197,12 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
           <ol class="steps" id="steps"></ol>
           <div class="summary" id="summary"></div>
           <button type="button" class="cta" id="cta"></button>
+          <!-- THEME: Shopify dynamic checkout button ({{ form | payment_button }}) renders here -->
+          <div class="xpay"><button type="button" class="sp" id="spBtn">Buy with <b>shop</b><em>Pay</em></button><a href="#" id="morePay">More payment options</a></div>
           <div class="ship" id="shipLine"></div>
           <div class="pay" aria-label="Payment options"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span><span>APPLE PAY</span><span>SHOP PAY</span></div>
           <p class="affirm">Pay over time with <b>Affirm</b> at checkout</p>
+          <div class="acc" id="acc"></div>
         </div>
         <div id="naBlock" hidden></div>
       </aside>
@@ -1177,7 +1214,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 
 <!-- THEME: sections/ymm3-section-nav.liquid -->
 <nav class="snav" id="snav" aria-label="On this page"><div class="wrap">
-  <a href="#buySec" class="on">Configure</a><a href="#fitSec">Fit check</a><a href="#studioSec">Colors</a><a href="#detailsSec">Details</a><a href="#deliverySec">Delivery</a><a href="#videoSec">Videos</a><a href="#reviews">Reviews</a><a href="#faqSec">FAQ</a>
+  <a href="#buySec" class="on">Overview</a><a href="#fitSec">Fit check</a><a href="#studioSec">Colors</a><a href="#detailsSec">Details</a><a href="#deliverySec">Delivery</a><a href="#videoSec">Videos</a><a href="#reviews">Reviews</a><a href="#faqSec">FAQ</a>
   <button type="button" class="sn-buy" id="snBuy">Add to cart</button>
 </div></nav>
 
@@ -1318,7 +1355,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     <div class="reviews reveal">
       <div class="rv-score"><div class="n" id="rvScore"></div><div class="stars" aria-hidden="true">★★★★★</div><p id="rvMeta"></p></div>
       <!-- THEME: these cards are the latest Stamped reviews; on the store render them from the Stamped API/widget -->
-      <div><div class="rv-list" id="rvList"></div><a class="rv-more" href="/pages/reviews">Read all reviews →</a></div>
+      <div><div class="rv-hl"><div class="k">What owners mention most</div><p>An easy install once you watch the video, a snug tailored fit, and material that feels thicker and more comfortable than cheaper covers. A couple of owners add that it takes patience, because these are fitted covers, not slip-ons.</p><div class="rv-tags"><span>Easy install</span><span>Snug fit</span><span>Thick material</span><span>Comfortable</span><span>Looks premium</span></div></div><div class="rv-f" id="rvF"></div><div class="rv-list" id="rvList"></div><a class="rv-more" href="/pages/reviews">Read all reviews →</a></div>
     </div>
   </div>
 </section>
@@ -1746,7 +1783,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
 
   /* ------------------------- colour + viewer ------------------------- */
   function applyColor() {
-    if ($("storySteps") && $("storySteps").childNodes.length) { renderStory(); renderReel(); renderCinema(); }
+    if ($("storySteps") && $("storySteps").childNodes.length) { renderStory(); renderReel(); renderCinema(); renderMgrid(); }
     var c = colorObj(), st = document.documentElement.style;
     st.setProperty("--seat-main", c.main); st.setProperty("--seat-bolster", c.bolster); st.setProperty("--seat-stitch", c.stitch);
     $("vColor").textContent = c.name;
@@ -2130,6 +2167,64 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     document.addEventListener("mouseout", function (e) { var b = e.target.closest && e.target.closest(".cc-sw"); if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) { cinShow(S.color); var cn = $("cinCn"); if (cn) cn.textContent = colorObj().name; } });
   }
 
+
+  /* ============================ V9 product page ============================ */
+  var RVF = "all";
+  function renderMgrid() {
+    var m = $("mgrid"); if (!m) return; var c = colorObj(), out = [], n = 0;
+    GAL.forEach(function (g, i) {
+      if (i === 0) return; n++;
+      if (n === 3) out.push('<button type="button" class="mt vt" data-vid="1" aria-label="Play install clip"><img src="img/vid/vp2.webp" alt=""><video muted loop playsinline autoplay preload="none" data-lazy="' + vidSrc(STORE.videos[1]) + '"></video><span class="vlab"><i></i>Install clip</span></button>');
+      var wide = false;
+      out.push('<button type="button" class="mt' + (wide ? " wide" : "") + '" data-mt="' + i + '" data-cursor="View"><img src="' + img(g) + '" alt="' + esc(g[1]) + '" loading="lazy" width="1100" height="1100"><span class="mc">' + esc(g[1]) + "</span></button>");
+    });
+    m.innerHTML = out.join("");
+    var v = m.querySelector("video[data-lazy]");
+    if (v && "IntersectionObserver" in window) { var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { v.src = v.getAttribute("data-lazy"); v.addEventListener("playing", function () { v.previousElementSibling.style.opacity = 0; }); var p = v.play(); if (p && p.catch) p.catch(function () {}); o.disconnect(); } }, { rootMargin: "200px" }); o.observe(v); }
+  }
+  function renderStock() {
+    var el = $("stock"); if (!el) return;
+    el.innerHTML = S.sc.leadTime ? "<i></i>Made to order <span>· " + esc(S.sc.leadTime.replace(/^Made to order, /, "")) + "</span>" : "<i></i>In stock <span>· order today, ships by " + shipBy() + "</span>";
+    var sp = $("spBtn"); if (sp) sp.disabled = !sellable() || missing().length > 0;
+  }
+  function renderAcc() {
+    var el = $("acc"); if (!el) return; var st = setupObj(), open = [].map.call(el.querySelectorAll("details"), function (d) { return d.open; });
+    var box = (st ? "<li><b>" + esc(st.label) + "</b> seat covers for your " + esc(vName()) + "</li>" : "<li><b>Seat covers</b> for the seats you choose above</li>") +
+      STORE.gifts.map(function (g) { return "<li>" + esc(g.title) + " <b>(free)</b></li>"; }).join("");
+    var mats = CARDS.map(function (k) { return "<li><b>" + esc(k[2]) + ".</b> " + esc(k[3]) + "</li>"; }).join("");
+    var items = [
+      ["What's in the box", "<ul>" + box + "</ul>"],
+      ["Materials & feel", "<ul>" + mats + "</ul>"],
+      ["Shipping & trial", "<p>Free shipping across the US. " + (S.sc.leadTime ? esc(S.sc.leadTime) + "." : "Order today and it ships by <b>" + shipBy() + "</b> from Minnesota.") + " Every set comes with a 30-day trial.</p>"],
+      ["Warranty & fit", "<p>A 3-year warranty is included with every set, and the fit is guaranteed for the vehicle you pick on this page.</p>"]
+    ];
+    el.innerHTML = items.map(function (x, i) { return "<details" + (open[i] ? " open" : "") + "><summary>" + x[0] + '</summary><div class="ab">' + x[1] + "</div></details>"; }).join("");
+  }
+  function renderRvF() {
+    var el = $("rvF"); if (!el) return; var makes = {};
+    STORE.reviews.forEach(function (r) { var mk = r.vehicle.split(" ")[1]; makes[mk] = (makes[mk] || 0) + 1; });
+    var f = [["all", "All", STORE.reviews.length], ["photos", "With photos", STORE.reviews.filter(function (r) { return r.photo; }).length]].concat(Object.keys(makes).map(function (k) { return [k, k, makes[k]]; }));
+    el.innerHTML = f.map(function (x) { return '<button type="button" data-rvf="' + esc(x[0]) + '" aria-pressed="' + (RVF === x[0]) + '">' + esc(x[1]) + "<small>" + x[2] + "</small></button>"; }).join("");
+  }
+  function filterRv() {
+    [].forEach.call(document.querySelectorAll("#rvList .rv"), function (a, i) { var r = STORE.reviews[i]; a.hidden = !(RVF === "all" || (RVF === "photos" && r.photo) || r.vehicle.split(" ")[1] === RVF); });
+    [].forEach.call(document.querySelectorAll("[data-rvf]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-rvf") === RVF); });
+  }
+  function setupPanelStick() {
+    var pn = $("panel"); if (!pn) return;
+    var last = scrollY, top = null;
+    var calc = function () {
+      if (innerWidth < 1025) return;
+      var hdr = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 0) + 16, h = pn.offsetHeight, min = innerHeight - h - 16;
+      if (h + hdr <= innerHeight) { top = hdr; } else {
+        if (top === null) top = hdr;
+        top = Math.max(min, Math.min(hdr, top - (scrollY - last)));
+      }
+      last = scrollY; document.documentElement.style.setProperty("--ptop", top + "px");
+    };
+    addEventListener("scroll", calc, { passive: true }); addEventListener("resize", calc); calc();
+  }
+
   /* ------------------------------ schema ------------------------------ */
   function schema() {
     var name = vName(), url = STORE.origin + "/pages/" + S.v.handle;
@@ -2238,10 +2333,10 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   }
 
   /* ------------------------------ render ------------------------------ */
-  function renderBuy() { renderPrice(); renderSteps(); renderSummary(); renderCta(); renderReview(); renderPassport(); markReel(); }
+  function renderBuy() { renderPrice(); renderSteps(); renderSummary(); renderCta(); renderReview(); renderPassport(); markReel(); renderStock(); renderAcc(); }
   function renderAll() {
     renderHead(); renderNA(); renderBuy(); renderGallery(); applyColor(); setView(S.view);
-    renderStory(); renderReel(); renderUgc(); renderCinema();
+    renderStory(); renderReel(); renderUgc(); renderCinema(); renderMgrid(); renderRvF();
     renderTicker(); renderCmp(); renderFit(); renderGifts(); renderTimeline(); renderFaq(); renderRelated(); renderWhy(); renderSchema(); renderReview();
   }
   window.YMM = { renderReview: renderReview, color: function () { return colorObj(); }, view: function () { return S.view; } };
@@ -2278,8 +2373,12 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
     else if (a === "cvmake") $("cvModel").innerHTML = DATA.changeVehicle.makes[e.target.value].map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("");
   });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-act],[data-view],[data-scn],[data-zone],[data-mode],[data-g],[data-t],[data-lb],[data-studio],[data-card],[data-hs],[data-cl],[data-cr],[data-vid],[data-vnav],[data-rv],[data-reelc],[data-addup],[data-cinc],#cinGo,#vx,#vmodal,#snBuy,#hsToggle,#cmpUse,.slide,#cta,#stickyCta,#openCart,#closeCart,#scrim,#rpMin");
+    var t = e.target.closest("[data-act],[data-view],[data-scn],[data-zone],[data-mode],[data-g],[data-t],[data-lb],[data-studio],[data-card],[data-hs],[data-cl],[data-cr],[data-vid],[data-vnav],[data-rv],[data-reelc],[data-addup],[data-cinc],#cinGo,[data-mt],[data-rvf],#spBtn,#morePay,#vx,#vmodal,#snBuy,#hsToggle,#cmpUse,.slide,#cta,#stickyCta,#openCart,#closeCart,#scrim,#rpMin");
     if (!t) return;
+    if (t.hasAttribute("data-mt")) { openLb(galList(), Number(t.getAttribute("data-mt"))); return; }
+    if (t.hasAttribute("data-rvf")) { RVF = t.getAttribute("data-rvf"); filterRv(); return; }
+    if (t.id === "spBtn") { if (missing().length) { goToMissing(); return; } addToCart(); toast("On the store this opens Shop Pay with this exact set"); return; }
+    if (t.id === "morePay") { e.preventDefault(); toast("On the store this lists PayPal, Apple Pay, Google Pay and Affirm"); return; }
     if (t.hasAttribute("data-cinc")) { S.color = t.getAttribute("data-cinc"); applyColor(); renderBuy(); return; }
     if (t.id === "cinGo") { var tg = sellable() ? ($("st-veh") || $("panel")) : $("naBlock"); var top = $("buySec").getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 0) - 8; scrollTo({ top: top, behavior: "smooth" }); return; }
     if (t.hasAttribute("data-reelc")) { S.color = t.getAttribute("data-reelc"); applyColor(); renderBuy(); toast(colorObj().name + " selected for your " + S.v.model); return; }
@@ -2374,7 +2473,7 @@ body{color:rgba(0,0,0,.9);font-family:Roboto,Arial,sans-serif}
   var qs = new URLSearchParams(location.search).get("state");
   reset(DATA.scenarios[qs] ? qs : DATA.active);
   renderAll();
-  setupV7(); setupCinema();
+  setupV7(); setupCinema(); setupPanelStick();
 })();
 </script>
 
