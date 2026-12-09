@@ -1334,6 +1334,47 @@ a{color:inherit}
 .pdx .fq2 details .ab{font-size:15px}
 .pdx .fq2 details mark{background:linear-gradient(transparent 60%,rgba(237,27,52,.22) 60%);color:inherit}
 @media (max-width:900px){.pdx .fq2{grid-template-columns:1fr;gap:30px}.pdx .fq-l{position:static}.pdx .ask input{font-size:16px}.pdx .ask button span{display:none}}
+
+/* ===== v28: explore ===== */
+.pdx .rel .sh{margin-bottom:40px}
+.pdx .xg>*{min-width:0}
+.pdx .xg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px}
+.pdx .xh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.pdx .xh h3{font:600 20px/1 var(--disp);text-transform:uppercase;margin:0}
+.pdx .xh span{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.pdx .tlx,.pdx .fnd{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:24px 26px 26px}
+.pdx .tl{position:relative;display:flex;justify-content:space-between;padding:42px 6px 4px}
+.pdx .tl::before{content:"";position:absolute;left:6px;right:6px;top:58px;height:2px;background:var(--line2)}
+.pdx .tl::after{content:"";position:absolute;left:6px;top:58px;height:2px;width:var(--p,0);background:var(--ink);transition:width .6s var(--ease)}
+.pdx .tl a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--mute);font:600 13.5px var(--ui);min-width:44px}
+.pdx .tl a i{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line2);transition:all .3s var(--ease)}
+.pdx .tl a:hover{color:var(--ink)}.pdx .tl a:hover i{border-color:var(--ink);transform:scale(1.3)}
+.pdx .tl a[aria-current] {color:var(--ink)}
+.pdx .tl a[aria-current] i{width:20px;height:20px;margin:-3px 0;background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(237,27,52,.15)}
+.pdx .tl a[aria-current]::before{content:"You are here";position:absolute;top:-40px;white-space:nowrap;font:700 10.5px var(--ui);letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:6px;padding:5px 8px}
+.pdx .tl a .tt{position:absolute;top:-40px;white-space:nowrap;font:600 11.5px var(--ui);background:#fff;color:var(--ink);border-radius:6px;padding:5px 9px;box-shadow:0 0 0 1px var(--line2),0 8px 20px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(4px);transition:all .25s;pointer-events:none}
+.pdx .tl a:not([aria-current]):hover .tt{opacity:1;transform:none}
+.pdx .fnd .fr{display:grid;grid-template-columns:.8fr 1fr 1.2fr;gap:8px}
+.pdx .fnd select{height:50px;border:1px solid var(--line2);border-radius:12px;padding:0 12px;font:500 14.5px var(--ui);background:#fff;min-width:0}
+.pdx .fnd button{grid-column:1/-1;height:52px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:700 15px var(--ui);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pdx .fnd button svg{width:16px;height:16px}
+.pdx .mx{margin-top:44px}
+.pdx .garage{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pdx .garage a{position:relative;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:20px 20px 18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:box-shadow .35s,transform .35s var(--ease)}
+.pdx .garage a:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--ink),0 24px 40px -26px rgba(0,0,0,.45)}
+.pdx .garage svg{width:100%;height:72px;margin:6px 0 4px}
+.pdx .garage svg path,.pdx .garage svg circle{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pdx .garage svg .gl{stroke:var(--mute);stroke-width:1.1}
+.pdx .garage svg .dr{stroke-dasharray:var(--L,600);stroke-dashoffset:0}
+.pdx .garage a:hover svg .dr{animation:draw 1.1s var(--ease)}
+@keyframes draw{from{stroke-dashoffset:var(--L,600)}to{stroke-dashoffset:0}}
+.pdx .garage svg .gr{stroke:var(--line2);stroke-width:1}
+.pdx .garage b{font:600 24px/1 var(--disp);text-transform:uppercase}
+.pdx .garage .ft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.pdx .garage .ft span:last-child{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;opacity:0;transform:translateX(-6px);transition:all .3s var(--ease)}
+.pdx .garage a:hover .ft span:last-child{opacity:1;transform:none}
+.pdx .garage .ty{position:absolute;top:16px;right:16px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:3px 8px}
+@media (max-width:900px){.pdx .xg{grid-template-columns:1fr}.pdx .tl{overflow-x:auto;gap:22px;justify-content:flex-start;padding-top:46px}.pdx .tl::before,.pdx .tl::after{display:none}.pdx .fnd .fr{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -1585,7 +1626,15 @@ a{color:inherit}
 
   <!-- ================= RELATED ================= -->
   <section class="sec rel" aria-label="Related vehicles" style="padding-top:0">
-    <div class="wrap"><h3 id="relY"></h3><div class="yrs" id="yrs"></div><h3 id="relM"></h3><div class="mods" id="mods"></div></div>
+    <div class="wrap">
+      <div class="sh rv-in"><div><div class="kick">Explore</div><h2 id="relH">More <em>to fit</em></h2></div><p id="relP"></p></div>
+      <div class="xg">
+        <div class="tlx rv-in"><div class="xh"><h3 id="relY"></h3><span id="relYs"></span></div><div class="tl" id="yrs"></div></div>
+        <form class="fnd rv-in" id="fnd"><div class="xh"><h3>Another vehicle</h3><span>Year · make · model</span></div><div class="fr"><select id="fnY" aria-label="Year"></select><select id="fnM" aria-label="Make"></select><select id="fnD" aria-label="Model"></select><button type="submit">Find my fit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></form>
+      </div>
+      <div class="xh mx rv-in"><h3 id="relM"></h3><span id="relMs"></span></div>
+      <div class="garage" id="mods"></div>
+    </div>
   </section>
 
   <!-- ================= FINAL ================= -->
@@ -2649,13 +2698,30 @@ a{color:inherit}
     var P = $("ansP"), txt = best[1], k = 0; if (reduce) { P.textContent = txt; return; }
     (function ty() { k = Math.min(txt.length, k + 3); P.innerHTML = esc(txt.slice(0, k)) + (k < txt.length ? '<span class="cur"></span>' : ""); if (k < txt.length) setTimeout(ty, 14); })();
   }
+  var SIL = {
+    Sedan: '<path class="gr" d="M6 66h228"/><path class="dr" d="M14 56c0-6 4-9 10-10l26-4 30-18c6-3 12-5 20-5h46c8 0 14 2 20 6l26 17 22 4c8 2 12 6 12 12v6h-20M64 62H44M196 62H86"/><path class="gl" d="M86 26l-24 16h62V24H96M132 24v18h56l-22-14c-4-3-9-4-14-4z"/><circle class="dr" cx="54" cy="62" r="11"/><circle class="dr" cx="186" cy="62" r="11"/>',
+    SUV: '<path class="gr" d="M6 66h228"/><path class="dr" d="M14 58V44c0-6 4-9 10-10l20-4 22-16c4-3 9-4 14-4h88c8 0 13 3 16 9l12 20 12 2c6 1 10 5 10 11v6h-18M66 62H46M194 62H88"/><path class="gl" d="M70 18l-18 14h56V16H78M116 16v16h50l-10-16zM172 16l10 16h28"/><circle class="dr" cx="56" cy="62" r="12"/><circle class="dr" cx="182" cy="62" r="12"/>',
+    Truck: '<path class="gr" d="M6 66h228"/><path class="dr" d="M14 58V44c0-6 4-9 10-10l22-4 20-16c4-3 8-4 13-4h44c5 0 8 2 8 7v25h92c4 0 6 2 6 6v16h-16M68 62H48M196 62H88"/><path class="gl" d="M72 18l-18 14h56V18zM118 30h98"/><circle class="dr" cx="58" cy="62" r="12"/><circle class="dr" cx="184" cy="62" r="12"/>'
+  };
   function renderRelated() {
-    var v = S.v;
-    $("relY").textContent = "Other " + v.make + " " + v.model + " years";
-    $("yrs").innerHTML = S.sc.related.years.map(function (y) { return '<a href="/pages/' + esc(y + "-" + slug(v.make) + "-" + slug(v.model) + "-luxury-seat-covers") + '"' + (y === v.year ? ' aria-current="page"' : "") + ">" + y + "</a>"; }).join("");
-    $("relM").textContent = "More " + v.make + " models";
-    $("mods").innerHTML = S.sc.related.models.map(function (m) { return '<a href="/pages/' + esc(m.handle) + '"><b>' + esc(m.name) + "</b><small><span>" + esc(m.note) + '</span><span aria-hidden="true">→</span></small></a>'; }).join("");
+    var v = S.v, yrs = S.sc.related.years, ci = yrs.indexOf(v.year);
+    $("relP").textContent = "Every year and model below has its own page, with a pattern cut for that vehicle.";
+    $("relY").textContent = v.model + " by year"; $("relYs").textContent = yrs[0] + " – " + yrs[yrs.length - 1];
+    var url = function (y, md) { return "/pages/" + y + "-" + slug(v.make) + "-" + slug(md || v.model) + "-luxury-seat-covers"; };
+    $("yrs").innerHTML = yrs.map(function (y) { return '<a href="' + esc(url(y)) + '"' + (y === v.year ? ' aria-current="page"' : "") + '><i></i>' + y + '<span class="tt">' + y + " " + esc(v.model) + " →</span></a>"; }).join("");
+    $("yrs").style.setProperty("--p", ci > -1 ? "calc(" + (ci / Math.max(1, yrs.length - 1) * 100) + "% - " + (ci / Math.max(1, yrs.length - 1) * 12) + "px)" : "0");
+    $("relM").textContent = "More " + v.make + " models"; $("relMs").textContent = S.sc.related.models.length + " models";
+    $("mods").innerHTML = S.sc.related.models.map(function (m) { var k = /truck/i.test(m.note) ? "Truck" : /suv/i.test(m.note) ? "SUV" : "Sedan"; return '<a href="/pages/' + esc(m.handle) + '"><span class="ty">' + esc(m.note) + '</span><svg viewBox="0 0 240 74" aria-hidden="true">' + SIL[k] + "</svg><b>" + esc(m.name) + '</b><span class="ft"><span>' + esc(v.year + " " + v.make) + '</span><span>Seat covers →</span></span></a>'; }).join("");
+    [].forEach.call(document.querySelectorAll("#mods .dr"), function (p) { try { p.style.setProperty("--L", Math.ceil(p.getTotalLength())); } catch (e) {} });
+    // finder
+    var C = DATA.changeVehicle, fy = $("fnY"), fm = $("fnM"), fd = $("fnD");
+    fy.innerHTML = C.years.map(function (y) { return "<option" + (y === v.year ? " selected" : "") + ">" + y + "</option>"; }).join("");
+    fm.innerHTML = Object.keys(C.makes).map(function (m) { return "<option" + (m === v.make ? " selected" : "") + ">" + m + "</option>"; }).join("");
+    var fill = function () { fd.innerHTML = (C.makes[fm.value] || []).map(function (m) { return "<option>" + esc(m) + "</option>"; }).join(""); };
+    fm.onchange = fill; fill();
+    $("fnd").onsubmit = function (e) { e.preventDefault(); toast("On the store this opens /pages/" + fy.value + "-" + slug(fm.value) + "-" + slug(fd.value) + "-luxury-seat-covers"); };
   }
+
   function renderFinal() {
     var c = colorObj(), q = quote();
     $("finImg").src = "img/hero/" + c.slug + ".webp";
