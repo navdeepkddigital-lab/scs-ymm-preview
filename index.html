@@ -260,7 +260,7 @@ a{color:inherit}
 .pdx .bt.st.dk{background:var(--ink);color:#fff}.pdx .bt.st.dk p{color:rgba(255,255,255,.7)}
 .pdx .bt.st.rd{background:var(--red);color:#fff}.pdx .bt.st.rd p{color:rgba(255,255,255,.85)}
 .pdx .bt.card{display:grid;grid-template-rows:1fr auto}
-.pdx .bt.card .im{position:relative;overflow:hidden;background:#111;min-height:240px}
+.pdx .bt.card .im{position:relative;overflow:hidden;background:#111;min-height:340px}
 .pdx .bt.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .pdx .bt.card:hover .im img{transform:scale(1.04)}
 .pdx .bt.card .cp{padding:20px 22px 22px}
@@ -620,13 +620,37 @@ a{color:inherit}
 .mfoot .pay{display:flex;gap:6px;flex-wrap:wrap}.mfoot .pay span{border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75)}
 .mfoot .big{font:700 clamp(60px,13vw,210px)/.8 var(--disp);text-transform:uppercase;letter-spacing:-.02em;color:rgba(255,255,255,.06);margin:50px 0 0;white-space:nowrap;overflow:hidden}
 @media (max-width:900px){.pdx .cols,.pdx .box{grid-template-columns:1fr}.mod .gg{grid-template-columns:1fr}.mod .mb{padding:24px}.mfoot .top{grid-template-columns:1fr 1fr}.mfoot .nl{grid-column:span 2}.conc{left:12px;bottom:84px}.conc .cbtn span.t{display:none}.conc .cbtn{padding:0 7px}.conc .cp{width:calc(100vw - 24px)}.pdx .col dl div{grid-template-columns:110px 1fr}}
+
+/* ===== v13: restraint pass. Red is for action only. ===== */
+.pdx .sh h2 em,.pdx .fin h2 em{color:var(--mute)}
+.pdx .reel .sh h2 em{color:rgba(255,255,255,.42)}
+.pdx .fin h2 em{color:rgba(255,255,255,.5)}
+.pdx .kick{color:var(--ink2);letter-spacing:.18em}
+.pdx .kick::before{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.pdx .reel .kick{color:rgba(255,255,255,.7)}
+.pdx .eyb{color:var(--mute)}
+.pdx .sec{padding:150px 0}
+.pdx .sh{margin-bottom:56px}
+.pdx .sh h2{font-weight:600;letter-spacing:-.015em}
+.pdx .proof{background:var(--paper);color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.pdx .proof .tr{font:500 14px/1 var(--ui);letter-spacing:.12em}
+.pdx .proof .tr span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+.pdx .bt.st.rd{background:#fff;color:var(--ink)}.pdx .bt.st.rd .n{color:var(--red)}.pdx .bt.st.rd p{color:var(--ink2)}
+.pdx .bt.st .n em{color:var(--mute)}.pdx .bt.st.dk .n em{color:var(--red)}
+.cur{background:var(--ink);width:64px;height:64px;margin:-32px 0 0 -32px;font-size:10.5px}
+.pdx .hs button::before{animation-duration:3.4s}
+.ribbon{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap}
+.ribbon .rs{display:inline-flex;gap:2px}.ribbon .rs button{border:0;background:transparent;color:#888;font:600 11.5px var(--ui);padding:3px 8px;border-radius:999px;cursor:pointer}
+.ribbon .rs button[aria-pressed=true]{background:#fff;color:#000}
+.ann{padding:7px 16px;font-size:12px}.ann .cd span{padding:4px 6px;min-width:30px}
+.pdx .ugc img{filter:saturate(.9)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><div class="ib"><img src="img/scs-logo.png" alt=""><div class="iv" id="introV">Your build</div><div class="il"><i></i></div></div></div>
 <div class="sprog" aria-hidden="true"></div>
-<div class="ribbon">Design preview for review · not the live store · nothing here places an order</div>
+<div class="ribbon"><span>Design preview · not the live store</span><span class="rs" aria-label="Preview fit states"><button type="button" data-scn="fits">Fits</button><button type="button" data-scn="custom">Custom</button><button type="button" data-scn="none">Not available</button></span></div>
 <div class="ann" id="ann"><span>End of year deal · arrives by Christmas</span><span class="cd" id="cd"></span></div>
 <header class="hdr"><div class="in">
   <a class="logo" href="#"><img src="img/scs-logo.png" alt="Seat Cover Solutions" width="200" height="22"></a>
@@ -833,7 +857,7 @@ a{color:inherit}
 <div class="vmodal" id="vm" role="dialog" aria-modal="true" aria-label="Install video"><button type="button" class="nv pv" data-vn="-1" aria-label="Previous">‹</button><video id="vp" controls playsinline preload="none"></video><button type="button" class="nv nx" data-vn="1" aria-label="Next">›</button><button type="button" class="x" id="vx" aria-label="Close">✕</button></div>
 <div class="cv" id="cv" hidden role="dialog" aria-modal="true" aria-labelledby="cvH"><div class="bx"><h2 id="cvH">Change vehicle</h2><p>Pick your vehicle and we will open its page.</p><select id="cvY" aria-label="Year"></select><select id="cvM" aria-label="Make"></select><select id="cvD" aria-label="Model"></select><div class="r"><button type="button" id="cvX">Cancel</button><button type="button" class="p" id="cvGo">Show my seat covers</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="states" aria-label="Preview fit states"><span>Preview</span><button type="button" data-scn="fits">Fits</button><button type="button" data-scn="custom">Custom</button><button type="button" data-scn="none">Not available</button></div>
+
 
 <script id="ymm-data" type="application/json">
 {
@@ -1381,7 +1405,8 @@ a{color:inherit}
   var fine = matchMedia("(hover:hover) and (pointer:fine)").matches, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var GAL = [["001", "Front seats", 0], ["002", "Rear seats", 0], ["012", "60/40 split, cupholder friendly", 0], ["007", "Diamond perforation design", 0], ["006", "Luxury you can feel", 0], ["005", "Full surround fit", 0], ["003", "Built-in features", 0], ["011", "Pet and child friendly", 0], ["008", "Quick-fit buckle", 1], ["009", "Stays on: non-slip grip", 1], ["010", "Seven colours", 1], ["004", "Why Seat Cover Solutions", 1]];
-  var VIEWS = [["front", "Front", "001"], ["rear", "Rear", "002"], ["detail", "Close-up", "007"], ["cabin", "Cabin", "012"]];
+  var VIEWS = [["front", "Front", "001"], ["rear", "Rear", "002"], ["detail", "Close-up", "c:lux"], ["back", "Seat back", "c:zip"]];
+  var vSrc = function (c, code, view) { return view === "front" ? "img/hero/" + c.slug + ".webp" : code.indexOf("c:") === 0 ? "img/crop/" + c.slug + "-" + code.slice(2) + ".webp" : "img/" + c.slug + "-" + code + ".webp"; };
   var HS = [[0.77, 0.13, "Covered headrest", "Wrapped in the same eco-leather, with matching stitch lines."], [0.69, 0.43, "Diamond perforation", "Breathable panel that keeps heated and cooled seats working."], [0.86, 0.47, "Side airbag compatible", "Built to work with seat-mounted side airbags."], [0.70, 0.62, "Spill proof, scratch resistant", "Wipes clean and stands up to pets, kids and daily wear."], [0.40, 0.78, "Memory foam", "Padded cushion that stays comfortable on long drives."]];
   var FEAT = [["007", 0, "Diamond perforation", "Breathable diamond pattern that keeps heated and cooled seats working."], ["006", 0, "Feel the difference", "Soft eco-leather that changes how the cabin looks and feels."], ["005", 0, "Full surround fit", "Quick zip, buckle system and rear pocket storage, wrapped edge to edge."], ["008", 1, "Quick-fit buckle", "A dual-buckle system: pull, secure, and it holds tight."], ["009", 1, "Stays on", "Silicone-grip backing stops shifting and sliding."], ["011", 0, "Pet and child friendly", "Scratch and stain resistant, and easy to wipe clean."]];
   var img = function (g, t, c) { return "img/" + (t ? "t/" : "") + (g[2] ? "black" : (c || colorObj()).slug) + "-" + g[0] + ".webp"; };
@@ -1418,7 +1443,7 @@ a{color:inherit}
   /* ---------- stage ---------- */
   function renderStage(force) {
     var wrap = $("stImgs"), c = colorObj();
-    var want = VIEWS.map(function (v) { return "img/" + c.slug + "-" + v[2] + ".webp"; });
+    var want = VIEWS.map(function (v) { return vSrc(c, v[2], v[0]); });
     if (force || wrap.getAttribute("data-c") !== c.id) {
       var html = VIEWS.map(function (v, i) { var src = v[0] === "front" ? "img/hero/" + c.slug + ".webp" : want[i]; return '<img src="' + src + '" data-v="' + v[0] + '" alt="' + esc(c.name + " seat covers, " + v[1].toLowerCase() + " view") + '"' + (v[0] === S.view ? ' class="on"' : "") + (v[0] === "front" ? ' fetchpriority="high"' : ' loading="lazy"') + ">"; }).join("");
       wrap.innerHTML = html; wrap.setAttribute("data-c", c.id);
@@ -1565,15 +1590,18 @@ a{color:inherit}
   }
   function renderBento() {
     var c = colorObj(), f = FEAT, src = function (k) { return "img/" + (k[1] ? "black" : c.slug) + "-" + k[0] + ".webp"; };
-    $("featP").textContent = "Six details that separate a fitted interior from a slip-on cover, shown on the colour you picked.";
+    $("featP").textContent = "The details that separate a fitted interior from a slip-on cover, shown on the colour you picked.";
+    var card = function (cr, shared, gi, t, d, cls) { return '<div class="bt card ' + cls + ' rv-in tilt" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(gi) + '"><div class="im"><img src="img/crop/' + (shared ? "black" : c.slug) + "-" + cr + '.webp" alt="' + esc(t) + '" loading="lazy"></div><div class="cp"><b>' + esc(t) + "</b><span>" + esc(d) + "</span></div></div>"; };
     $("bento").innerHTML =
       '<div class="bt ph c8 r2 rv-in tilt" data-cursor="View" data-gi="0"><img src="img/hero/' + c.slug + '.webp" alt="' + esc(c.name) + ' seat covers fitted" loading="lazy"><div class="tx"><b>Patterned for the ' + esc(S.v.model) + "</b><span>Cut from the seat pattern, not stretched over it. Every seam lands where your seats are shaped.</span></div></div>" +
       '<div class="bt st dk c4 rv-in"><div class="n">' + STORE.rating.value + '<em>★</em></div><p>Average from ' + STORE.rating.count.toLocaleString("en-US") + " verified reviews, collected by " + esc(STORE.rating.source) + ".</p></div>" +
       '<div class="bt st rd c4 rv-in"><div class="n">' + money(giftValue()) + '</div><p>In free add-ons in every box: ' + STORE.gifts.map(function (g) { return g.title.toLowerCase(); }).join(", ") + ".</p></div>" +
-      f.slice(0, 3).map(function (k, i) { return '<div class="bt card c4 rv-in tilt" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(k[0]) + '"><div class="im"><img src="' + src(k) + '" alt="' + esc(k[2]) + '" loading="lazy"></div><div class="cp"><b>' + esc(k[2]) + "</b><span>" + esc(k[3]) + "</span></div></div>"; }).join("") +
+      card("lux", 0, "006", "Feel the difference", "Soft eco-leather that changes how the cabin looks and feels.", "c5") +
+      card("zip", 0, "005", "Full surround fit", "Quick zip, buckle system and rear pocket storage, wrapped edge to edge.", "c7") +
       '<div class="bt st c3 rv-in"><div class="n">3<em>yr</em></div><p>Warranty included with every set.</p></div>' +
-      '<div class="bt st c3 rv-in"><div class="n">30<em>d</em></div><p>Trial. Try them in your car.</p></div>' +
-      f.slice(3).map(function (k, i) { return '<div class="bt card ' + (i === 2 ? "c6" : "c3") + ' rv-in" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(k[0]) + '"><div class="im"><img src="' + src(k) + '" alt="' + esc(k[2]) + '" loading="lazy"></div><div class="cp"><b>' + esc(k[2]) + "</b><span>" + esc(k[3]) + "</span></div></div>"; }).join("");
+      card("buckle", 1, "008", "Quick-fit buckle", "A dual-buckle system: pull, secure, and it holds tight.", "c3") +
+      card("pet", 0, "011", "Pet and child friendly", "Scratch and stain resistant, and easy to wipe clean.", "c3") +
+      '<div class="bt st c3 rv-in"><div class="n">30<em>d</em></div><p>Trial. Try them in your own car.</p></div>';
   }
   function barcode(str) { var x = 0, o = ""; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); for (var b = 0; b < 5; b++) { var w = 1 + ((c >> b) & 1) * 2; if ((b + i) % 2 === 0) o += '<rect x="' + x + '" y="0" width="' + w + '" height="58"/>'; x += w + 1.4; } } return '<svg viewBox="0 0 ' + x + ' 58" preserveAspectRatio="none" aria-hidden="true">' + o + "</svg>"; }
   var lastCode = "";
@@ -1765,7 +1793,7 @@ a{color:inherit}
     document.addEventListener("mousemove", function (e) {
       var t = e.target.closest && e.target.closest(".tilt"); if (!t) return;
       var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      t.style.transform = "perspective(1000px) rotateX(" + ((.5 - y) * 5).toFixed(2) + "deg) rotateY(" + ((x - .5) * 6).toFixed(2) + "deg)";
+      t.style.transform = "perspective(1000px) rotateX(" + ((.5 - y) * 2.5).toFixed(2) + "deg) rotateY(" + ((x - .5) * 3).toFixed(2) + "deg)";
       t.style.setProperty("--gx", x * 100 + "%"); t.style.setProperty("--gy", y * 100 + "%");
     }, { passive: true });
     document.addEventListener("mouseout", function (e) { var t = e.target.closest && e.target.closest(".tilt"); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) t.style.transform = ""; });
@@ -1835,7 +1863,7 @@ a{color:inherit}
     if (t.id === "shareB") { var url = location.href, done = function () { toast("Link to this exact build copied"); }; if (navigator.share && !fine) { navigator.share({ title: vName() + " seat covers", url: url }).catch(function () {}); } else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { toast(url); }); else toast(url); return; }
     if (t.hasAttribute("data-mode")) return setMode(a("data-mode"));
     if (t.hasAttribute("data-hs")) { var i = +a("data-hs"), open = a("aria-expanded") !== "true"; [].forEach.call(document.querySelectorAll("[data-hs]"), function (b) { b.setAttribute("aria-expanded", "false"); }); [].forEach.call(document.querySelectorAll(".tip"), function (x) { x.classList.remove("on"); }); if (open) { t.setAttribute("aria-expanded", "true"); $("tip" + i).classList.add("on"); } return; }
-    if (t.id === "openGal") return openLb(galList(), Math.max(0, GAL.map(function (g) { return g[0]; }).indexOf(VIEWS.filter(function (v) { return v[0] === S.view; })[0] ? VIEWS.filter(function (v) { return v[0] === S.view; })[0][2] : "001")));
+    if (t.id === "openGal") return openLb(galList(), Math.max(0, GAL.map(function (g) { return g[0]; }).indexOf({ front: "001", rear: "002", detail: "006", back: "005" }[S.view] || "001")));
     if (t.hasAttribute("data-gi")) return openLb(galList(), Math.max(0, +a("data-gi")));
     if (t.hasAttribute("data-trim")) { S.trim = a("data-trim"); renderBuy(); return; }
     if (t.hasAttribute("data-setup")) { S.setup = a("data-setup"); renderBuy(); if (window.YMM3D && S.mode === "3d") { var z = setupObj().zones; window.YMM3D.setView(z.length === 1 ? z[0] : "front"); } else if (S.mode === "photo") { var z2 = setupObj().zones; if (z2.length === 1 && z2[0] !== S.view && (z2[0] === "front" || z2[0] === "rear")) setView(z2[0]); } return; }
@@ -1893,8 +1921,8 @@ a{color:inherit}
   if (fine) $("viewer").addEventListener("mousemove", function (e) { if (S.mode !== "photo") return; var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; this.style.setProperty("--tx", (-x * 14).toFixed(1) + "px"); this.style.setProperty("--ty", (-y * 10).toFixed(1) + "px"); });
   /* swatch hover preview */
   if (fine) {
-    document.addEventListener("mouseover", function (e) { var b = e.target.closest && e.target.closest("[data-color]"); if (!b || S.mode !== "photo") return; var c = colorObj(b.getAttribute("data-color")), im = document.querySelector("#stImgs img.on"); if (im && c) { im.src = S.view === "front" ? "img/hero/" + c.slug + ".webp" : "img/" + c.slug + "-" + VIEWS.filter(function (v) { return v[0] === S.view; })[0][2] + ".webp"; $("colSel").textContent = c.name; } });
-    document.addEventListener("mouseout", function (e) { var b = e.target.closest && e.target.closest("#sws"); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return; var im = document.querySelector("#stImgs img.on"), c = colorObj(); if (im) im.src = S.view === "front" ? "img/hero/" + c.slug + ".webp" : "img/" + c.slug + "-" + VIEWS.filter(function (v) { return v[0] === S.view; })[0][2] + ".webp"; $("colSel").textContent = c.name; });
+    document.addEventListener("mouseover", function (e) { var b = e.target.closest && e.target.closest("[data-color]"); if (!b || S.mode !== "photo") return; var c = colorObj(b.getAttribute("data-color")), im = document.querySelector("#stImgs img.on"); if (im && c) { var vv = VIEWS.filter(function (v) { return v[0] === S.view; })[0]; if (vv) im.src = vSrc(c, vv[2], vv[0]); $("colSel").textContent = c.name; } });
+    document.addEventListener("mouseout", function (e) { var b = e.target.closest && e.target.closest("#sws"); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return; var im = document.querySelector("#stImgs img.on"), c = colorObj(); if (im) var vv = VIEWS.filter(function (v) { return v[0] === S.view; })[0]; if (vv) im.src = vSrc(c, vv[2], vv[0]); $("colSel").textContent = c.name; });
     var cur = document.createElement("div"); cur.className = "cur"; cur.setAttribute("aria-hidden", "true"); document.body.appendChild(cur);
     var mx = 0, my = 0, cx = 0, cy = 0, run = false, loop = function () { cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.left = cx + "px"; cur.style.top = cy + "px"; if (Math.abs(mx - cx) + Math.abs(my - cy) > .3) requestAnimationFrame(loop); else run = false; };
     document.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; if (!run) { run = true; requestAnimationFrame(loop); } var t = e.target.closest && e.target.closest("[data-cursor],.vd"); if (t) { cur.textContent = t.getAttribute("data-cursor") || "Play"; cur.classList.add("on"); } else cur.classList.remove("on"); }, { passive: true });
