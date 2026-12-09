@@ -1233,6 +1233,58 @@ a{color:inherit}
 .pdx .vh-auto input{accent-color:var(--ink)}
 @media (max-width:1000px){.pdx .vhub{grid-template-columns:1fr;height:auto}.pdx .vh-st{height:640px}.pdx .vh-list{max-height:420px}.pdx .vh-meta{max-width:none;right:30px}}
 @media (max-width:600px){.pdx .vh-st{height:560px}.pdx .vh-frame{height:calc(100% - 150px);margin-top:30px}.pdx .vh-meta{left:18px;top:16px}.pdx .vh-meta b{font-size:18px}.pdx .vh-meta small{display:none}.pdx .vh-ctl{left:12px;right:12px;gap:6px}.pdx .vh-tm{display:none}}
+
+/* ===== v26: reviews editorial ===== */
+.pdx .rx{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:stretch}
+.pdx .rx-f{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line);overflow:hidden;min-height:520px}
+.pdx .rx-f .ph{position:relative;overflow:hidden;background:#111;border:0;padding:0;cursor:zoom-in}
+.pdx .rx-f .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:rxIn 1s var(--ease) both}
+@keyframes rxIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.pdx .rx-f .ph .car{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.pdx .rx-f .bd{padding:40px 42px 32px;display:flex;flex-direction:column;animation:rxUp .8s var(--ease) both}
+@keyframes rxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pdx .rx-f .qm{font:700 96px/.6 var(--disp);color:var(--red);height:44px}
+.pdx .rx-f .st{color:var(--red);letter-spacing:2px;font-size:15px}
+.pdx .rx-f h3{font:600 15px/1.2 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 10px}
+.pdx .rx-f blockquote{margin:0;font:500 clamp(24px,2.1vw,32px)/1.25 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+.pdx .rx-f blockquote mark{background:linear-gradient(transparent 62%,rgba(237,27,52,.22) 62%);color:inherit;padding:0 2px}
+.pdx .rx-f .who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:28px}
+.pdx .rx-f .av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px var(--ui);text-transform:uppercase}
+.pdx .rx-f .who b{display:block;font-size:15px}.pdx .rx-f .who small{display:block;color:var(--mute);font-size:12.5px}
+.pdx .rx-f .vb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ok)}
+.pdx .rx-f .vb svg{width:16px;height:16px}
+.pdx .rx-f .nav{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.pdx .rx-f .nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:18px}
+.pdx .rx-f .nav button:hover{border-color:var(--ink)}
+.pdx .rx-f .nav .ct{font:600 12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.06em;margin-left:6px}
+.pdx .rx-f .nav .pr{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-left:10px}
+.pdx .rx-f .nav .pr i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.pdx .rx-f.run .nav .pr i{animation:pgf 9s linear forwards}
+.pdx .rx-s{display:flex;flex-direction:column;gap:14px}
+.pdx .rx-s>div{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:22px}
+.pdx .rx-sc{display:flex;flex-direction:column;gap:10px}
+.pdx .rx-sc>div{display:flex;align-items:baseline;gap:14px}
+.pdx .rx-sc .big{font:700 72px/.9 var(--disp);letter-spacing:-.02em}
+.pdx .rx-sc .stars{font-size:18px}
+.pdx .rx-sc p{margin:0;color:var(--mute);font-size:13px}
+.pdx .rx-k b,.pdx .rx-v b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.pdx .rx-k p{margin:6px 0 12px;font-size:13px;color:var(--ink2)}
+.pdx .rx-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pdx .rx-tags button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;font:500 13px var(--ui);cursor:pointer;transition:all .25s}
+.pdx .rx-tags button small{color:var(--mute);margin-left:4px}
+.pdx .rx-tags button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.pdx .rx-tags button[aria-pressed=true] small{color:rgba(255,255,255,.6)}
+.pdx .rx-v div{display:grid;gap:6px;margin-top:10px}
+.pdx .rx-v span{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pdx .rx-v span:last-child{border:0}.pdx .rx-v span em{font-style:normal;color:var(--mute);font-size:12px}
+.pdx .rx-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.pdx .rx-strip button{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;text-align:left;background:#fff;border:0;border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:10px;cursor:pointer;transition:box-shadow .3s,transform .3s var(--ease);position:relative}
+.pdx .rx-strip button:hover{transform:translateY(-2px)}
+.pdx .rx-strip button[aria-selected=true]{box-shadow:0 0 0 2px var(--ink)}
+.pdx .rx-strip button.dim{opacity:.4}
+.pdx .rx-strip img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.pdx .rx-strip b{display:block;font-size:13.5px}.pdx .rx-strip small{display:block;color:var(--mute);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){.pdx .rx{grid-template-columns:1fr}.pdx .rx-s{display:grid;grid-template-columns:repeat(3,1fr)}.pdx .rx-strip{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.pdx .rx-f{grid-template-columns:1fr}.pdx .rx-f .ph{height:300px}.pdx .rx-f .bd{padding:26px 22px}.pdx .rx-s{grid-template-columns:1fr}.pdx .rx-strip{display:flex;overflow-x:auto;scrollbar-width:none}.pdx .rx-strip button{flex:none;width:230px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -1447,13 +1499,17 @@ a{color:inherit}
     <div class="wrap">
       <div class="sh rv-in"><div><div class="kick">Reviews</div><h2 id="revH">Owners say<br>it <em>best</em></h2></div><p id="revP"></p></div>
     </div>
-    <div class="ugc" aria-hidden="true"><div class="tr" id="ugc"></div></div>
-    <div class="wrap rvw">
-      <div class="score rv-in">
-        <div class="big" id="scoreN">4.9</div><span class="stars">★★★★★</span><p id="scoreM"></p>
-        <div class="hl"><b>What owners mention most</b><p>An easy install once you watch the video, a snug tailored fit, and material that feels thicker and more comfortable than cheaper covers. Some owners add that it takes patience, because these are fitted covers, not slip-ons.</p><div class="tags"><span>Easy install</span><span>Snug fit</span><span>Thick material</span><span>Comfortable</span><span>Looks premium</span></div></div>
+    <div class="wrap">
+      <div class="rx">
+        <article class="rx-f" id="rxF" aria-live="polite"></article>
+        <aside class="rx-s">
+          <div class="rx-sc"><div><div class="big" id="scoreN">4.9</div><span class="stars">★★★★★</span></div><p id="scoreM"></p></div>
+          <div class="rx-k"><b>What owners mention</b><p>Tap a theme to read what owners said about it.</p><div class="rx-tags" id="rxTags"></div></div>
+          <div class="rx-v"><b>Fitted in</b><div id="rxVeh"></div></div>
+        </aside>
       </div>
-      <div><div class="rf" id="rf"></div><div class="rvl" id="rvl"></div></div>
+      <div class="rx-strip" id="rxStrip" role="tablist" aria-label="Reviews"></div>
+      <div id="rf" hidden></div><div id="rvl" hidden></div><div id="ugc" hidden></div>
     </div>
   </section>
 
@@ -2458,20 +2514,38 @@ a{color:inherit}
 
   function openVid(i) { S.vi = (i + STORE.videos.length) % STORE.videos.length; var p = $("vp"); p.src = vidSrc(STORE.videos[S.vi]); p.poster = "img/vid/vp" + (S.vi + 1) + ".webp"; $("vm").classList.add("on"); document.body.style.overflow = "hidden"; var x = p.play(); if (x && x.catch) x.catch(function () {}); }
   function closeVid() { var p = $("vp"); p.pause(); p.removeAttribute("src"); p.load(); $("vm").classList.remove("on"); document.body.style.overflow = ""; }
+  var RX = { i: 0, tag: null, t: null, vis: false };
+  var THEMES = [["Easy install", /install/i], ["Fit", /fit/i], ["Comfort", /comfort|cushion/i], ["Material", /material|thick|quality/i], ["Style", /stylish|looks great|love/i]];
   function renderReviews() {
     $("revP").textContent = "The latest reviews from owners across every make. " + STORE.rating.count.toLocaleString("en-US") + " reviews in total, " + STORE.rating.value + " average.";
     $("scoreM").textContent = STORE.rating.count.toLocaleString("en-US") + " reviews across all vehicles, collected by " + STORE.rating.source + ".";
-    var mk = {}; STORE.reviews.forEach(function (r) { var m = r.vehicle.split(" ")[1]; mk[m] = (mk[m] || 0) + 1; });
-    var f = [["all", "All", STORE.reviews.length], ["photos", "With photos", STORE.reviews.filter(function (r) { return r.photo; }).length]].concat(Object.keys(mk).map(function (k) { return [k, k, mk[k]]; }));
-    $("rf").innerHTML = f.map(function (x) { return '<button type="button" data-rvf="' + esc(x[0]) + '" aria-pressed="' + (S.rvf === x[0]) + '">' + esc(x[1]) + "<small>" + x[2] + "</small></button>"; }).join("");
-    $("rvl").innerHTML = STORE.reviews.map(function (r, i) {
-      var ok = S.rvf === "all" || (S.rvf === "photos" && r.photo) || r.vehicle.split(" ")[1] === S.rvf; if (!ok) return "";
-      var d = new Date(r.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-      return '<article class="rv">' + (r.photo ? '<button type="button" class="ph" data-rvp="' + i + '" data-cursor="View" aria-label="Open photo from ' + esc(r.name) + '"><img src="' + r.photo + '" alt="Customer photo, ' + esc(r.vehicle) + '" loading="lazy"></button>' : "") + '<div class="b"><div class="top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span>' + d + "</span></div><h3>" + esc(r.title) + "</h3><p>" + esc(r.body) + '</p><span class="car">' + esc(r.vehicle) + '</span><div class="who"><span class="av">' + esc(r.name.charAt(0)) + "</span><span><b>" + esc(r.name) + "</b><small>✓ Verified buyer</small></span></div></div></article>";
-    }).join("");
-    var u = STORE.reviews.map(function (r) { return r.photo; }).concat(STORE.videos.map(function (v, i) { return "img/vid/vp" + (i + 1) + ".webp"; })).map(function (s) { return '<img src="' + s + '" alt="" loading="lazy" height="190">'; }).join("");
-    $("ugc").innerHTML = u + u;
+    var txt = function (r) { return r.title + " " + r.body; };
+    $("rxTags").innerHTML = THEMES.map(function (t) { var n = STORE.reviews.filter(function (r) { return t[1].test(txt(r)); }).length; return n ? '<button type="button" data-rxt="' + esc(t[0]) + '" aria-pressed="' + (RX.tag === t[0]) + '">' + t[0] + "<small>" + n + "</small></button>" : ""; }).join("");
+    var mk = {}; STORE.reviews.forEach(function (r) { var p = r.vehicle.split(" "), k = p.slice(1).join(" "); mk[k] = mk[k] || []; mk[k].push(p[0]); });
+    $("scoreN").textContent = STORE.rating.value;
+    $("rxVeh").innerHTML = Object.keys(mk).map(function (k) { return "<span>" + esc(k) + "<em>" + mk[k].join(", ") + "</em></span>"; }).join("");
+    $("rxStrip").innerHTML = STORE.reviews.map(function (r, i) { var on = !RX.tag || THEMES.filter(function (t) { return t[0] === RX.tag; })[0][1].test(txt(r)); return '<button type="button" role="tab" data-rxi="' + i + '" aria-selected="' + (i === RX.i) + '" class="' + (on ? "" : "dim") + '"><img src="' + r.photo + '" alt="" loading="lazy"><span><b>' + esc(r.name) + "</b><small>" + esc(r.vehicle) + "</small></span></button>"; }).join("");
+    showRx(RX.i);
+    if (!RX.setup) { RX.setup = true; if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { RX.vis = en[0].isIntersecting; rxRun(); }, { threshold: .4 }).observe($("rxF")); }
   }
+  function showRx(i) {
+    RX.i = (i + STORE.reviews.length) % STORE.reviews.length; var r = STORE.reviews[RX.i], f = $("rxF");
+    var d = new Date(r.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    var body = esc(r.body), T = RX.tag && THEMES.filter(function (t) { return t[0] === RX.tag; })[0];
+    if (T) body = body.replace(new RegExp("(\\b[^.!?]*(" + T[1].source + ")[^.!?]*[.!?]?)", "i"), "<mark>$1</mark>");
+    f.innerHTML = '<button type="button" class="ph" data-rvp="' + RX.i + '" aria-label="Open photo"><img src="' + r.photo + '" alt="Customer photo, ' + esc(r.vehicle) + '"><span class="car">' + esc(r.vehicle) + "</span></button>" +
+      '<div class="bd"><div class="qm" aria-hidden="true">“</div><span class="st" aria-label="5 out of 5 stars">★★★★★</span><h3>' + esc(r.title) + "</h3><blockquote>" + body + "</blockquote>" +
+      '<div class="who"><span class="av">' + esc(r.name.charAt(0)) + "</span><span><b>" + esc(r.name) + "</b><small>" + d + '</small></span><span class="vb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Verified buyer</span></div>' +
+      '<div class="nav"><button type="button" data-rxn="-1" aria-label="Previous review">‹</button><button type="button" data-rxn="1" aria-label="Next review">›</button><span class="ct">0' + (RX.i + 1) + " / 0" + STORE.reviews.length + '</span><span class="pr"><i></i></span></div></div>';
+    [].forEach.call(document.querySelectorAll("#rxStrip [data-rxi]"), function (b) { b.setAttribute("aria-selected", +b.getAttribute("data-rxi") === RX.i); });
+    rxRun();
+  }
+  function rxRun() {
+    clearTimeout(RX.t); var f = $("rxF"); f.classList.remove("run"); if (!RX.vis || reduce || RX.hold) return;
+    void f.offsetWidth; f.classList.add("run");
+    RX.t = setTimeout(function () { var n = RX.i, L = STORE.reviews.length; for (var k = 1; k <= L; k++) { var j = (RX.i + k) % L, r = STORE.reviews[j]; if (!RX.tag || THEMES.filter(function (t) { return t[0] === RX.tag; })[0][1].test(r.title + " " + r.body)) { n = j; break; } } showRx(n); }, 9000);
+  }
+
   function faqItems() {
     var n = vName(), L = [];
     if (S.sc.fit === "universal") { L.push(["Will these fit every " + n + " trim?", "Yes. They are patterned for " + (S.sc.trims.length ? "all " + S.sc.trims.length + " trims (" + S.sc.trims.join(", ") + ")" : "this model") + ". Choose your trim so we pack the right pieces."]); if (S.v.rear) L.push(["My rear seat folds down. Will the covers still work?", "Yes. The rear set is cut for the " + S.v.rear + ", so each section still folds on its own."]); }
@@ -2741,6 +2815,9 @@ a{color:inherit}
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
     var a = function (k) { return t.getAttribute(k); };
     if (t.hasAttribute("data-view")) return setView(a("data-view"));
+    if (t.hasAttribute("data-rxi")) { RX.hold = true; return showRx(+a("data-rxi")); }
+    if (t.hasAttribute("data-rxn")) { RX.hold = true; return showRx(RX.i + +a("data-rxn")); }
+    if (t.hasAttribute("data-rxt")) { var tg = a("data-rxt"); RX.tag = RX.tag === tg ? null : tg; RX.hold = false; var T = RX.tag && THEMES.filter(function (x) { return x[0] === RX.tag; })[0]; if (T) { var j = STORE.reviews.map(function (r) { return T[1].test(r.title + " " + r.body); }).indexOf(true); if (j > -1) RX.i = j; } renderReviews(); return; }
     if (t.hasAttribute("data-csi")) { CS.touched = true; var r = t.getBoundingClientRect(), sr = $("csSt").getBoundingClientRect(); CS.i = +a("data-csi"); renderReel(innerWidth > 1100 ? 100 : (r.left + r.width / 2 - sr.left) / sr.width * 100, innerWidth > 1100 ? (r.top - sr.top) / sr.height * 100 : 100); return; }
     if (t.hasAttribute("data-csn")) { CS.touched = true; CS.i = (CS.i + +a("data-csn") + STORE.colors.length) % STORE.colors.length; renderReel(+a("data-csn") > 0 ? 100 : 0, 50); return; }
     if (t.hasAttribute("data-csv")) { CS.v = a("data-csv"); renderReel(50, 100); return; }
