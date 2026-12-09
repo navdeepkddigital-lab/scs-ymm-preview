@@ -819,6 +819,74 @@ a{color:inherit}
   .pdx .an-l .kick,.pdx .an-l h2{display:none}
   .pdx .libr{grid-template-columns:1fr 1fr;gap:10px}
 }
+
+/* ===== v17: the showroom ===== */
+.pdx .shw{background:#09090a;color:#fff;padding:130px 0 120px;position:relative;overflow:hidden}
+.pdx .shw::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 30% 0%,rgba(255,255,255,.06),transparent 70%);pointer-events:none}
+.pdx .shw-in{position:relative;max-width:1440px;margin:0 auto;padding:0 32px}
+.pdx .shw-h{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.pdx .shw-h .kick{grid-column:1/-1;color:rgba(255,255,255,.7);margin-bottom:-28px}
+.pdx .shw-h h2{font:600 clamp(40px,5vw,76px)/.92 var(--disp);text-transform:uppercase;letter-spacing:-.015em;margin:0}
+.pdx .shw-h h2 em{font-style:normal;color:rgba(255,255,255,.42)}
+.pdx .shw-h p{margin:0;color:rgba(255,255,255,.65);font-size:16.5px;max-width:46ch;justify-self:end}
+.pdx .shw-g{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:stretch}
+.pdx .shw-st{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:#000;cursor:none;--mx:62%;--my:42%;touch-action:none;user-select:none;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 120px -60px rgba(0,0,0,.9)}
+.pdx .shw-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:filter 1.2s var(--ease),transform 8s ease-out;transform:scale(1.03)}
+.pdx .shw-st:hover img{transform:scale(1.06)}
+.pdx .shw-tint,.pdx .shw-dark{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s var(--ease),background 1.2s}
+.pdx .shw-dark{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,214,170,.10) 0,rgba(0,0,0,0) 90px,rgba(0,0,0,.55) 170px,rgba(0,0,0,.93) 290px)}
+.pdx .shw-st[data-light=day] img{filter:brightness(1.08) saturate(1.02) contrast(1.02)}
+.pdx .shw-st[data-light=day] .shw-dark{opacity:0}
+.pdx .shw-st[data-light=day] .shw-tint{background:radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.22),transparent 60%);opacity:1}
+.pdx .shw-st[data-light=gold] img{filter:sepia(.32) saturate(1.25) brightness(.92) contrast(1.08) hue-rotate(-8deg)}
+.pdx .shw-st[data-light=gold] .shw-tint{background:linear-gradient(115deg,rgba(255,150,60,.38) 0%,rgba(255,120,40,.12) 40%,rgba(30,10,40,.45) 100%);mix-blend-mode:soft-light;opacity:1}
+.pdx .shw-st[data-light=gold] .shw-dark{opacity:0}
+.pdx .shw-st[data-light=night] img{filter:brightness(.95) saturate(.95)}
+.pdx .shw-st[data-light=night] .shw-tint{background:rgba(20,30,60,.25);mix-blend-mode:multiply;opacity:1}
+.pdx .shw-lens{position:absolute;left:var(--mx);top:var(--my);width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 0 60px 10px rgba(255,220,180,.12) inset;transition:opacity .4s,transform .3s var(--ease)}
+.pdx .shw-lens::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff}
+.pdx .shw-st[data-light=day] .shw-lens,.pdx .shw-st[data-light=gold] .shw-lens{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.04);backdrop-filter:contrast(1.15) saturate(1.1)}
+.pdx .shw-pts{position:absolute;inset:0;pointer-events:none}
+.pdx .shw-pts .pt{position:absolute;width:0;height:0}
+.pdx .shw-pts .pt i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0;transform:scale(.3);transition:all .6s var(--ease);box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.pdx .shw-pts .pt .cd{position:absolute;left:18px;top:-22px;width:220px;background:rgba(255,255,255,.96);color:#000;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.45;opacity:0;transform:translateY(8px);transition:all .6s var(--ease);box-shadow:0 20px 40px -14px rgba(0,0,0,.7)}
+.pdx .shw-pts .pt.l .cd{left:auto;right:18px}
+.pdx .shw-pts .pt .cd b{display:block;font:600 15px/1.15 var(--disp);text-transform:uppercase;margin-bottom:3px}
+.pdx .shw-pts .pt .cd em{font-style:normal;font:600 10px var(--disp);letter-spacing:.12em;color:var(--red)}
+.pdx .shw-pts .pt.seen i{opacity:.85;transform:scale(1)}
+.pdx .shw-pts .pt.lit i{background:var(--red);opacity:1;box-shadow:0 0 0 8px rgba(237,27,52,.25),0 0 24px rgba(237,27,52,.7)}
+.pdx .shw-pts .pt.lit .cd{opacity:1;transform:none}
+.pdx .shw-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:500;transition:opacity .6s}
+.pdx .shw-hint i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
+.pdx .shw-st.used .shw-hint{opacity:0}
+.pdx .shw-meta{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.pdx .shw-side{display:flex;flex-direction:column;gap:14px}
+.pdx .shw-blk{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px}
+.pdx .shw-blk:nth-child(2){flex:1}
+.pdx .shw-blk .lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:12px}
+.pdx .shw-blk .lbl span{color:#fff;letter-spacing:.04em}
+.pdx .lights{display:grid;gap:6px}
+.pdx .lights button{display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;color:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;transition:all .3s}
+.pdx .lights button svg{grid-row:span 2;width:22px;height:22px;opacity:.7}
+.pdx .lights button b{font-size:14px;font-weight:600}.pdx .lights button small{font-size:12px;color:rgba(255,255,255,.5)}
+.pdx .lights button:hover{background:rgba(255,255,255,.05)}
+.pdx .lights button[aria-pressed=true]{background:#fff;color:#000}.pdx .lights button[aria-pressed=true] small{color:#666}.pdx .lights button[aria-pressed=true] svg{opacity:1}
+.pdx .found{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pdx .found li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:13.5px;color:rgba(255,255,255,.35);transition:color .5s}
+.pdx .found li i{width:22px;height:22px;border-radius:50%;border:1px dashed rgba(255,255,255,.25);display:grid;place-items:center;font:600 10px var(--ui);font-style:normal;transition:all .5s}
+.pdx .found li b{display:block;font-weight:600}
+.pdx .found li small{display:block;font-size:12px;color:rgba(255,255,255,.5);max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.pdx .found li.ok{color:#fff}.pdx .found li.ok i{background:var(--red);border:1px solid var(--red);color:#fff}.pdx .found li.ok small{max-height:60px}
+.pdx .shw-sw{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.pdx .shw-sw button{aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background-size:240%;background-position:50% 58%;position:relative;transition:transform .3s var(--ease)}
+.pdx .shw-sw button:hover{transform:scale(1.1)}
+.pdx .shw-sw button::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid transparent}
+.pdx .shw-sw button[aria-pressed=true]::after{border-color:#fff}
+.pdx .shw-done{margin-top:12px;font-size:12.5px;color:#fff;background:rgba(237,27,52,.15);border:1px solid rgba(237,27,52,.35);border-radius:12px;padding:10px 12px;display:none}
+.pdx .shw-done.on{display:block;animation:anIn .6s var(--ease)}
+@keyframes anIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:1180px){.pdx .shw-g{grid-template-columns:1fr}.pdx .shw-side{display:grid;grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:900px){.pdx .shw{padding:80px 0}.pdx .shw-in{padding:0 14px}.pdx .shw-h{grid-template-columns:1fr;gap:14px}.pdx .shw-h .kick{margin-bottom:0}.pdx .shw-h p{justify-self:start}.pdx .shw-st{aspect-ratio:4/5}.pdx .shw-side{grid-template-columns:1fr}.pdx .shw-pts .pt .cd{width:170px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -917,22 +985,35 @@ a{color:inherit}
   <!-- Instrument cluster: the proof points, read like a dashboard -->
   <section class="clu" id="clu" aria-label="At a glance"><div class="clu-in" id="cluIn"></div></section>
 
-  <!-- ================= FEATURES: anatomy tour ================= -->
-  <section class="anat" id="features" aria-labelledby="featH">
-    <div class="an-pin">
-      <div class="an-l">
-        <div class="kick">Anatomy of a seat</div>
-        <h2 id="featH">Built like an <em>interior</em>,<br>not a cover</h2>
-        <div class="an-step" id="anStep" aria-live="polite"></div>
-        <ol class="an-idx" id="anIdx"></ol>
+  <!-- ================= FEATURES: the showroom ================= -->
+  <section class="shw" id="features" aria-labelledby="featH">
+    <div class="shw-in">
+      <div class="shw-h">
+        <div class="kick">The showroom</div>
+        <h2 id="featH">See it in <em>any light</em></h2>
+        <p>Your seat, under real light. Switch between daylight, golden hour and night, then move the light across the seat to find what makes it an interior, not a cover.</p>
       </div>
-      <div class="an-r">
-        <div class="an-stage" id="anStage">
-          <div class="an-zoom" id="anZoom"><img id="anImg" alt="" loading="lazy"><div class="an-mk" id="anMk"></div></div>
-          <div class="an-grid" aria-hidden="true"></div>
-          <div class="an-hud" aria-hidden="true"><span id="anCoord">x 0.50 · y 0.50</span><span id="anZm">1.0×</span></div>
-          <div class="an-hint" id="anHint">Scroll to explore</div>
+      <div class="shw-g">
+        <div class="shw-st" id="shwSt" data-light="night">
+          <img id="shwImg" alt="" draggable="false">
+          <div class="shw-tint"></div>
+          <div class="shw-dark" id="shwDark"></div>
+          <div class="shw-lens" id="shwLens"></div>
+          <div class="shw-pts" id="shwPts"></div>
+          <div class="shw-hint" id="shwHint"><i></i><span>Move the light across the seat</span></div>
+          <div class="shw-meta"><span id="shwLux">Night · torch</span><span id="shwK">2700 K</span></div>
         </div>
+        <aside class="shw-side">
+          <div class="shw-blk"><div class="lbl">Lighting</div>
+            <div class="lights" role="group" aria-label="Lighting">
+              <button type="button" data-light="day" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Daylight</b><small>Noon, open sky</small></button>
+              <button type="button" data-light="gold" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18h18M6 18a6 6 0 0112 0M12 6v3M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8"/></svg><b>Golden hour</b><small>Low, warm sun</small></button>
+              <button type="button" data-light="night" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><b>Night</b><small>Cabin dark, torch on</small></button>
+            </div>
+          </div>
+          <div class="shw-blk"><div class="lbl">Details found <span id="shwCnt">0 / 5</span></div><ol class="found" id="shwFound"></ol></div>
+          <div class="shw-blk"><div class="lbl">Colour <span id="shwCn"></span></div><div class="shw-sw" id="shwSw"></div></div>
+        </aside>
       </div>
     </div>
   </section>
@@ -1826,40 +1907,60 @@ a{color:inherit}
     var t0 = performance.now(), d = 1700; suf = suf || ""; pre = pre || "";
     (function f(t) { var q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3); el.innerHTML = pre + (to * e).toFixed(dec) + suf; if (q < 1 && !reduce) requestAnimationFrame(f); else el.innerHTML = pre + to.toFixed(dec) + suf; })(t0);
   }
-  var AN = [[0.5, 0.5, 1, "The whole seat", "Cut from the seat pattern, not stretched over it. Every seam lands where the seat is shaped.", ["Patterned fit", "Eco-leather"]],
-    [0.77, 0.13, 2.6, "Covered headrest", "Wrapped in the same eco-leather, with matching stitch lines.", ["Matching stitch", "Full wrap"]],
-    [0.69, 0.43, 2.4, "Diamond perforation", "Breathable diamond panel that keeps heated and cooled seats working.", ["Breathable", "Heated & cooled ready"]],
-    [0.86, 0.47, 2.4, "Side airbag compatible", "Built to work with seat-mounted side airbags.", ["Airbag safe"]],
-    [0.70, 0.62, 2.3, "Spill proof, scratch resistant", "Wipes clean and stands up to pets, kids and daily wear.", ["Wipe clean", "Pet friendly"]],
-    [0.40, 0.78, 2.3, "Memory foam cushion", "Padded cushion that stays comfortable on long drives.", ["Padded", "Long-drive comfort"]]];
-  var ANI = -1;
+  var SP = [[0.77, 0.13, "Covered headrest", "Wrapped in the same eco-leather, with matching stitch lines."], [0.69, 0.43, "Diamond perforation", "Breathable panel that keeps heated and cooled seats working."], [0.86, 0.47, "Side airbag compatible", "Built to work with seat-mounted side airbags."], [0.70, 0.62, "Spill proof, scratch resistant", "Wipes clean and stands up to pets, kids and daily wear."], [0.40, 0.78, "Memory foam cushion", "Padded cushion that stays comfortable on long drives."]];
+  var SHW = { light: "night", seen: {} };
   function renderBento() {
     var c = colorObj();
     $("featP").textContent = "Four details you can see and feel, shown on " + c.name + ".";
     var card = function (cr, shared, gi, t, d) { return '<div class="bt card rv-in tilt" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(gi) + '"><div class="im"><img src="img/crop/' + (shared ? "black" : c.slug) + "-" + cr + '.webp" alt="' + esc(t) + '" loading="lazy"></div><div class="cp"><b>' + esc(t) + "</b><span>" + esc(d) + "</span></div></div>"; };
     $("bento").innerHTML = card("lux", 0, "006", "Feel the difference", "Soft eco-leather that changes how the cabin looks and feels.") + card("zip", 0, "005", "Full surround fit", "Quick zip, buckle system and rear pocket storage.") + card("buckle", 1, "008", "Quick-fit buckle", "A dual-buckle system: pull, secure, and it holds tight.") + card("pet", 0, "011", "Pet and child friendly", "Scratch and stain resistant, and easy to wipe clean.");
-    $("anImg").src = "img/hero/" + c.slug + ".webp"; $("anImg").alt = c.name + " seat cover, front seat";
-    $("anMk").innerHTML = AN.slice(1).map(function (p, i) { return '<b data-an="' + (i + 1) + '" style="left:' + p[0] * 100 + "%;top:" + p[1] * 100 + '%">' + (i + 1) + "</b>"; }).join("");
-    $("anIdx").innerHTML = AN.map(function (p, i) { return '<li data-li="' + i + '"><button type="button" data-ango="' + i + '"><span>0' + i + "</span>" + esc(p[3]) + "<i></i></button></li>"; }).join("");
-    var k = ANI; ANI = -1; setAn(Math.max(0, k), 0);
+    renderShow();
     setupReveal();
   }
-  function setAn(i, f) {
-    [].forEach.call(document.querySelectorAll("#anIdx li"), function (li, j) { li.classList.toggle("on", j === i); li.classList.toggle("dn", j < i); var b = li.querySelector("i"); b.style.setProperty("--f", j < i ? 1 : j === i ? f : 0); });
-    if (i === ANI) return; ANI = i;
-    var p = AN[i], z = $("anZoom"), st = $("anStage");
-    z.style.transformOrigin = p[0] * 100 + "% " + p[1] * 100 + "%"; z.style.transform = "scale(" + p[2] + ")"; z.style.setProperty("--s", p[2]);
-    st.classList.toggle("zm", i > 0); $("anMk").classList.toggle("zoomed", i > 0);
-    [].forEach.call(document.querySelectorAll("#anMk b"), function (b) { b.classList.toggle("on", +b.getAttribute("data-an") === i); });
-    $("anCoord").textContent = "x " + p[0].toFixed(2) + " · y " + p[1].toFixed(2); $("anZm").textContent = p[2].toFixed(1) + "×";
-    $("anStep").innerHTML = '<div class="in"><div class="n">' + (i ? "0" + i + " / 0" + (AN.length - 1) : "Overview") + "</div><h3>" + esc(p[3]) + "</h3><p>" + esc(p[4]) + '</p><div class="tags">' + p[5].map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>";
+  function renderShow() {
+    var c = colorObj(), st = $("shwSt");
+    $("shwImg").src = "img/hero/" + c.slug + ".webp"; $("shwImg").alt = c.name + " seat covers in the showroom";
+    $("shwCn").textContent = c.name;
+    $("shwSw").innerHTML = STORE.colors.map(function (x) { return '<button type="button" data-shwc="' + x.id + '" aria-pressed="' + (x.id === S.color) + '" aria-label="' + esc(x.name) + '" title="' + esc(x.name) + '" style="background-image:url(img/t/' + x.slug + '-001.webp)"></button>'; }).join("");
+    $("shwFound").innerHTML = SP.map(function (p, i) { return '<li data-f="' + i + '" class="' + (SHW.seen[i] ? "ok" : "") + '"><i>' + (i + 1) + "</i><span><b>" + (SHW.seen[i] ? esc(p[2]) : "Hidden detail") + "</b><small>" + esc(p[3]) + "</small></span></li>"; }).join("") + '<li class="shw-done' + (Object.keys(SHW.seen).length === SP.length ? " on" : "") + '" id="shwDone" style="display:' + (Object.keys(SHW.seen).length === SP.length ? "block" : "none") + '">All five found. That is the difference between an interior and a cover.</li>';
+    placePts(); shwCount();
   }
-  function anSize() { var sec = $("features"); if (innerWidth <= 900) { sec.style.height = ""; return; } sec.style.height = (AN.length * 70 + 60) + "vh"; }
-  function anScroll() {
-    if (innerWidth <= 900) return; var sec = $("features"), r = sec.getBoundingClientRect(), pin = $("features").querySelector(".an-pin").offsetHeight;
-    var span = sec.offsetHeight - pin, p = Math.min(.9999, Math.max(0, (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) + 54 - r.top) / (span || 1)));
-    var x = p * AN.length, i = Math.floor(x); setAn(i, x - i);
+  function placePts() {
+    var st = $("shwSt"), r = st.getBoundingClientRect(); if (!r.width) return;
+    var D = Math.max(r.width, r.height) * 1.03, x0 = (r.width - D) / 2, y0 = (r.height - D) * .35;
+    $("shwPts").innerHTML = SP.map(function (p, i) { var x = x0 + p[0] * D, y = y0 + p[1] * D; return '<div class="pt' + (x > r.width - 260 ? " l" : "") + (SHW.seen[i] ? " seen" : "") + '" data-p="' + i + '" style="left:' + x + "px;top:" + y + 'px"><i></i><div class="cd"><em>0' + (i + 1) + " / 0" + SP.length + "</em><b>" + esc(p[2]) + "</b>" + esc(p[3]) + "</div></div>"; }).join("");
   }
+  function shwCount() { var n = Object.keys(SHW.seen).length; $("shwCnt").textContent = n + " / " + SP.length; }
+  function setLight(l) {
+    SHW.light = l; $("shwSt").setAttribute("data-light", l);
+    [].forEach.call(document.querySelectorAll("[data-light]"), function (b) { if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", b.getAttribute("data-light") === l); });
+    $("shwLux").textContent = { day: "Daylight · open sky", gold: "Golden hour · low sun", night: "Night · torch" }[l];
+    $("shwK").textContent = { day: "5600 K", gold: "3200 K", night: "2700 K" }[l];
+  }
+  function shwMove(px, py, used) {
+    var st = $("shwSt"), r = st.getBoundingClientRect(), x = px - r.left, y = py - r.top;
+    st.style.setProperty("--mx", x + "px"); st.style.setProperty("--my", y + "px"); if (used) st.classList.add("used");
+    var R = SHW.light === "night" ? 95 : 70, changed = false;
+    [].forEach.call(document.querySelectorAll("#shwPts .pt"), function (el) {
+      var i = +el.getAttribute("data-p"), ex = parseFloat(el.style.left), ey = parseFloat(el.style.top), near = Math.hypot(ex - x, ey - y) < R;
+      el.classList.toggle("lit", near);
+      if (near && used && !SHW.seen[i]) { SHW.seen[i] = 1; el.classList.add("seen"); changed = true; }
+    });
+    if (changed) {
+      [].forEach.call(document.querySelectorAll("#shwFound li[data-f]"), function (li) { var i = +li.getAttribute("data-f"); if (SHW.seen[i] && !li.classList.contains("ok")) { li.classList.add("ok"); li.querySelector("b").textContent = SP[i][2]; } });
+      shwCount(); if (Object.keys(SHW.seen).length === SP.length) { var d = $("shwDone"); d.style.display = "block"; d.classList.add("on"); }
+    }
+  }
+  function setupShow() {
+    var st = $("shwSt"), auto = null, t0 = 0;
+    st.addEventListener("pointermove", function (e) { stopAuto(); shwMove(e.clientX, e.clientY, true); });
+    st.addEventListener("pointerdown", function (e) { stopAuto(); shwMove(e.clientX, e.clientY, true); });
+    function stopAuto() { if (auto) { cancelAnimationFrame(auto); auto = null; } }
+    function run(t) { if (!t0) t0 = t; var r = st.getBoundingClientRect(), k = (t - t0) / 1000; shwMove(r.left + r.width * (.55 + .25 * Math.sin(k * .7)), r.top + r.height * (.45 + .28 * Math.sin(k * 1.1 + 1)), false); auto = requestAnimationFrame(run); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting && !st.classList.contains("used") && !auto && !reduce) { t0 = 0; auto = requestAnimationFrame(run); } else if (!en[0].isIntersecting) stopAuto(); }, { threshold: .3 }).observe(st);
+    addEventListener("resize", placePts);
+  }
+
 
   function barcode(str) { var x = 0, o = ""; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); for (var b = 0; b < 5; b++) { var w = 1 + ((c >> b) & 1) * 2; if ((b + i) % 2 === 0) o += '<rect x="' + x + '" y="0" width="' + w + '" height="58"/>'; x += w + 1.4; } } return '<svg viewBox="0 0 ' + x + ' 58" preserveAspectRatio="none" aria-hidden="true">' + o + "</svg>"; }
   var lastCode = "";
@@ -2112,7 +2213,8 @@ a{color:inherit}
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
     var a = function (k) { return t.getAttribute(k); };
     if (t.hasAttribute("data-view")) return setView(a("data-view"));
-    if (t.hasAttribute("data-ango")) { var gi = +a("data-ango"); if (innerWidth <= 900) { setAn(gi, 1); $("anStage").scrollIntoView({ behavior: "smooth", block: "center" }); return; } var sec = $("features"), pin = sec.querySelector(".an-pin").offsetHeight, span = sec.offsetHeight - pin; scrollTo({ top: sec.getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) + 54) + span * (gi + .35) / AN.length, behavior: "smooth" }); return; }
+    if (t.hasAttribute("data-light") && t.tagName === "BUTTON") return setLight(a("data-light"));
+    if (t.hasAttribute("data-shwc")) return setColor(a("data-shwc"));
     if (t.id === "hsT") { var on = a("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); $("viewer").classList.toggle("hson", on); if (on && S.view !== "front" && S.mode === "photo") setView("front"); renderHS(); return; }
     if (t.id === "fgOpen" || t.id === "cbGuide") { $("conc").classList.toggle("show", $("overview").getBoundingClientRect().bottom < 200); $("conc").classList.remove("open"); return openFg(); }
     if (t.id === "fgX") { $("fg").hidden = true; return; }
@@ -2203,7 +2305,7 @@ a{color:inherit}
   /* scroll: section nav, reel, mobile bar */
   var links = [].slice.call(document.querySelectorAll("#snav a")), raf = 0;
   function onScroll() {
-    raf = 0; reelScroll(); anScroll();
+    raf = 0; reelScroll();
     var vr = $("viewer").getBoundingClientRect(); $("viewer").style.setProperty("--cut", Math.max(0, vr.bottom - innerHeight) + "px");
     var cur = 0; links.forEach(function (l, i) { var s = document.querySelector(l.getAttribute("href")); if (s && !s.hidden && s.getBoundingClientRect().top - 140 <= 0) cur = i; });
     links.forEach(function (l, i) { if (l.classList.contains("on") !== (i === cur)) { l.classList.toggle("on", i === cur); if (i === cur) l.parentNode.scrollTo({ left: l.offsetLeft - 20, behavior: "smooth" }); } });
@@ -2211,13 +2313,13 @@ a{color:inherit}
     $("mbar").classList.toggle("on", sellable() && innerWidth <= 900 && $("cta").getBoundingClientRect().top > innerHeight - 40 || sellable() && innerWidth <= 900 && past);
   }
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
-  addEventListener("resize", function () { sizeReel(); renderHS(); anSize(); });
+  addEventListener("resize", function () { sizeReel(); renderHS(); });
   addEventListener("load", sizeReel);
 
   window.YMM = { color: function () { return colorObj(); }, view: function () { return S.view; }, renderReview: function () {} };
   var qs = new URLSearchParams(location.search).get("state");
   reset(DATA.scenarios[qs] ? qs : DATA.active); restoreUrl();
-  renderAll(); anSize(); countdown(); onScroll(); setupTilt(); intro(); concierge();
+  setupShow(); renderAll(); countdown(); onScroll(); setupTilt(); intro(); concierge();
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) runCluster(); }, { threshold: .45 }).observe($("clu")); else runCluster();
   requestAnimationFrame(renderHS);
 })();
