@@ -887,6 +887,54 @@ a{color:inherit}
 @keyframes anIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:1180px){.pdx .shw-g{grid-template-columns:1fr}.pdx .shw-side{display:grid;grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:900px){.pdx .shw{padding:80px 0}.pdx .shw-in{padding:0 14px}.pdx .shw-h{grid-template-columns:1fr;gap:14px}.pdx .shw-h .kick{margin-bottom:0}.pdx .shw-h p{justify-self:start}.pdx .shw-st{aspect-ratio:4/5}.pdx .shw-side{grid-template-columns:1fr}.pdx .shw-pts .pt .cd{width:170px}}
+
+/* ===== v18: material sample book ===== */
+.pdx .libx{display:flex;gap:10px;height:min(600px,72vh);min-height:460px}
+.pdx .lp{position:relative;flex:1;min-width:0;border-radius:24px;overflow:hidden;background:#111;color:#fff;cursor:pointer;transition:flex 1s cubic-bezier(.7,0,.2,1);isolation:isolate;--lx:50%;--ly:40%}
+.pdx .lp.on{flex:4.2;cursor:default}
+.pdx .lp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1s;transform-origin:var(--hx,50%) var(--hy,50%)}
+.pdx .lp:not(.on) img{filter:grayscale(.55) brightness(.55);transform:scale(1.15)}
+.pdx .lp.hold img{transform:scale(1.45);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.pdx .lp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72));pointer-events:none}
+.pdx .lp::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(380px circle at var(--lx) var(--ly),rgba(255,255,255,.28),rgba(255,255,255,.06) 35%,transparent 60%);mix-blend-mode:soft-light;opacity:0;transition:opacity .5s}
+.pdx .lp.on:hover::after{opacity:1}
+.pdx .lp .vt{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:600 15px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:opacity .4s}
+.pdx .lp .vt small{font:600 11px var(--disp);color:var(--red);margin-bottom:12px;letter-spacing:.12em}
+.pdx .lp.on .vt{opacity:0}
+.pdx .lp .ct{position:absolute;z-index:3;left:34px;right:34px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s var(--ease);pointer-events:none}
+.pdx .lp.on .ct{opacity:1;transform:none;transition-delay:.45s;pointer-events:auto}
+.pdx .lp .ct .n{font:600 12px/1 var(--disp);letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.pdx .lp .ct h3{font:600 clamp(30px,3vw,46px)/.95 var(--disp);text-transform:uppercase;margin:8px 0 10px;letter-spacing:-.01em}
+.pdx .lp .ct p{margin:0;max-width:36ch;font-size:15px;color:rgba(255,255,255,.82)}
+.pdx .stag{position:relative;flex:none;width:200px;background:#f7f4ee;color:#111;border-radius:6px;padding:16px 16px 14px;transform:rotate(2.5deg);box-shadow:0 22px 40px -16px rgba(0,0,0,.7);font-family:var(--ui)}
+.pdx .stag::before{content:"";position:absolute;inset:6px;border:1.2px dashed rgba(0,0,0,.28);border-radius:3px;pointer-events:none}
+.pdx .stag::after{content:"";position:absolute;top:10px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.pdx .stag .tb{font:700 15px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;text-align:center;margin:10px 0 10px}
+.pdx .stag dl{margin:0;display:grid;gap:5px;font-size:11.5px}
+.pdx .stag dl div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(0,0,0,.1);padding-top:5px}
+.pdx .stag dt{color:#777}.pdx .stag dd{margin:0;font-weight:600;text-align:right}
+.pdx .stag .bc{margin-top:8px;height:22px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
+.pdx .feel{position:absolute;z-index:4;top:26px;right:26px;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:7px 16px 7px 7px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:600 12.5px var(--ui);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;opacity:0;transition:opacity .4s;pointer-events:none}
+.pdx .lp.on .feel{opacity:1;pointer-events:auto;transition-delay:.5s}
+.pdx .feel svg{width:30px;height:30px;transform:rotate(-90deg)}
+.pdx .feel circle{fill:none;stroke-width:2.5}.pdx .feel .b{stroke:rgba(255,255,255,.3)}.pdx .feel .f{stroke:#fff;stroke-dasharray:75.4;stroke-dashoffset:75.4}
+.pdx .lp.hold .feel .f{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s linear}
+.pdx .lp .pg{position:absolute;z-index:3;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.15);opacity:0}
+.pdx .lp.on .pg{opacity:1}
+.pdx .lp .pg i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.pdx .lp.on.run .pg i{animation:pgf 6s linear forwards}
+@keyframes pgf{to{transform:scaleX(1)}}
+.pdx .lp .num{position:absolute;z-index:3;top:24px;left:26px;font:600 12px/1 var(--disp);letter-spacing:.14em;color:rgba(255,255,255,.75)}
+@media (max-width:900px){
+  .pdx .libx{flex-direction:column;height:auto;min-height:0}
+  .pdx .lp{flex:none;height:72px;transition:height .9s cubic-bezier(.7,0,.2,1)}
+  .pdx .lp.on{height:520px}
+  .pdx .lp .vt{writing-mode:horizontal-tb;transform:none;left:22px;bottom:auto;top:28px;font-size:16px}
+  .pdx .lp .vt small{margin:0 10px 0 0}
+  .pdx .lp .num{display:none}
+  .pdx .lp .ct{flex-direction:column;align-items:flex-start;left:20px;right:20px;bottom:20px;gap:14px}
+  .pdx .stag{width:180px;transform:rotate(-2deg)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -1022,7 +1070,7 @@ a{color:inherit}
   <section class="sec lib" aria-labelledby="libH" style="padding-top:110px">
     <div class="wrap">
       <div class="sh rv-in"><div><div class="kick">Up close</div><h2 id="libH">Touch, stitch <em>&amp; grip</em></h2></div><p id="featP"></p></div>
-      <div class="libr" id="bento"></div>
+      <div class="libx" id="bento" role="tablist" aria-label="Material details"></div>
     </div>
   </section>
 
@@ -1912,8 +1960,16 @@ a{color:inherit}
   function renderBento() {
     var c = colorObj();
     $("featP").textContent = "Four details you can see and feel, shown on " + c.name + ".";
-    var card = function (cr, shared, gi, t, d) { return '<div class="bt card rv-in tilt" data-cursor="View" data-gi="' + GAL.map(function (g) { return g[0]; }).indexOf(gi) + '"><div class="im"><img src="img/crop/' + (shared ? "black" : c.slug) + "-" + cr + '.webp" alt="' + esc(t) + '" loading="lazy"></div><div class="cp"><b>' + esc(t) + "</b><span>" + esc(d) + "</span></div></div>"; };
-    $("bento").innerHTML = card("lux", 0, "006", "Feel the difference", "Soft eco-leather that changes how the cabin looks and feels.") + card("zip", 0, "005", "Full surround fit", "Quick zip, buckle system and rear pocket storage.") + card("buckle", 1, "008", "Quick-fit buckle", "A dual-buckle system: pull, secure, and it holds tight.") + card("pet", 0, "011", "Pet and child friendly", "Scratch and stain resistant, and easy to wipe clean.");
+    var LIB = [["lux", 0, "006", "Feel the difference", "Soft eco-leather that changes how the cabin looks and feels.", [["Material", "Eco-leather"], ["Surface", "Diamond perforated"], ["Finish", c.name]]],
+      ["zip", 0, "005", "Full surround fit", "Quick zip, buckle system and rear pocket storage, wrapped edge to edge.", [["Closure", "Quick zip"], ["Hold", "Buckle system"], ["Extra", "Rear pocket"]]],
+      ["buckle", 1, "008", "Quick-fit buckle", "A dual-buckle system: pull, secure, and it holds tight.", [["System", "Dual buckle"], ["Install", "Pull & secure"], ["Grip", "Silicone backing"]]],
+      ["pet", 0, "011", "Pet and child friendly", "Scratch and stain resistant, and easy to wipe clean.", [["Scratch", "Resistant"], ["Stains", "Resistant"], ["Care", "Wipe clean"]]]];
+    var li = S.libI || 0;
+    $("bento").innerHTML = LIB.map(function (k, i) {
+      return '<div class="lp' + (i === li ? " on" : "") + '" data-lp="' + i + '" role="tab" tabindex="0" aria-selected="' + (i === li) + '" aria-label="' + esc(k[3]) + '"><img src="img/crop/' + (k[1] ? "black" : c.slug) + "-" + k[0] + '.webp" alt="' + esc(k[3]) + '" loading="lazy" draggable="false"><span class="pg"><i></i></span><span class="num">0' + (i + 1) + '</span><span class="vt"><small>0' + (i + 1) + "</small>" + esc(k[3]) + '</span>' +
+        '<button type="button" class="feel" data-feel="' + i + '" aria-label="Hold to see the texture up close"><svg viewBox="0 0 30 30"><circle class="b" cx="15" cy="15" r="12"/><circle class="f" cx="15" cy="15" r="12"/></svg>Hold to feel</button>' +
+        '<div class="ct"><div><div class="n">0' + (i + 1) + " / 0" + LIB.length + "</div><h3>" + esc(k[3]) + "</h3><p>" + esc(k[4]) + '</p></div><div class="stag" aria-hidden="true"><div class="tb">SCS · No. 0' + (i + 1) + "</div><dl>" + k[5].map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + '</dl><div class="bc"></div></div></div></div>';
+    }).join("");
     renderShow();
     setupReveal();
   }
@@ -2208,6 +2264,40 @@ a{color:inherit}
     if (on) { if (!f.src) { f.src = "https://cdn.shopify.com/videos/c/o/v/" + v.id + ".mp4"; $("filmBg").src = "img/vid/vp1.webp"; f.poster = "img/vid/vp1.webp"; } var p = f.play(); if (p && p.catch) p.catch(function () {}); } else f.pause();
   }
 
+
+  /* ---------- sample book ---------- */
+  var libT = null, libVis = false, libHover = false;
+  function setLib(i) {
+    S.libI = i;
+    [].forEach.call(document.querySelectorAll("#bento .lp"), function (p, j) { var on = j === i; p.classList.toggle("on", on); p.setAttribute("aria-selected", on); p.classList.remove("run"); });
+    libRun();
+  }
+  function libRun() {
+    clearTimeout(libT); var p = document.querySelector("#bento .lp.on"); if (!p) return;
+    if (!libVis || libHover || reduce) return;
+    void p.offsetWidth; p.classList.add("run");
+    libT = setTimeout(function () { setLib(((S.libI || 0) + 1) % 4); }, 6000);
+  }
+  function setupLib() {
+    var box = $("bento");
+    box.addEventListener("mouseenter", function () { libHover = true; clearTimeout(libT); [].forEach.call(box.querySelectorAll(".lp"), function (p) { p.classList.remove("run"); }); });
+    box.addEventListener("mouseleave", function () { libHover = false; libRun(); });
+    box.addEventListener("mousemove", function (e) { var p = e.target.closest(".lp.on"); if (!p) return; var r = p.getBoundingClientRect(); p.style.setProperty("--lx", (e.clientX - r.left) + "px"); p.style.setProperty("--ly", (e.clientY - r.top) + "px"); });
+    box.addEventListener("click", function (e) { var p = e.target.closest(".lp"); if (!p || e.target.closest(".feel")) return; var i = +p.getAttribute("data-lp"); if (i !== S.libI) setLib(i); });
+    box.addEventListener("keydown", function (e) { var p = e.target.closest(".lp"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setLib(+p.getAttribute("data-lp")); } });
+    if (fine) box.addEventListener("mouseover", function (e) { var p = e.target.closest(".lp"); if (p && !p.classList.contains("on")) { clearTimeout(box._h); box._h = setTimeout(function () { setLib(+p.getAttribute("data-lp")); }, 260); } });
+    var hold = null;
+    box.addEventListener("pointerdown", function (e) {
+      var b = e.target.closest(".feel"); if (!b) return; e.preventDefault(); var p = b.closest(".lp"), r = p.getBoundingClientRect();
+      p.style.setProperty("--hx", "50%"); p.style.setProperty("--hy", "55%"); p.classList.add("hold"); hold = p;
+      try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (er) {}
+    });
+    var up = function () { if (hold) { hold.classList.remove("hold"); hold = null; } };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    box.addEventListener("contextmenu", function (e) { if (e.target.closest(".feel")) e.preventDefault(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { libVis = en[0].isIntersecting; if (libVis) libRun(); else clearTimeout(libT); }, { threshold: .4 }).observe(box);
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
@@ -2319,7 +2409,7 @@ a{color:inherit}
   window.YMM = { color: function () { return colorObj(); }, view: function () { return S.view; }, renderReview: function () {} };
   var qs = new URLSearchParams(location.search).get("state");
   reset(DATA.scenarios[qs] ? qs : DATA.active); restoreUrl();
-  setupShow(); renderAll(); countdown(); onScroll(); setupTilt(); intro(); concierge();
+  setupShow(); setupLib(); renderAll(); countdown(); onScroll(); setupTilt(); intro(); concierge();
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) runCluster(); }, { threshold: .45 }).observe($("clu")); else runCluster();
   requestAnimationFrame(renderHS);
 })();
