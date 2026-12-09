@@ -1087,6 +1087,28 @@ a{color:inherit}
 .pdx .fnotes li i{font:600 11px var(--disp);font-style:normal;letter-spacing:.14em;color:var(--red)}
 @media (max-width:1100px){.pdx .fx{grid-template-columns:1fr}.pdx .fnotes{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.pdx .bp{padding:16px}.pdx .bp-f{flex-direction:column;align-items:flex-start}.pdx .fnotes{grid-template-columns:1fr}.pdx .stamp{width:96px;height:96px;font-size:9px}.pdx .stamp b{font-size:15px}}
+
+/* ===== v22: drawing refinements ===== */
+.pdx .bp .zn .s{fill:#fff;stroke-width:1.1}
+.pdx .bp .body{stroke-width:1.3}
+.pdx .bp .zn.on .s{fill:rgba(237,27,52,.08);stroke-width:1.4}
+.pdx .bp-f{align-items:flex-end}
+.pdx .bp-f .leg{flex-direction:column;align-items:flex-start;gap:8px}
+.pdx .tblk{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--ink);font:600 10px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;background:#fff}
+.pdx .tblk div{padding:6px 10px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);min-width:84px}
+.pdx .tblk div:nth-child(3n){border-right:0}.pdx .tblk div:nth-child(n+4){border-bottom:0}
+.pdx .tblk span{display:block;color:var(--mute);font-size:8.5px;text-transform:uppercase;letter-spacing:.12em}
+.pdx .tblk b{display:block;color:var(--ink);margin-top:2px;white-space:nowrap}
+.pdx .stamp{display:none}
+.pdx .seal{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--paper);color:#9a9a9a;transition:all .6s var(--ease)}
+.pdx .seal svg{width:44px;height:44px;flex:none}
+.pdx .seal span{font:600 14px/1.2 var(--ui);color:var(--mute)}
+.pdx .seal small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+.pdx .fv.ok .seal{color:var(--ok);background:rgba(23,130,74,.07)}
+.pdx .fv.ok .seal span{color:var(--ink)}
+.pdx .fv.ok .seal svg{animation:sealIn .7s var(--ease)}
+@keyframes sealIn{from{transform:scale(.6) rotate(-30deg);opacity:.3}to{transform:none;opacity:1}}
+@media (max-width:900px){.pdx .bp-f{flex-direction:column;align-items:stretch}.pdx .tblk{grid-template-columns:repeat(2,1fr)}.pdx .tblk div:nth-child(3n){border-right:1px solid var(--line2)}.pdx .tblk div:nth-child(2n){border-right:0}.pdx .tblk div{border-bottom:1px solid var(--line2)!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -2178,29 +2200,40 @@ a{color:inherit}
     var st = setupObj(), c = colorObj(), v = S.v, z = st ? st.zones : [];
     var split = /60\/40/.test(v.rear || ""), front = z.indexOf("front") > -1, rear = z.indexOf("rear") > -1;
     // ---------- cabin drawing (top view, not to scale)
-    var seat = function (x, y, w, h, r) { var q = ""; for (var i = 1; i < 4; i++) q += '<line class="q" x1="' + (x + 6) + '" y1="' + (y + h * i / 4) + '" x2="' + (x + w - 6) + '" y2="' + (y + h * i / 4) + '"/>'; return '<rect class="s" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '"/>' + q; };
-    var tag = function (x, y, t) { return '<g class="tg"><rect x="' + (x - 34) + '" y="' + (y - 11) + '" width="68" height="18" rx="9" fill="#ED1B34"/><text x="' + x + '" y="' + (y + 2) + '" text-anchor="middle" style="font:700 9px ui-monospace,Menlo,monospace;fill:#fff;letter-spacing:.06em">' + t + "</text></g>"; };
-    var fz = '<g class="zn' + (front ? " on" : "") + '" data-zone="front" role="button" tabindex="0" aria-label="Front seats">' + seat(250, 92, 92, 106, 16) + seat(250, 222, 92, 106, 16) + '<rect class="s" x="356" y="100" width="20" height="90" rx="8" style="opacity:.9"/><rect class="s" x="356" y="230" width="20" height="90" rx="8" style="opacity:.9"/>' + tag(296, 70, "FRONT") + "</g>";
-    var rz = '<g class="zn' + (rear ? " on" : "") + '" data-zone="rear" role="button" tabindex="0" aria-label="Rear seats">' + (split ? seat(430, 92, 100, 140, 16) + seat(430, 236, 100, 92, 16) : seat(430, 92, 100, 236, 16)) + '<rect class="s" x="540" y="100" width="22" height="220" rx="9" style="opacity:.9"/>' + tag(480, 70, "REAR") + "</g>";
-    var svg = '<svg class="dw" viewBox="0 0 760 420" aria-label="Top view of the ' + esc(vName()) + ' cabin">' +
-      '<path class="body" d="M70 210 C70 110 120 60 210 50 L600 50 C670 52 700 100 702 210 C700 320 670 368 600 370 L210 370 C120 360 70 310 70 210 Z"/>' +
-      '<path class="thin" d="M170 70 C140 120 140 300 170 350 M640 75 C660 130 660 290 640 345 M230 50 L230 370 M410 50 L410 370"/>' +
-      '<rect class="thin" x="178" y="150" width="40" height="120" rx="8"/><circle class="thin" cx="198" cy="140" r="0"/>' +
+    // bucket seat, top view, front of vehicle to the left: cushion, backrest, headrest
+    var bucket = function (x, y, lab) { return '<path class="s" d="M' + x + " " + (y + 6) + "q0-6 6-6h48q6 0 6 6v58q0 6-6 6h-48q-6 0-6-6z" + '"/><path class="s" d="M' + (x + 62) + " " + (y - 2) + "q0-4 4-4h12q6 0 6 6v66q0 6-6 6h-12q-4 0-4-4z" + '"/><rect class="s" x="' + (x + 88) + '" y="' + (y + 18) + '" width="9" height="34" rx="3"/><path class="q" d="M' + (x + 10) + " " + (y + 14) + "h40M" + (x + 10) + " " + (y + 35) + "h40M" + (x + 10) + " " + (y + 56) + 'h40"/><text class="dimt" x="' + (x + 30) + '" y="' + (y + 39) + '" text-anchor="middle">' + lab + "</text>"; };
+    var bench = function (x, y, h, lab) { return '<path class="s" d="M' + x + " " + (y + 6) + "q0-6 6-6h44q6 0 6 6v" + (h - 12) + "q0 6-6 6h-44q-6 0-6-6z" + '"/><path class="s" d="M' + (x + 58) + " " + (y + 2) + "q0-4 4-4h12q6 0 6 6v" + (h - 8) + "q0 6-6 6h-12q-4 0-4-4z" + '"/><path class="q" d="M' + (x + 10) + " " + (y + h * .3) + "h36M" + (x + 10) + " " + (y + h * .7) + 'h36"/><text class="dimt" x="' + (x + 28) + '" y="' + (y + h / 2 + 3) + '" text-anchor="middle">' + lab + "</text>"; };
+    var tag = function (x, y, t) { return '<g class="tg"><rect x="' + (x - 30) + '" y="' + (y - 10) + '" width="60" height="17" rx="3" fill="#ED1B34"/><text x="' + x + '" y="' + (y + 2) + '" text-anchor="middle" style="font:700 8.5px ui-monospace,Menlo,monospace;fill:#fff;letter-spacing:.08em">' + t + "</text></g>"; };
+    var fz = '<g class="zn' + (front ? " on" : "") + '" data-zone="front" role="button" tabindex="0" aria-label="Front seats"><rect x="250" y="84" width="112" height="244" fill="transparent"/>' + bucket(262, 112, "A") + bucket(262, 238, "B") + tag(310, 92, "COVERED") + "</g>";
+    var rz = '<g class="zn' + (rear ? " on" : "") + '" data-zone="rear" role="button" tabindex="0" aria-label="Rear seats"><rect x="444" y="84" width="104" height="244" fill="transparent"/>' + (split ? bench(452, 112, 118, "C · 60") + bench(452, 236, 84, "D · 40") : bench(452, 112, 208, "C")) + tag(492, 92, "COVERED") + "</g>";
+    var bal = function (x, y, tx, ty, t) { return '<line class="dim" x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '"/><circle cx="' + tx + '" cy="' + ty + '" r="9" fill="#fbfaf7" stroke="#0b0b0c" stroke-width=".9"/><text class="dimt" x="' + tx + '" y="' + (ty + 3) + '" text-anchor="middle">' + t + "</text>"; };
+    var svg = '<svg class="dw" viewBox="0 0 760 430" aria-label="Top view of the ' + esc(vName()) + ' cabin">' +
+      // wheels
+      '<rect x="138" y="36" width="70" height="20" rx="6" fill="#0b0b0c"/><rect x="138" y="364" width="70" height="20" rx="6" fill="#0b0b0c"/><rect x="560" y="36" width="70" height="20" rx="6" fill="#0b0b0c"/><rect x="560" y="364" width="70" height="20" rx="6" fill="#0b0b0c"/>' +
+      // body
+      '<path class="body" d="M48 210 C48 120 66 72 120 58 C180 46 260 46 330 46 L560 46 C640 46 700 58 716 100 C726 130 728 170 728 210 C728 250 726 290 716 320 C700 362 640 374 560 374 L330 374 C260 374 180 374 120 362 C66 348 48 300 48 210 Z"/>' +
+      // glass
+      '<path class="thin" d="M196 70 C178 120 178 300 196 350 L236 340 C224 290 224 130 236 80 Z" style="fill:rgba(11,11,12,.04)"/><path class="thin" d="M640 76 C656 130 656 290 640 344 L610 336 C620 290 620 130 610 84 Z" style="fill:rgba(11,11,12,.04)"/>' +
+      // mirrors, pillars, doors, console
+      '<path class="body" d="M238 46 l-14 -16 h22 l6 16 M238 374 l-14 16 h22 l6 -16" style="stroke-width:1.2"/><path class="thin" d="M236 80 L604 80 M236 340 L604 340 M430 46 L430 80 M430 340 L430 374 M86 150 L86 270"/>' +
+      '<rect class="thin" x="200" y="188" width="54" height="44" rx="6"/><rect class="thin" x="366" y="176" width="52" height="68" rx="8"/>' +
       fz + rz +
-      '<g class="dim"><line x1="250" y1="392" x2="342" y2="392"/><line x1="250" y1="386" x2="250" y2="398"/><line x1="342" y1="386" x2="342" y2="398"/><line x1="430" y1="392" x2="530" y2="392"/><line x1="430" y1="386" x2="430" y2="398"/><line x1="530" y1="386" x2="530" y2="398"/></g>' +
-      '<text class="dimt" x="296" y="410" text-anchor="middle">A / B</text><text class="dimt" x="480" y="410" text-anchor="middle">' + (split ? "C 60 · D 40" : "C BENCH") + "</text>" +
-      '<text class="lab" x="160" y="214" text-anchor="middle" transform="rotate(-90 160 214)">FRONT OF VEHICLE</text>' +
-      '<text class="dimt" x="296" y="148" text-anchor="middle">A</text><text class="dimt" x="296" y="278" text-anchor="middle">B</text><text class="dimt" x="480" y="' + (split ? 165 : 214) + '" text-anchor="middle">C</text>' + (split ? '<text class="dimt" x="480" y="286" text-anchor="middle">D</text>' : "") +
+      // balloons
+      bal(311, 312, 311, 404, "1") + bal(492, 324, 492, 404, "2") + bal(227, 234, 227, 404, "0") +
+      '<text class="dimt" x="227" y="426" text-anchor="middle" style="opacity:.7">DASH</text><text class="dimt" x="311" y="426" text-anchor="middle" style="opacity:.7">ROW 1</text><text class="dimt" x="492" y="426" text-anchor="middle" style="opacity:.7">ROW 2</text>' +
+      '<g class="dim"><line x1="40" y1="20" x2="736" y2="20"/><line x1="40" y1="14" x2="40" y2="26"/><line x1="736" y1="14" x2="736" y2="26"/></g><text class="dimt" x="388" y="14" text-anchor="middle">' + esc((v.body || "Vehicle").toUpperCase()) + " · " + (v.seats || "—") + ' SEATS</text>' +
+      '<path d="M18 210 l14 -8 v16 z" fill="#0b0b0c"/><text class="lab" x="12" y="236" style="font-size:8px">FWD</text>' +
       "</svg>";
+    var tb = '<div class="tblk"><div><span>Project</span><b>Seat cover pattern</b></div><div><span>Vehicle</span><b>' + esc(vName()) + "</b></div><div><span>Pattern no.</span><b>" + esc(st ? st.partNo : "—") + '</b></div><div><span>Scale</span><b>NTS</b></div><div><span>Sheet</span><b>1 / 1</b></div><div><span>Date</span><b>' + new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }) + "</b></div></div>";
     $("bp").innerHTML = '<div class="bp-h"><span><b>' + esc(vName()) + " · " + esc(v.body || "") + "</b>Cabin plan · top view · not to scale</span><span style=\"text-align:right\"><b>DWG " + esc((v.id || "").toUpperCase().slice(0, 18)) + "</b>Rev. " + new Date().getFullYear() + "</span></div>" + svg +
-      '<div class="bp-f"><span class="leg"><span><i></i>Not covered</span><span><i class="r"></i>Covered by your set</span></span><span class="cut">' + (st ? "Cut list: " + esc(st.components.split("+").join(" · ")) : "Tap a row to choose your seats") + "</span></div>";
+      '<div class="bp-f"><span class="leg"><span><i></i>Not covered</span><span><i class="r"></i>Covered by your set</span><span class="cut">' + (st ? "Cut list: " + esc(st.components.split("+").join(" · ")) : "Tap a seat row to choose") + "</span></span>" + tb + "</div>";
     // ---------- verification
     var steps = [["Vehicle matched", vName(), true], ["Trim", S.sc.trims.length ? (S.trim || "") : "All trims", !S.sc.trims.length || !!S.trim, "g-trim"], ["Seats", st ? st.label : "", !!st, "g-seat"], ["Colour", c.name, true], ["Pattern assigned", st ? st.partNo : "", !!st && missing().length === 0]];
     var ok = steps.every(function (x) { return x[2]; });
     el.className = "fv" + (ok ? " ok" : "");
     el.innerHTML = '<div class="k">Fit verification</div><h3>' + (ok ? "Ready to cut" : "Almost there") + "</h3><ol>" + steps.map(function (x, i) { return '<li class="' + (x[2] ? "ok" : "pend") + '"><i>' + (x[2] ? "✓" : i + 1) + "</i><span><b>" + x[0] + '</b></span><span class="v">' + (x[2] ? esc(x[1]) : x[3] ? '<button type="button" data-goto="' + x[3] + '">Choose</button>' : "Pending") + "</span></li>"; }).join("") + "</ol>" +
       '<div class="code"><span><small>Pattern no.</small><b>' + esc(st ? st.partNo : "—") + "</b></span>" + (st ? barcode(st.partNo + vName()) : "") + "</div>" +
-      '<div class="stamp" aria-hidden="true"><span>Fit<b>Verified</b>' + esc(String(v.year)) + " " + esc(v.make) + "</span></div>";
+      '<div class="seal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.6"/><circle cx="32" cy="32" r="24" fill="currentColor"/><path d="M22 32.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fit verified<small>' + esc(vName()) + "</small></span></div>";
     $("whyL").innerHTML = [["Seams in the right place", "Stitch lines follow the shape of your " + v.model + " seats, so nothing bunches or slides."], ["Airbags keep working", "Built to work with seat-mounted side airbags."], ["Everything still works", (v.rear ? "The " + v.rear + " still folds; " : "") + "headrests, armrests and seat controls stay usable."], ["Backed by a guarantee", "If it does not fit the vehicle on this page, we make it right."]].map(function (x, i) { return "<li><i>0" + (i + 1) + "</i><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>"; }).join("");
   }
   function zoneClick(zn) {
