@@ -1033,6 +1033,60 @@ a{color:inherit}
 .pdx .slip .sv{opacity:1;background:transparent;color:var(--ok);border:1px solid rgba(23,130,74,.35);font-weight:700}
 @media (max-width:1180px){.pdx .ubx{grid-template-columns:1fr}.pdx .slip{position:static}}
 @media (max-width:760px){.pdx .kn{grid-template-columns:1fr 1fr}.pdx .kt.main{grid-column:span 2;grid-row:auto}.pdx .kt.main .im{min-height:300px}.pdx .kt .im{min-height:160px}.pdx .kt .cp{flex-direction:column;align-items:flex-start}.pdx .kt .cp .pr{text-align:left}}
+
+/* ===== v21: fitment drawing + verification ===== */
+.pdx .fx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:14px;align-items:stretch}
+.pdx .bp{position:relative;background:#fbfaf7;border-radius:22px;box-shadow:0 0 0 1px var(--line);overflow:hidden;padding:22px 26px 18px;background-image:linear-gradient(rgba(11,11,12,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,12,.045) 1px,transparent 1px),linear-gradient(rgba(11,11,12,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,12,.02) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.pdx .bp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pdx .bp-h b{display:block;color:var(--ink);font-size:12px}
+.pdx .bp svg.dw{display:block;width:100%;height:auto;margin:8px 0 6px}
+.pdx .bp .body{fill:none;stroke:var(--ink);stroke-width:1.4}
+.pdx .bp .thin{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.45}
+.pdx .bp .dim{stroke:var(--ink);stroke-width:.8;opacity:.6}
+.pdx .bp .dimt{font:600 9px ui-monospace,Menlo,monospace;fill:var(--ink2);letter-spacing:.06em}
+.pdx .bp .lab{font:600 10px ui-monospace,Menlo,monospace;fill:var(--ink);letter-spacing:.08em}
+.pdx .bp .zn{cursor:pointer}
+.pdx .bp .zn .s{fill:#fff;stroke:var(--ink);stroke-width:1.3;transition:fill .5s var(--ease),stroke .4s}
+.pdx .bp .zn .q{fill:none;stroke:var(--ink);stroke-width:.6;opacity:.3}
+.pdx .bp .zn:hover .s{fill:#efece6}
+.pdx .bp .zn.on .s{fill:rgba(237,27,52,.1);stroke:var(--red);stroke-width:1.8}
+.pdx .bp .zn.on .q{stroke:var(--red);opacity:.6}
+.pdx .bp .zn .tg{opacity:0;transition:opacity .4s}
+.pdx .bp .zn.on .tg{opacity:1}
+.pdx .bp .lead{stroke:var(--red);stroke-width:1;stroke-dasharray:3 3;opacity:0;transition:opacity .4s}
+.pdx .bp .zn.on .lead{opacity:1}
+.pdx .bp-f{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--mute)}
+.pdx .bp-f .leg{display:flex;gap:16px;align-items:center}
+.pdx .bp-f .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.3px solid var(--ink);background:#fff}
+.pdx .bp-f .leg i.r{border-color:var(--red);background:rgba(237,27,52,.12)}
+.pdx .bp-f .cut{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--ink);letter-spacing:.04em}
+.pdx .fv{position:relative;background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:26px 26px 24px;display:flex;flex-direction:column;overflow:hidden}
+.pdx .fv .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pdx .fv h3{font:600 26px/1.05 var(--disp);text-transform:uppercase;margin:8px 0 18px}
+.pdx .fv ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pdx .fv li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.pdx .fv li i{width:22px;height:22px;border-radius:50%;border:1.4px dashed var(--line2);display:grid;place-items:center;font-style:normal;font-size:11px;transition:all .4s}
+.pdx .fv li.ok i{border:0;background:var(--ink);color:#fff}
+.pdx .fv li b{display:block;font-weight:600}.pdx .fv li small{color:var(--mute);font-size:12.5px}
+.pdx .fv li .v{font:600 12px ui-monospace,Menlo,monospace;text-align:right;color:var(--ink2)}
+.pdx .fv li.pend .v{color:var(--red)}
+.pdx .fv li.pend button{border:0;background:none;padding:0;color:var(--red);font:600 12px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pdx .fv .code{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.pdx .fv .code b{display:block;font:700 30px/1 var(--disp);letter-spacing:.04em}
+.pdx .fv .code small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.pdx .fv .code svg{width:120px;height:40px}
+.pdx .stamp{position:absolute;right:30px;bottom:96px;width:124px;height:124px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:700 11px/1.15 var(--disp);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-14deg) scale(1.8);opacity:0;mix-blend-mode:multiply;pointer-events:none}
+.pdx .stamp::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.2px solid var(--red)}
+.pdx .stamp b{display:block;font-size:20px;letter-spacing:.06em;margin:3px 0}
+.pdx .stamp{background-image:radial-gradient(circle at 30% 40%,transparent 0 2px,rgba(255,255,255,.55) 2.5px,transparent 3px),radial-gradient(circle at 70% 70%,transparent 0 1.5px,rgba(255,255,255,.5) 2px,transparent 2.5px);background-size:17px 13px,23px 19px}
+.pdx .fv.ok .stamp{animation:slam .55s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-14deg) scale(1.8)}60%{opacity:.95;transform:rotate(-14deg) scale(.94)}100%{opacity:.9;transform:rotate(-14deg) scale(1)}}
+.pdx .fnotes{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pdx .fnotes li{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:18px 20px;font-size:13.5px;color:var(--ink2)}
+.pdx .fnotes li b{display:block;color:var(--ink);font-size:14.5px;margin:8px 0 4px}
+.pdx .fnotes li i{font:600 11px var(--disp);font-style:normal;letter-spacing:.14em;color:var(--red)}
+@media (max-width:1100px){.pdx .fx{grid-template-columns:1fr}.pdx .fnotes{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.pdx .bp{padding:16px}.pdx .bp-f{flex-direction:column;align-items:flex-start}.pdx .fnotes{grid-template-columns:1fr}.pdx .stamp{width:96px;height:96px;font-size:9px}.pdx .stamp b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -1183,11 +1237,12 @@ a{color:inherit}
   <!-- ================= FITMENT ================= -->
   <section class="sec" id="fitment" aria-labelledby="fitH" style="padding-top:0">
     <div class="wrap">
-      <div class="sh rv-in"><div><div class="kick">Fitment</div><h2 id="fitH">Your fit, <em>on paper</em></h2></div><p>Every set is matched to a pattern number for your exact seats. Pick your trim and seats above and it fills in here.</p></div>
-      <div class="spec">
-        <div class="pass rv-in" id="pass"></div>
-        <div class="why rv-in"><h3>Why the fit matters</h3><ul id="whyL"></ul></div>
+      <div class="sh rv-in"><div><div class="kick">Fitment</div><h2 id="fitH">Your fit, <em>on paper</em></h2></div><p>The cabin drawing for your vehicle, with the pieces we cut for it. Tap the seats on the drawing to choose what you cover.</p></div>
+      <div class="fx">
+        <div class="bp rv-in" id="bp"></div>
+        <div class="fv rv-in" id="pass"></div>
       </div>
+      <ol class="fnotes" id="whyL"></ol>
     </div>
   </section>
 
@@ -2120,14 +2175,41 @@ a{color:inherit}
   var lastCode = "";
   function renderPass() {
     var el = $("pass"); $("fitment").hidden = !sellable(); if (!sellable()) return;
-    var st = setupObj(), c = colorObj(), v = S.v, code = st ? st.partNo : "—";
-    var row = function (k, val, p) { return "<div><dt>" + k + "</dt><dd" + (p ? ' class="pend"' : "") + ">" + esc(val) + "</dd></div>"; };
-    el.innerHTML = '<div class="l"><div class="k">Fitment passport</div><div class="v">' + esc(vName()) + "</div><dl>" + row("Body", v.body || "—") + row("Front", v.front || "—") + row("Rear", v.rear || "—") +
-      row("Trim", S.sc.trims.length ? (S.trim || "Choose trim") : "All trims", S.sc.trims.length && !S.trim) + row("Seats", st ? st.label : "Choose seats", !st) + row("Colour", c.name) + "</dl></div>" +
-      '<div class="r"><div class="k">' + (st ? "Pattern no." : "Pattern") + '</div><div class="code">' + esc(code) + "</div>" + (st ? barcode(code + vName()) : "") + "<small>" + (st ? "Assigned to your set. " + (S.sc.leadTime ? esc(S.sc.leadTime) + "." : "Ships by " + shipBy() + ".") : "Choose your seats and your exact pattern number appears here.") + "</small></div>";
-    if (st && code !== lastCode) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } lastCode = st ? code : "";
-    $("whyL").innerHTML = [["Seams in the right place", "Stitch lines follow the shape of your " + v.model + " seats, so nothing bunches or slides."], ["Airbags keep working", "Built to work with seat-mounted side airbags."], ["Everything still works", (v.rear ? "The " + v.rear + " still folds, " : "") + "headrests, armrests and seat controls stay usable."], ["Backed by a guarantee", "If it does not fit the vehicle on this page, we make it right."]].map(function (x, i) { return "<li><i>" + (i + 1) + "</i><span><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</span></li>"; }).join("");
+    var st = setupObj(), c = colorObj(), v = S.v, z = st ? st.zones : [];
+    var split = /60\/40/.test(v.rear || ""), front = z.indexOf("front") > -1, rear = z.indexOf("rear") > -1;
+    // ---------- cabin drawing (top view, not to scale)
+    var seat = function (x, y, w, h, r) { var q = ""; for (var i = 1; i < 4; i++) q += '<line class="q" x1="' + (x + 6) + '" y1="' + (y + h * i / 4) + '" x2="' + (x + w - 6) + '" y2="' + (y + h * i / 4) + '"/>'; return '<rect class="s" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '"/>' + q; };
+    var tag = function (x, y, t) { return '<g class="tg"><rect x="' + (x - 34) + '" y="' + (y - 11) + '" width="68" height="18" rx="9" fill="#ED1B34"/><text x="' + x + '" y="' + (y + 2) + '" text-anchor="middle" style="font:700 9px ui-monospace,Menlo,monospace;fill:#fff;letter-spacing:.06em">' + t + "</text></g>"; };
+    var fz = '<g class="zn' + (front ? " on" : "") + '" data-zone="front" role="button" tabindex="0" aria-label="Front seats">' + seat(250, 92, 92, 106, 16) + seat(250, 222, 92, 106, 16) + '<rect class="s" x="356" y="100" width="20" height="90" rx="8" style="opacity:.9"/><rect class="s" x="356" y="230" width="20" height="90" rx="8" style="opacity:.9"/>' + tag(296, 70, "FRONT") + "</g>";
+    var rz = '<g class="zn' + (rear ? " on" : "") + '" data-zone="rear" role="button" tabindex="0" aria-label="Rear seats">' + (split ? seat(430, 92, 100, 140, 16) + seat(430, 236, 100, 92, 16) : seat(430, 92, 100, 236, 16)) + '<rect class="s" x="540" y="100" width="22" height="220" rx="9" style="opacity:.9"/>' + tag(480, 70, "REAR") + "</g>";
+    var svg = '<svg class="dw" viewBox="0 0 760 420" aria-label="Top view of the ' + esc(vName()) + ' cabin">' +
+      '<path class="body" d="M70 210 C70 110 120 60 210 50 L600 50 C670 52 700 100 702 210 C700 320 670 368 600 370 L210 370 C120 360 70 310 70 210 Z"/>' +
+      '<path class="thin" d="M170 70 C140 120 140 300 170 350 M640 75 C660 130 660 290 640 345 M230 50 L230 370 M410 50 L410 370"/>' +
+      '<rect class="thin" x="178" y="150" width="40" height="120" rx="8"/><circle class="thin" cx="198" cy="140" r="0"/>' +
+      fz + rz +
+      '<g class="dim"><line x1="250" y1="392" x2="342" y2="392"/><line x1="250" y1="386" x2="250" y2="398"/><line x1="342" y1="386" x2="342" y2="398"/><line x1="430" y1="392" x2="530" y2="392"/><line x1="430" y1="386" x2="430" y2="398"/><line x1="530" y1="386" x2="530" y2="398"/></g>' +
+      '<text class="dimt" x="296" y="410" text-anchor="middle">A / B</text><text class="dimt" x="480" y="410" text-anchor="middle">' + (split ? "C 60 · D 40" : "C BENCH") + "</text>" +
+      '<text class="lab" x="160" y="214" text-anchor="middle" transform="rotate(-90 160 214)">FRONT OF VEHICLE</text>' +
+      '<text class="dimt" x="296" y="148" text-anchor="middle">A</text><text class="dimt" x="296" y="278" text-anchor="middle">B</text><text class="dimt" x="480" y="' + (split ? 165 : 214) + '" text-anchor="middle">C</text>' + (split ? '<text class="dimt" x="480" y="286" text-anchor="middle">D</text>' : "") +
+      "</svg>";
+    $("bp").innerHTML = '<div class="bp-h"><span><b>' + esc(vName()) + " · " + esc(v.body || "") + "</b>Cabin plan · top view · not to scale</span><span style=\"text-align:right\"><b>DWG " + esc((v.id || "").toUpperCase().slice(0, 18)) + "</b>Rev. " + new Date().getFullYear() + "</span></div>" + svg +
+      '<div class="bp-f"><span class="leg"><span><i></i>Not covered</span><span><i class="r"></i>Covered by your set</span></span><span class="cut">' + (st ? "Cut list: " + esc(st.components.split("+").join(" · ")) : "Tap a row to choose your seats") + "</span></div>";
+    // ---------- verification
+    var steps = [["Vehicle matched", vName(), true], ["Trim", S.sc.trims.length ? (S.trim || "") : "All trims", !S.sc.trims.length || !!S.trim, "g-trim"], ["Seats", st ? st.label : "", !!st, "g-seat"], ["Colour", c.name, true], ["Pattern assigned", st ? st.partNo : "", !!st && missing().length === 0]];
+    var ok = steps.every(function (x) { return x[2]; });
+    el.className = "fv" + (ok ? " ok" : "");
+    el.innerHTML = '<div class="k">Fit verification</div><h3>' + (ok ? "Ready to cut" : "Almost there") + "</h3><ol>" + steps.map(function (x, i) { return '<li class="' + (x[2] ? "ok" : "pend") + '"><i>' + (x[2] ? "✓" : i + 1) + "</i><span><b>" + x[0] + '</b></span><span class="v">' + (x[2] ? esc(x[1]) : x[3] ? '<button type="button" data-goto="' + x[3] + '">Choose</button>' : "Pending") + "</span></li>"; }).join("") + "</ol>" +
+      '<div class="code"><span><small>Pattern no.</small><b>' + esc(st ? st.partNo : "—") + "</b></span>" + (st ? barcode(st.partNo + vName()) : "") + "</div>" +
+      '<div class="stamp" aria-hidden="true"><span>Fit<b>Verified</b>' + esc(String(v.year)) + " " + esc(v.make) + "</span></div>";
+    $("whyL").innerHTML = [["Seams in the right place", "Stitch lines follow the shape of your " + v.model + " seats, so nothing bunches or slides."], ["Airbags keep working", "Built to work with seat-mounted side airbags."], ["Everything still works", (v.rear ? "The " + v.rear + " still folds; " : "") + "headrests, armrests and seat controls stay usable."], ["Backed by a guarantee", "If it does not fit the vehicle on this page, we make it right."]].map(function (x, i) { return "<li><i>0" + (i + 1) + "</i><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>"; }).join("");
   }
+  function zoneClick(zn) {
+    var st = setupObj(), z = st ? st.zones.slice() : [], i = z.indexOf(zn);
+    if (i > -1) z.splice(i, 1); else z.push(zn);
+    var m = S.sc.setups.filter(function (x) { return x.zones.length === z.length && z.every(function (q) { return x.zones.indexOf(q) > -1; }); })[0];
+    S.setup = m ? m.id : null; renderBuy(); toast(m ? m.label + " selected" : "No seats selected");
+  }
+
   function renderReel() {
     $("rtrack").innerHTML = STORE.colors.map(function (c, i) { return '<button type="button" class="rc tilt' + (c.id === S.color ? " sel" : "") + '" data-reel="' + c.id + '" data-cursor="Choose"><img src="img/' + c.slug + '-001.webp" alt="' + esc(c.name) + ' seat covers installed" loading="lazy"><span class="n">0' + (i + 1) + " / 0" + STORE.colors.length + '</span><span class="t"><span><b>' + esc(c.name) + '</b><small>Eco-leather, diamond stitched</small></span><span class="go">' + (c.id === S.color ? "Selected ✓" : "Choose") + "</span></span></button>"; }).join("");
     sizeReel();
@@ -2410,10 +2492,13 @@ a{color:inherit}
   }
 
   /* ---------- events ---------- */
+  document.addEventListener("click", function (e) { var zg = e.target.closest && e.target.closest("[data-zone]"); if (zg) { zoneClick(zg.getAttribute("data-zone")); return; } });
+  document.addEventListener("keydown", function (e) { var zg = e.target.closest && e.target.closest("[data-zone]"); if (zg && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); zoneClick(zg.getAttribute("data-zone")); } });
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button,a,[data-gi]"); if (!t) return;
     var a = function (k) { return t.getAttribute(k); };
     if (t.hasAttribute("data-view")) return setView(a("data-view"));
+    if (t.hasAttribute("data-goto")) { var g = $(a("data-goto")); scrollTo({ top: g.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); g.classList.remove("need"); void g.offsetWidth; g.classList.add("need"); return; }
     if (t.hasAttribute("data-light") && t.tagName === "BUTTON") return setLight(a("data-light"));
     if (t.hasAttribute("data-shwc")) return setColor(a("data-shwc"));
     if (t.id === "hsT") { var on = a("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); $("viewer").classList.toggle("hson", on); if (on && S.view !== "front" && S.mode === "photo") setView("front"); renderHS(); return; }
