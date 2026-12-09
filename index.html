@@ -706,6 +706,69 @@ a{color:inherit}
   .pdx .pn{margin-top:0;border-radius:0}
   .pdx .pn-acts{top:24px;right:16px}.pdx .loupe{display:none}
 }
+
+/* ===== v15: instrument cluster ===== */
+.pdx .clu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.pdx .clu::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 200px at 50% -40px,rgba(255,255,255,.9),transparent 70%);pointer-events:none}
+.pdx .clu-in{position:relative;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1.15fr 1fr 1.25fr 1fr 1fr}
+.pdx .g{position:relative;padding:30px 26px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:190px;border-left:1px solid var(--line);transition:background .4s}
+.pdx .g:first-child{border-left:0}
+.pdx .g:hover{background:rgba(255,255,255,.6)}
+.pdx .g .glb{font:600 10.5px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pdx .g .glb b{display:block;color:var(--ink);font-size:12.5px;letter-spacing:.02em;text-transform:none;margin-top:3px;font-weight:600}
+.pdx .g .idx{position:absolute;top:14px;right:16px;font:600 10px/1 var(--disp);letter-spacing:.14em;color:var(--mute);opacity:.7}
+/* gauge */
+.pdx .gauge{position:relative;width:150px;height:122px;margin:0 auto}
+.pdx .gauge svg{width:150px;height:84px;overflow:visible}
+.pdx .gauge .tk{stroke:var(--ink);stroke-width:1.2;opacity:.35}.pdx .gauge .tk.mj{opacity:.8;stroke-width:1.6}
+.pdx .gauge .arc{fill:none;stroke:var(--line2);stroke-width:2}
+.pdx .gauge .val{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.pdx .gauge .ndl{transform-origin:75px 75px;transform:rotate(-90deg);transition:transform 1.8s cubic-bezier(.34,1.3,.5,1)}
+.pdx .gauge .rd{position:absolute;left:0;right:0;bottom:0;text-align:center;font:700 30px/1 var(--disp);font-variant-numeric:tabular-nums}
+.pdx .gauge .rd small{font:500 12px var(--ui);color:var(--mute);margin-left:2px}
+/* odometer */
+.pdx .odo{display:flex;gap:4px;justify-content:center;align-items:center;margin-top:6px}
+.pdx .odo .w{width:38px;height:58px;border-radius:8px;background:var(--ink);color:#fff;overflow:hidden;position:relative;box-shadow:inset 0 10px 14px -8px rgba(255,255,255,.18),inset 0 -12px 14px -8px rgba(0,0,0,.6)}
+.pdx .odo .w::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.pdx .odo .w span{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
+.pdx .odo .w span i{height:58px;display:grid;place-items:center;font:600 34px/1 var(--disp);font-style:normal}
+.pdx .odo .cm{font:700 30px/1 var(--disp);color:var(--ink);margin:0 1px;align-self:flex-end;padding-bottom:6px}
+/* gifts */
+.pdx .gf{display:flex;align-items:baseline;gap:8px}
+.pdx .gf b{font:700 44px/1 var(--disp);font-variant-numeric:tabular-nums}
+.pdx .gf span{font-size:12.5px;color:var(--mute)}
+.pdx .pills{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.pdx .pills i{height:6px;border-radius:6px;background:var(--line2);position:relative;overflow:hidden}
+.pdx .pills i::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.pdx .clu.on .pills i::after{transform:scaleX(1)}
+.pdx .clu.on .pills i:nth-child(2)::after{transition-delay:.35s}.pdx .clu.on .pills i:nth-child(3)::after{transition-delay:.7s}
+.pdx .pills-l{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.25}
+/* route */
+.pdx .route{position:relative;height:64px;margin-top:4px}
+.pdx .route .ln{position:absolute;left:8px;right:8px;top:30px;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 11px)}
+.pdx .route .dn{position:absolute;left:8px;top:30px;height:2px;width:0;background:var(--ink);transition:width 2s cubic-bezier(.2,.8,.2,1)}
+.pdx .clu.on .route .dn{width:calc(100% - 16px)}
+.pdx .route .pt{position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.pdx .route .pt.a{left:2px}.pdx .route .pt.b{right:2px;border-color:var(--red);background:var(--red)}
+.pdx .route .pt small{position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px var(--ui);color:var(--ink2)}
+.pdx .route .pt.a small{left:0;transform:none}.pdx .route .pt.b small{left:auto;right:0;transform:none}
+.pdx .route .tr{position:absolute;top:8px;left:0;width:26px;height:18px;transition:left 2s cubic-bezier(.2,.8,.2,1)}
+.pdx .clu.on .route .tr{left:calc(100% - 34px)}
+.pdx .route .tr svg{width:26px;height:18px}
+/* rings */
+.pdx .rings{display:flex;align-items:center;gap:14px}
+.pdx .rings svg{width:74px;height:74px;transform:rotate(-90deg);flex:none}
+.pdx .rings circle{fill:none;stroke-width:5}.pdx .rings .bg{stroke:var(--line)}
+.pdx .rings .sg{stroke:var(--ink);stroke-dasharray:0 200;transition:stroke-dasharray 1.2s var(--ease)}
+.pdx .rings .tr30{stroke:var(--red)}
+.pdx .rings b{font:700 32px/1 var(--disp);display:block}.pdx .rings span{font-size:12px;color:var(--mute)}
+/* swatch fan */
+.pdx .fan{position:relative;height:60px;margin-top:6px}
+.pdx .fan i{position:absolute;top:8px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background-size:240%;background-position:50% 58%;box-shadow:0 0 0 2px var(--paper),0 6px 14px -6px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.34,1.4,.5,1)}
+.pdx .g:hover .fan i,.pdx .clu.on .fan i{transform:translateX(calc((var(--k) - 3) * 22px))}
+.pdx .g:hover .fan i{transform:translateX(calc((var(--k) - 3) * 27px)) translateY(-3px)}
+@media (max-width:1180px){.pdx .clu-in{grid-template-columns:repeat(3,1fr)}.pdx .g:nth-child(4){border-left:0}.pdx .g:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:900px){.pdx .clu-in{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pdx .clu-in::-webkit-scrollbar{display:none}.pdx .g{flex:none;width:76vw;scroll-snap-align:start;border-top:0!important}.pdx .g:nth-child(4){border-left:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -801,7 +864,8 @@ a{color:inherit}
     <div class="sb"><span id="sbT"></span><button type="button" id="sbBtn">Add to cart</button></div>
   </div></nav>
 
-  <div class="proof" aria-hidden="true"><div class="tr" id="proof"></div></div>
+  <!-- Instrument cluster: the proof points, read like a dashboard -->
+  <section class="clu" id="clu" aria-label="At a glance"><div class="clu-in" id="cluIn"></div></section>
 
   <!-- ================= FEATURES ================= -->
   <section class="sec" id="features" aria-labelledby="featH">
@@ -1662,8 +1726,35 @@ a{color:inherit}
 
   /* ---------- sections ---------- */
   function renderProof() {
-    var it = [STORE.rating.value + " ★ from " + STORE.rating.count.toLocaleString("en-US") + " reviews", "Free US shipping", "30-day trial", "3-year warranty included", money(giftValue()) + " in free add-ons", "Ships from Minnesota", "Seven colours"];
-    var one = it.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); $("proof").innerHTML = one + one;
+    var R = STORE.rating.value, N = STORE.rating.count, gv = giftValue(), ship = shipBy();
+    // gauge ticks 0..5
+    var tk = ""; for (var i = 0; i <= 20; i++) { var an = Math.PI * (1 - i / 20), r1 = i % 4 === 0 ? 58 : 62, x1 = 75 + Math.cos(an) * r1, y1 = 75 - Math.sin(an) * r1, x2 = 75 + Math.cos(an) * 66, y2 = 75 - Math.sin(an) * 66; tk += '<line class="tk' + (i % 4 === 0 ? " mj" : "") + '" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'; }
+    var digits = String(N).split(""), odo = digits.map(function (d, i) { var col = ""; for (var k = 0; k <= 9; k++) col += "<i>" + k + "</i>"; col += "<i>" + d + "</i>"; return (digits.length - i === 3 && i > 0 ? '<span class="cm">,</span>' : "") + '<span class="w"><span data-d="' + d + '">' + col + "</span></span>"; }).join("");
+    var fan = STORE.colors.map(function (c, i) { return '<i style="--k:' + i + ";z-index:" + (10 - Math.abs(i - 3)) + ";background-image:url(img/t/" + c.slug + '-001.webp)" title="' + esc(c.name) + '"></i>'; }).join("");
+    var trk = '<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h14v10H1zM15 7h5l4 4v2h-9"/><circle cx="6" cy="15" r="2" fill="#f5f4f0"/><circle cx="19" cy="15" r="2" fill="#f5f4f0"/></svg>';
+    $("cluIn").innerHTML =
+      '<div class="g"><span class="idx">01</span><div class="gauge"><svg viewBox="0 0 150 84"><path class="arc" d="M9 75a66 66 0 01132 0"/><path class="val" id="gVal" d="M15 75a60 60 0 01120 0"/>' + tk + '<g class="ndl" id="gNdl"><line x1="75" y1="75" x2="75" y2="22" stroke="#ED1B34" stroke-width="2" stroke-linecap="round"/><circle cx="75" cy="75" r="5" fill="#0b0b0c"/></g></svg><div class="rd" id="gRd">0.0<small>/ 5</small></div></div><div class="glb">Average rating<b>Every review, every make</b></div></div>' +
+      '<div class="g"><span class="idx">02</span><div class="odo" id="odo">' + odo + '</div><div class="glb">Verified reviews<b>Collected by ' + esc(STORE.rating.source) + "</b></div></div>" +
+      '<div class="g"><span class="idx">03</span><div><div class="gf"><b id="gfN">$0</b><span>free</span></div><div class="pills"><i></i><i></i><i></i></div><div class="pills-l">' + STORE.gifts.map(function (g) { return "<span>" + esc(g.title.replace(/^Matching /, "").replace(/ \+ 2 gap fillers/, "")) + "</span>"; }).join("") + '</div></div><div class="glb">Add-ons in every box<b>Worth ' + money(gv) + " together</b></div></div>" +
+      '<div class="g"><span class="idx">04</span><div class="route"><span class="ln"></span><span class="dn"></span><span class="tr">' + trk + '</span><span class="pt a"><small>Today</small></span><span class="pt b"><small>' + esc(ship.replace(/^\w+, /, "")) + '</small></span></div><div class="glb">Free US shipping<b>' + (S.sc.leadTime ? esc(S.sc.leadTime) : "Ships by " + esc(ship) + " from Minnesota") + "</b></div></div>" +
+      '<div class="g"><span class="idx">05</span><div class="rings"><svg viewBox="0 0 74 74"><circle class="bg" cx="37" cy="37" r="31"/><circle class="sg" id="rW" cx="37" cy="37" r="31"/><circle class="bg" cx="37" cy="37" r="22"/><circle class="sg tr30" id="rT" cx="37" cy="37" r="22"/></svg><span><b>3 yr</b>+ 30-day trial</span></div><div class="glb">Warranty included<b>Try it in your own car</b></div></div>' +
+      '<div class="g"><span class="idx">06</span><div class="fan">' + fan + '</div><div class="glb">' + STORE.colors.length + " colours<b>One pattern, any finish</b></div></div>";
+    S.cluDone = false; if ($("clu").classList.contains("on")) { $("clu").classList.remove("on"); setTimeout(runCluster, 50); }
+  }
+  function runCluster() {
+    if (S.cluDone) return; S.cluDone = true; $("clu").classList.add("on");
+    var R = STORE.rating.value, k = R / 5;
+    $("gVal").style.strokeDashoffset = (188.5 * (1 - k)).toFixed(1);
+    $("gNdl").style.transform = "rotate(" + (-90 + 180 * k) + "deg)";
+    countUp($("gRd"), R, 1, "<small>/ 5</small>");
+    countUp($("gfN"), giftValue(), 0, "", "$");
+    [].forEach.call(document.querySelectorAll("#odo .w > span"), function (sp, i) { setTimeout(function () { sp.style.transform = "translateY(-" + 10 * 58 + "px)"; }, i * 140); });
+    var C1 = 2 * Math.PI * 31, C2 = 2 * Math.PI * 22;
+    $("rW").style.strokeDasharray = C1 + " 0"; setTimeout(function () { $("rT").style.strokeDasharray = (C2 * 30 / 365 * 4).toFixed(1) + " " + C2; }, 400);
+  }
+  function countUp(el, to, dec, suf, pre) {
+    var t0 = performance.now(), d = 1700; suf = suf || ""; pre = pre || "";
+    (function f(t) { var q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3); el.innerHTML = pre + (to * e).toFixed(dec) + suf; if (q < 1 && !reduce) requestAnimationFrame(f); else el.innerHTML = pre + to.toFixed(dec) + suf; })(t0);
   }
   function renderBento() {
     var c = colorObj(), f = FEAT, src = function (k) { return "img/" + (k[1] ? "black" : c.slug) + "-" + k[0] + ".webp"; };
@@ -2036,6 +2127,7 @@ a{color:inherit}
   var qs = new URLSearchParams(location.search).get("state");
   reset(DATA.scenarios[qs] ? qs : DATA.active); restoreUrl();
   renderAll(); countdown(); onScroll(); setupTilt(); intro(); concierge();
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) runCluster(); }, { threshold: .45 }).observe($("clu")); else runCluster();
   requestAnimationFrame(renderHS);
 })();
 </script>
